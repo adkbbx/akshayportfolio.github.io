@@ -1,528 +1,323 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-  <title>Akshay Dilip Kumar | Data Scientist &amp; AI/ML Engineer</title>
-  <meta name="description" content="Portfolio of Akshay Dilip Kumar, Data Scientist at Rakuten and AI/ML Engineer with expertise in computer vision, agentic AI, and production ML systems. JLPT N2. Based in Tokyo, Japan.">
-  <meta content="data scientist, machine learning engineer, AI engineer, computer vision, agentic AI, Tokyo, Japan" name="keywords">
+  <title>Akshay Dilip Kumar | Machine Learning Engineer, AI Agents</title>
+  <meta name="description" content="Akshay Dilip Kumar, machine learning engineer in Tokyo. AI agents, computer vision and production ML. Overall Winner, DEV Hacktoberfest Weekend Challenge 2026.">
+  <meta name="theme-color" content="#14205c">
 
-  <!-- Theme: apply saved preference before first paint to prevent flash -->
-  <script>(function(){var t=localStorage.getItem('theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');else if(!t&&window.matchMedia('(prefers-color-scheme:light)').matches)document.documentElement.setAttribute('data-theme','light');})()</script>
-  <!-- Lang: apply saved preference before first paint -->
-  <script>(function(){var l=localStorage.getItem('lang');if(l==='ja')document.documentElement.setAttribute('data-lang','ja');})()</script>
+  <!-- Apply the saved theme before first paint. The dye runs from white cloth to deep indigo, so light is the default. -->
+  <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 
-  <!-- Favicons -->
   <link href="assets/img/portfolio.png" rel="icon" type="image/png">
   <link href="assets/img/portfolio.png" rel="apple-touch-icon">
-  <meta name="theme-color" content="#080C14">
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
-
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
   <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-
-  <!-- Main CSS File -->
   <link href="assets/css/style.css" rel="stylesheet">
 </head>
 
 <body>
+  <a class="skip" href="#about">Skip to content</a>
+  <canvas id="vat" aria-hidden="true"></canvas>
 
-  <!-- ======= Top Navigation Bar ======= -->
-  <header id="topbar">
-    <div class="topbar-inner">
-      <a href="#hero" class="topbar-logo scrollto">ADK</a>
-      <nav id="navbar" class="nav-menu">
-        <ul>
-          <li><a href="#hero"     class="nav-link scrollto" data-i18n="nav.home">Home</a></li>
-          <li><a href="#about"    class="nav-link scrollto" data-i18n="nav.about">About</a></li>
-          <li><a href="#skills"   class="nav-link scrollto" data-i18n="nav.skills">Skills</a></li>
-          <li><a href="#projects" class="nav-link scrollto" data-i18n="nav.projects">Projects</a></li>
-          <li><a href="#resume"   class="nav-link scrollto" data-i18n="nav.resume">Resume</a></li>
-          <li><a href="#contact"  class="nav-link scrollto" data-i18n="nav.contact">Contact</a></li>
-        </ul>
-      </nav>
-      <div class="topbar-social">
-        <a href="https://github.com/adkbbx" aria-label="GitHub"><i class="bi bi-github"></i></a>
-        <a href="https://www.linkedin.com/in/akshaydilipkumar/" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-        <a href="https://medium.com/@akshaydilipkumar" aria-label="Medium"><i class="bi bi-medium"></i></a>
-      </div>
-      <button class="lang-toggle" aria-label="日本語に切り替える">日本</button>
-      <button class="theme-toggle" aria-label="Toggle theme"><i class="bi bi-moon"></i></button>
-      <button class="mobile-nav-toggle" aria-label="Toggle navigation"><i class="bi bi-list"></i></button>
-    </div>
+  <header id="topbar" data-at="hero">
+    <a href="#hero" class="logo">Akshay</a>
+    <nav id="navbar" aria-label="Main">
+      <ul>
+          <li><a href="#hero"><i style="--c:var(--dip-0)" aria-hidden="true"></i><span data-i18n="nav.home">Top</span></a></li>
+          <li><a href="#about"><i style="--c:var(--dip-1)" aria-hidden="true"></i><span data-i18n="nav.about">About</span></a></li>
+          <li><a href="#projects"><i style="--c:var(--dip-2)" aria-hidden="true"></i><span data-i18n="nav.projects">Projects</span></a></li>
+          <li><a href="#skills"><i style="--c:var(--dip-3)" aria-hidden="true"></i><span data-i18n="nav.skills">Skills</span></a></li>
+          <li><a href="#resume"><i style="--c:var(--dip-4)" aria-hidden="true"></i><span data-i18n="nav.resume">Resume</span></a></li>
+          <li><a href="#contact"><i style="--c:var(--dip-5)" aria-hidden="true"></i><span data-i18n="nav.contact">Contact</span></a></li>
+      </ul>
+    </nav>
+    <button type="button" class="tool lang-toggle" aria-label="日本語に切り替える">日本</button>
+    <button type="button" class="tool theme-toggle" aria-label="Toggle theme"><i class="bi bi-moon"></i></button>
+    <button type="button" class="tool menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="navbar"><i class="bi bi-list"></i></button>
   </header>
 
-  <main id="main">
-
-    <!-- ======= Hero Section ======= -->
-    <section id="hero" class="noise-overlay">
-      <div class="hero-orb"></div>
-      <div class="hero-container" data-aos="fade-up" data-aos-duration="800">
-        <p class="hero-eyebrow" data-i18n="hero.eyebrow">Data Scientist &amp; AI/ML Engineer · Tokyo, Japan</p>
-        <h1 class="hero-name">Akshay<br>Dilip Kumar</h1>
-        <p class="hero-subtitle"><span data-i18n="hero.subtitle-prefix">I build </span><span class="typed" data-typed-items="production ML systems.,agentic AI workflows.,computer vision pipelines.,data-driven solutions."></span></p>
-        <div class="hero-cta">
-          <a href="#projects" class="btn-primary scrollto" data-i18n="hero.cta-primary">View Projects</a>
-          <a href="#contact"  class="btn-ghost scrollto" data-i18n="hero.cta-ghost">Get in Touch</a>
-        </div>
+  <main>
+    <section id="hero">
+      <div class="slot" data-slot="face" role="img" aria-label="Portrait of Akshay made of thousands of points"></div>
+      <h1 class="name"><b>Akshay</b> <span>Dilip Kumar</span></h1>
+      <div class="hero-side hero-left">
+        <p class="lede" data-i18n="hero.role">Machine learning engineer in Tokyo. I build AI agents and get models into production.</p>
+        <a class="win" href="#projects" data-i18n="hero.win">Overall Winner, DEV Hacktoberfest Weekend Challenge 2026</a>
       </div>
-      <div class="hero-scroll-hint"><span data-i18n="hero.scroll">Scroll</span><i class="bi bi-arrow-down"></i></div>
-    </section><!-- End Hero -->
+      <div class="hero-side hero-right">
+        <div class="ai"><span class="display" lang="ja">藍</span><div>
+          <p data-i18n="hero.ai1">Read “ai”. It is Japanese for indigo.</p>
+          <p data-i18n="hero.ai2">This page is one length of cloth. Every section is another dip in the vat. Move your cursor to stir the dye.</p>
+        </div></div>
+      </div>
+    </section>
 
-    <!-- ======= About Section ======= -->
-    <section id="about" class="about noise-overlay">
-      <div class="section-container">
-        <p class="section-eyebrow" data-i18n="about.eyebrow">About Me</p>
-        <h2 class="section-heading" data-i18n="about.heading">Turning data into intelligent systems.</h2>
-
-        <div class="about-grid">
-          <div class="about-photo-wrap" data-aos="fade-right" data-aos-duration="600">
-            <div class="about-photo-border">
-              <img src="assets/img/mypic.png" class="about-photo" alt="Akshay Dilip Kumar">
-            </div>
-          </div>
-          <div class="about-content" data-aos="fade-left" data-aos-duration="600" data-aos-delay="100">
-            <h3 class="about-role" data-i18n="about.role">Data Scientist @ Rakuten</h3>
-            <p class="about-bio" data-i18n="about.bio1">I'm an Electrical Engineering graduate from India who discovered my passion in Data Science, AI, and Machine Learning. While my academic foundation is in electrical engineering, I was drawn to the limitless possibilities of intelligent systems and the incredible impact they can have on people's lives.</p>
-            <p class="about-bio" data-i18n-html="about.bio2-html">Currently a Data Scientist at Rakuten in Tokyo, I bring experience across the full ML lifecycle, from building computer vision systems and predictive maintenance models at a semiconductor manufacturer to deploying production ML pipelines and agentic AI workflows. I hold a <strong>JLPT N2</strong> Japanese language certification and have been based in Japan since 2022.</p>
-
-            <div class="about-badges">
-              <span class="about-badge"><i class="bi bi-geo-alt"></i> <span data-i18n="about.badge-location">Tokyo, Japan</span></span>
-              <span class="about-badge"><i class="bi bi-translate"></i> <span data-i18n="about.badge-lang">JLPT N2</span></span>
-              <span class="about-badge"><i class="bi bi-building"></i> <span data-i18n="about.badge-company">Rakuten</span></span>
-            </div>
-
-            <div class="about-stats">
-              <div class="about-stat">
-                <span class="stat-value">4+</span>
-                <span class="stat-label" data-i18n="about.stat1-label">Years in ML / AI</span>
-              </div>
-              <div class="about-stat">
-                <span class="stat-value">3</span>
-                <span class="stat-label" data-i18n="about.stat2-label">Roles in Japan</span>
-              </div>
-              <div class="about-stat">
-                <span class="stat-value">N2</span>
-                <span class="stat-label" data-i18n="about.stat3-label">JLPT Japanese</span>
-              </div>
-            </div>
+    <section id="about">
+      <p class="shade"><b lang="ja">瓶覗</b><span data-i18n="shade.1">Kamenozoki, a peek into the vat</span></p>
+      <h2 data-i18n="about.heading">I like the part where the model meets the real world.</h2>
+      <div class="about">
+        <figure class="print"><img src="assets/img/mypic.png" alt="Akshay Dilip Kumar" width="800" height="800"></figure>
+        <div>
+          <p class="big" data-i18n="about.bio1">I trained as an electrical engineer in India. For the past five years I have built production AI for companies in Japan: fraud detection at Rakuten, computer vision on edge devices, and assistants that field engineers use on the job.</p>
+          <p data-i18n-html="about.bio2-html">Lately I build agents: research agents that must cite their sources, and voice agents that run on local open-weight models. I work in English and Japanese, and hold the <strong>JLPT N2</strong>.</p>
+          <div class="facts">
+            <div><b>5</b><span data-i18n="about.stat1-label">years building AI</span></div>
+            <div><b>3</b><span data-i18n="about.stat2-label">companies in Japan</span></div>
+            <div><b>N2</b><span data-i18n="about.stat3-label">JLPT Japanese</span></div>
           </div>
         </div>
       </div>
-    </section><!-- End About Section -->
+    </section>
 
-    <!-- ======= Skills Section ======= -->
-    <section id="skills" class="skills noise-overlay">
-      <div class="section-container">
-        <p class="section-eyebrow" data-i18n="skills.eyebrow">Technical Skills</p>
-        <h2 class="section-heading" data-i18n="skills.heading">Languages &amp; Technologies</h2>
+    <section id="projects">
+      <p class="shade"><b lang="ja">縹</b><span data-i18n="shade.2">Hanada</span></p>
+      <h2 data-i18n="projects.heading">Same points, nine projects.</h2>
+      <!-- Each .work names a shape in dye.js; the stage shows the one being read -->
+      <div class="floor">
+        <div class="works">
+          <article class="work" data-shape="phone">
+            <p class="tag" data-i18n="w1.tag">Voice agent, overall winner at DEV Hacktoberfest</p>
+            <h3 data-i18n="w1.title">Before I Call</h3>
+            <p class="desc" data-i18n="w1.desc">Rehearse a phone call before you have to make it. The agent plays the clinic, the building manager or the delivery driver, in Japanese or English, and helps mid-call without interrupting. It can also run fully offline.</p>
+            <p class="tech">ElevenLabs Agents, Gemma 4, Whisper, Kokoro, Sentry</p>
+            <a class="go" href="https://before-i-call.onrender.com">before-i-call.onrender.com <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          </article>
+          <article class="work" data-shape="quote">
+            <p class="tag" data-i18n="w2.tag">Research agent with fact-checking</p>
+            <h3 data-i18n="w2.title">GTM Shortlist</h3>
+            <p class="desc" data-i18n="w2.desc">A research agent that has to prove what it says. Every claim needs an exact quote from a page it fetched, and a second model checks each quote blind. Across 17 live runs, the checker threw out 120 of 354 quotes.</p>
+            <p class="tech">Muse Spark, function calling, web search, pytest</p>
+            <a class="go" href="https://eygentic.tech">eygentic.tech <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          </article>
+          <article class="work" data-shape="lantern">
+            <p class="tag" data-i18n="w3.tag">Controlled generation for Japanese learners</p>
+            <h3 data-i18n="w3.title">Aoandon</h3>
+            <p class="desc" data-i18n="w3.desc">Fifty-three story scenes, each retold at five JLPT levels. Automated checks cover kanji level, vocabulary and faithfulness to the original, and no level contains a single kanji above its grade.</p>
+            <p class="tech">Gemma 4 (31B), LLM evaluation</p>
+            <a class="go" href="https://aoandon.onrender.com">aoandon.onrender.com <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          </article>
+          <article class="work" data-shape="moon">
+            <p class="tag" data-i18n="w4.tag">Game agent on a local model</p>
+            <h3 data-i18n="w4.title">NapQuest</h3>
+            <p class="desc" data-i18n="w4.desc">Give it a goal and it plays the game for you. A local open-weight model turns the goal into an intent, then picks only legal moves until it gets there. In a real-model replay it reached the top level in 40 actions.</p>
+            <p class="tech">Laya, Hugging Face Spaces, ZeroGPU</p>
+            <a class="go" href="https://huggingface.co/spaces/adkbbx/NapQuest">Hugging Face <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          </article>
+          <article class="work" data-shape="dashboard">
+            <p class="tag" data-i18n="w5.tag">LLM assistant for field engineers</p>
+            <h3 data-i18n="w5.title">Ask the dashboard</h3>
+            <p class="desc" data-i18n="w5.desc">An Azure OpenAI assistant built into Power BI at a semiconductor manufacturer. It answers from the data an engineer has already filtered, so analysis that took up to 10 minutes takes seconds.</p>
+            <p class="tech">Azure OpenAI, Power BI, DAX, Python</p>
+          </article>
+          <article class="work" data-shape="gauge">
+            <p class="tag" data-i18n="proj1.tag">Computer vision in a factory</p>
+            <h3 data-i18n="proj1.title">Anomaly detection</h3>
+            <p class="desc" data-i18n="proj1.desc">A vision system that watches temperature and humidity controllers at a leading semiconductor manufacturer and flags the odd one out, so maintenance happens before the line stops.</p>
+            <p class="tech">Python, OpenCV, TensorFlow</p>
+          </article>
+          <article class="work" data-shape="plate">
+            <p class="tag" data-i18n="proj5.tag">Computer vision at the edge</p>
+            <h3 data-i18n="proj5.title">Number plate recognition</h3>
+            <p class="desc" data-i18n-html="proj5.desc-html">I narrowed the detection scope, reworked the network and compiled it for fast inference. Accuracy went from 96% to <strong>99.5%</strong>, and latency from 250 ms to <strong>5.6 ms</strong> per image.</p>
+            <p class="tech">TensorFlow, OpenCV, ONNX</p>
+          </article>
+          <article class="work" data-shape="darts">
+            <p class="tag" data-i18n="proj6.tag">Keypoint detection</p>
+            <h3 data-i18n="proj6.title">Darts scoring</h3>
+            <p class="desc" data-i18n="proj6.desc">Finds exactly where a dart landed and scores it automatically. YOLOv8, exported to ONNX to run on small edge devices.</p>
+            <p class="tech">YOLOv8, PyTorch, OpenCV, ONNX</p>
+          </article>
+          <article class="work" data-shape="cow">
+            <p class="tag" data-i18n="proj7.tag">Segmentation in the browser</p>
+            <h3 data-i18n="proj7.title">Measuring farm animals</h3>
+            <p class="desc" data-i18n="proj7.desc">Segments the animal in a photo, then runs PCA on the mask to estimate its length. Everything happens in the browser with TensorFlow.js, so there is no server.</p>
+            <p class="tech">TensorFlow.js, YOLOv8, PCA</p>
+          </article>
+        </div>
+        <div class="stage" aria-hidden="true"><div class="slot" data-slot="phone"></div></div>
+      </div>
+      <div class="more">
+        <h3 data-i18n="projects.more">Also made</h3>
+        <ul>
+          <li><b><span data-i18n="proj2.title">Conveyor Belt RUL Prediction</span></b><p data-i18n="proj2.desc">Built predictive maintenance models for conveyor belt remaining useful life (RUL) prediction. Also detected refrigerant leaks and classified equipment health using sensor data and the KNIME analytics platform.</p></li>
+          <li><b><a href="https://github.com/adkbbx/ML_Projects/tree/main/TexttoSQL_LLM_APP"><span data-i18n="proj4.title">LLM Based Text to SQL App</span></a></b><p data-i18n="proj4.desc">Empowers anyone to extract insights from databases by translating natural language questions into accurate SQL queries, including complex conditions and nesting. Powered by Google AI's Gemini LLM.</p></li>
+          <li><b><a href="https://github.com/adkbbx/ML_Projects/tree/main/Recommendersystem"><span data-i18n="proj8.title">Recommendation System</span></a></b><p data-i18n="proj8.desc">Book and Movie recommendation systems using collaborative filtering, popularity-based, and content-based algorithms.</p></li>
+          <li><b><a href="https://drive.google.com/file/d/1LbqKXVWOzf3ZVT27PYgBk14AnDNlbnXO/view?usp=sharing"><span data-i18n="proj9.title">ArtPark Robotics Competition</span></a></b><p data-i18n-html="proj9.desc-html">Hardware stack for a Janitor Robot at the IISc-hosted ArtPark competition. Qualified in the proposal round, placing in the <strong>top 29 teams</strong> in India.</p></li>
+        </ul>
+      </div>
+    </section>
 
-        <div class="skills-groups" data-aos="fade-up" data-aos-duration="600">
-
-          <div class="skill-group">
-            <span class="skill-group-label" data-i18n="skills.group1">Languages</span>
-            <div class="skill-tags">
-              <span class="skill-tag">Python</span>
-              <span class="skill-tag">SQL</span>
-              <span class="skill-tag">JavaScript</span>
-              <span class="skill-tag">C</span>
-              <span class="skill-tag">C++</span>
-              <span class="skill-tag">Java</span>
-              <span class="skill-tag">HTML / CSS</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <span class="skill-group-label" data-i18n="skills.group2">ML &amp; Data Science</span>
-            <div class="skill-tags">
-              <span class="skill-tag">TensorFlow</span>
-              <span class="skill-tag">PyTorch</span>
-              <span class="skill-tag">Keras</span>
-              <span class="skill-tag">TensorFlow.js</span>
-              <span class="skill-tag">Scikit-learn</span>
-              <span class="skill-tag">OpenCV</span>
-              <span class="skill-tag">ONNX</span>
-              <span class="skill-tag">Pandas</span>
-              <span class="skill-tag">NumPy</span>
-              <span class="skill-tag">KNIME</span>
-              <span class="skill-tag">Power BI</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <span class="skill-group-label" data-i18n="skills.group3">Agentic AI &amp; LLMs</span>
-            <div class="skill-tags">
-              <span class="skill-tag">Claude Code</span>
-              <span class="skill-tag">Agentic AI Development</span>
-              <span class="skill-tag">Agentic Workflows</span>
-              <span class="skill-tag">Prompt Engineering</span>
-              <span class="skill-tag">Azure OpenAI / LLM APIs</span>
-              <span class="skill-tag">Gradio</span>
-              <span class="skill-tag">Gemini API</span>
-            </div>
-          </div>
-
-          <div class="skill-group">
-            <span class="skill-group-label" data-i18n="skills.group4">Tools &amp; Infrastructure</span>
-            <div class="skill-tags">
-              <span class="skill-tag">Git / GitHub</span>
-              <span class="skill-tag">Docker</span>
-              <span class="skill-tag">Linux</span>
-              <span class="skill-tag">Flask</span>
-              <span class="skill-tag">Azure</span>
-              <span class="skill-tag">Google Cloud Platform</span>
-              <span class="skill-tag">Firebase</span>
-              <span class="skill-tag">Selenium</span>
-              <span class="skill-tag">Jenkins</span>
-              <span class="skill-tag">CVAT</span>
-              <span class="skill-tag">Android Studio</span>
-            </div>
-          </div>
-
+    <section id="skills">
+      <p class="shade"><b lang="ja">藍</b><span data-i18n="shade.3">Ai, indigo</span></p>
+      <h2 data-i18n="skills.heading">Point at one. The points will spell it.</h2>
+      <div class="floor">
+        <div>
+          <div class="group"><h3 data-i18n="skills.group1">Languages</h3><div>
+            <button type="button" class="skill">Python</button>
+            <button type="button" class="skill">SQL</button>
+            <button type="button" class="skill">JavaScript</button>
+            <button type="button" class="skill">C</button>
+            <button type="button" class="skill">C++</button>
+            <button type="button" class="skill">Java</button>
+          </div></div>
+          <div class="group"><h3 data-i18n="skills.group2">Agents and LLMs</h3><div>
+            <button type="button" class="skill">AI agents</button>
+            <button type="button" class="skill" data-say="Tools">Tool calling</button>
+            <button type="button" class="skill">Voice agents</button>
+            <button type="button" class="skill" data-say="Evals">LLM evaluation</button>
+            <button type="button" class="skill" data-say="Cite it">Citation grounding</button>
+            <button type="button" class="skill">Claude Code</button>
+            <button type="button" class="skill" data-say="Codex">OpenAI Codex</button>
+            <button type="button" class="skill">Azure OpenAI</button>
+            <button type="button" class="skill">Gemma 4</button>
+            <button type="button" class="skill">Ollama</button>
+            <button type="button" class="skill">Whisper</button>
+            <button type="button" class="skill">ElevenLabs</button>
+            <button type="button" class="skill">Hugging Face</button>
+          </div></div>
+          <div class="group"><h3 data-i18n="skills.group3">Machine learning</h3><div>
+            <button type="button" class="skill">PyTorch</button>
+            <button type="button" class="skill">TensorFlow</button>
+            <button type="button" class="skill">TensorFlow.js</button>
+            <button type="button" class="skill">Keras</button>
+            <button type="button" class="skill">scikit-learn</button>
+            <button type="button" class="skill">OpenCV</button>
+            <button type="button" class="skill">YOLOv8</button>
+            <button type="button" class="skill">ONNX</button>
+            <button type="button" class="skill">Optuna</button>
+            <button type="button" class="skill">AutoGluon</button>
+            <button type="button" class="skill">Pandas</button>
+            <button type="button" class="skill">NumPy</button>
+          </div></div>
+          <div class="group"><h3 data-i18n="skills.group4">Tools</h3><div>
+            <button type="button" class="skill">Git</button>
+            <button type="button" class="skill">Docker</button>
+            <button type="button" class="skill">Linux</button>
+            <button type="button" class="skill">Flask</button>
+            <button type="button" class="skill">Streamlit</button>
+            <button type="button" class="skill">Gradio</button>
+            <button type="button" class="skill">Azure</button>
+            <button type="button" class="skill">Google Cloud</button>
+            <button type="button" class="skill">Firebase</button>
+            <button type="button" class="skill">Power BI</button>
+            <button type="button" class="skill">KNIME</button>
+            <button type="button" class="skill">Playwright</button>
+            <button type="button" class="skill">Selenium</button>
+            <button type="button" class="skill">Jenkins</button>
+            <button type="button" class="skill">CVAT</button>
+            <button type="button" class="skill">pytest</button>
+          </div></div>
+        </div>
+        <div class="stage">
+          <div class="slot" data-slot="word:藍" aria-hidden="true"></div>
+          <div class="spell"><label for="spell" data-i18n="skills.spell">Or type your own</label><input id="spell" type="text" maxlength="24" autocomplete="off" placeholder="Your name, maybe" data-i18n-placeholder="skills.placeholder"></div>
         </div>
       </div>
-    </section><!-- End Skills Section -->
+    </section>
 
-    <!-- ======= Projects Section ======= -->
-    <section id="projects" class="projects noise-overlay">
-      <div class="section-container">
-        <p class="section-eyebrow" data-i18n="projects.eyebrow">Work</p>
-        <h2 class="section-heading" data-i18n="projects.heading">Projects &amp; Highlights</h2>
-
-        <div class="project-filters" data-aos="fade-up" data-aos-duration="400">
-          <button class="filter-btn active" data-filter="all"      data-i18n="filter.all">All</button>
-          <button class="filter-btn"        data-filter="cv"       data-i18n="filter.cv">Computer Vision</button>
-          <button class="filter-btn"        data-filter="llm"      data-i18n="filter.llm">LLM / NLP</button>
-          <button class="filter-btn"        data-filter="ml"       data-i18n="filter.ml">Machine Learning</button>
-          <button class="filter-btn"        data-filter="robotics" data-i18n="filter.robotics">Robotics</button>
-        </div>
-
-        <div class="bento-grid" data-aos="fade-up" data-aos-duration="600">
-
-          <!-- Equipment Anomaly Detection — featured (spans 2 cols) -->
-          <article class="bento-card bento-card--featured" data-category="cv">
-            <div class="bento-card-header">
-              <span class="bento-tag" data-i18n="proj1.tag">Computer Vision · Industry</span>
-            </div>
-            <h3 class="bento-title" data-i18n="proj1.title">Equipment Anomaly Detection System</h3>
-            <p class="bento-desc" data-i18n="proj1.desc">Developed a computer vision system to detect anomalies in temperature and humidity controllers for a leading semiconductor manufacturer. Enables timely maintenance and prevents unplanned production downtime. Deployed in a real-time manufacturing environment at Quest Global Japan.</p>
-            <div class="bento-footer">
-              <span class="bento-tech">Python</span>
-              <span class="bento-tech">OpenCV</span>
-              <span class="bento-tech">Computer Vision</span>
-              <span class="bento-tech">TensorFlow</span>
-            </div>
-          </article>
-
-          <!-- Predictive Maintenance -->
-          <article class="bento-card" data-category="ml">
-            <div class="bento-card-header">
-              <span class="bento-tag" data-i18n="proj2.tag">Predictive Maintenance</span>
-            </div>
-            <h3 class="bento-title" data-i18n="proj2.title">Conveyor Belt RUL Prediction</h3>
-            <p class="bento-desc" data-i18n="proj2.desc">Built predictive maintenance models for conveyor belt remaining useful life (RUL) prediction. Also detected refrigerant leaks and classified equipment health using sensor data and the KNIME analytics platform.</p>
-            <div class="bento-footer">
-              <span class="bento-tech">KNIME</span>
-              <span class="bento-tech">Scikit-learn</span>
-              <span class="bento-tech">Sensor Data</span>
-            </div>
-          </article>
-
-          <!-- Power BI + LLM Chatbot — wide (spans 2 cols) -->
-          <article class="bento-card bento-card--wide" data-category="llm">
-            <div class="bento-card-header">
-              <span class="bento-tag" data-i18n="proj3.tag">Analytics · LLM Integration</span>
-            </div>
-            <h3 class="bento-title" data-i18n="proj3.title">Power BI Analytics Platform &amp; LLM Chatbot</h3>
-            <p class="bento-desc" data-i18n="proj3.desc">Designed executive Power BI dashboards to analyze service trends and reduce machine service costs. Built a custom Power BI chat bot visual integrating the company's Azure LLM API, enabling field engineers to query production data in natural language directly within the dashboard for real-time insights.</p>
-            <div class="bento-footer">
-              <span class="bento-tech">Power BI</span>
-              <span class="bento-tech">Azure LLM API</span>
-              <span class="bento-tech">Python</span>
-              <span class="bento-tech">DAX</span>
-            </div>
-          </article>
-
-          <!-- LLM Text to SQL -->
-          <article class="bento-card" data-category="llm">
-            <div class="bento-card-header">
-              <span class="bento-tag" data-i18n="proj4.tag">LLM / NLP</span>
-              <a href="https://github.com/adkbbx/ML_Projects/tree/main/TexttoSQL_LLM_APP" class="bento-link" aria-label="View project"><i class="bi bi-arrow-up-right"></i></a>
-            </div>
-            <h3 class="bento-title" data-i18n="proj4.title">LLM Based Text to SQL App</h3>
-            <p class="bento-desc" data-i18n="proj4.desc">Empowers anyone to extract insights from databases by translating natural language questions into accurate SQL queries, including complex conditions and nesting. Powered by Google AI's Gemini LLM.</p>
-            <div class="bento-footer">
-              <span class="bento-tech">Gemini LLM</span>
-              <span class="bento-tech">Python</span>
-              <span class="bento-tech">SQL</span>
-            </div>
-          </article>
-
-          <!-- ANPR -->
-          <article class="bento-card" data-category="cv">
-            <div class="bento-card-header">
-              <span class="bento-tag" data-i18n="proj5.tag">Computer Vision · Edge AI</span>
-            </div>
-            <h3 class="bento-title" data-i18n="proj5.title">Automatic Number Plate Recognition</h3>
-            <p class="bento-desc" data-i18n-html="proj5.desc-html">Enhanced ANPR model by narrowing detection scope, optimizing neural architecture, and compiling for fast inference, improving accuracy 96% → <strong style="color:var(--text-primary)">99.5%</strong> and latency 250ms → <strong style="color:var(--text-primary)">5.6ms</strong>.</p>
-            <div class="bento-footer">
-              <span class="bento-tech">ONNX</span>
-              <span class="bento-tech">OpenCV</span>
-              <span class="bento-tech">TensorFlow</span>
-            </div>
-          </article>
-
-          <!-- Darts Keypoint Detection -->
-          <article class="bento-card" data-category="cv">
-            <div class="bento-card-header">
-              <span class="bento-tag" data-i18n="proj6.tag">Keypoint Detection · Edge</span>
-            </div>
-            <h3 class="bento-title" data-i18n="proj6.title">Darts Keypoint Detection System</h3>
-            <p class="bento-desc" data-i18n="proj6.desc">Maps the landing point of a dart on a dartboard for automatic scoring. Optimized for edge devices via ONNX conversion, enabling real-time inference on resource-constrained hardware.</p>
-            <div class="bento-footer">
-              <span class="bento-tech">ONNX</span>
-              <span class="bento-tech">PyTorch</span>
-              <span class="bento-tech">OpenCV</span>
-            </div>
-          </article>
-
-          <!-- Farm Animal Segmentation -->
-          <article class="bento-card" data-category="cv">
-            <div class="bento-card-header">
-              <span class="bento-tag" data-i18n="proj7.tag">Segmentation · TF.js</span>
-            </div>
-            <h3 class="bento-title" data-i18n="proj7.title">Farm Animal Dimension Estimator</h3>
-            <p class="bento-desc" data-i18n="proj7.desc">Image segmentation web app that detects and estimates the length of farm animals using PCA on segmentation masks. Deployed entirely in-browser using TensorFlow.js with no backend required.</p>
-            <div class="bento-footer">
-              <span class="bento-tech">TensorFlow.js</span>
-              <span class="bento-tech">PCA</span>
-              <span class="bento-tech">JavaScript</span>
-            </div>
-          </article>
-
-          <!-- Recommendation System -->
-          <article class="bento-card" data-category="ml">
-            <div class="bento-card-header">
-              <span class="bento-tag" data-i18n="proj8.tag">Machine Learning</span>
-              <a href="https://github.com/adkbbx/ML_Projects/tree/main/Recommendersystem" class="bento-link" aria-label="View project"><i class="bi bi-arrow-up-right"></i></a>
-            </div>
-            <h3 class="bento-title" data-i18n="proj8.title">Recommendation System</h3>
-            <p class="bento-desc" data-i18n="proj8.desc">Book and Movie recommendation systems using collaborative filtering, popularity-based, and content-based algorithms.</p>
-            <div class="bento-footer">
-              <span class="bento-tech">Python</span>
-              <span class="bento-tech">Scikit-learn</span>
-              <span class="bento-tech">Pandas</span>
-            </div>
-          </article>
-
-          <!-- ArtPark Competition -->
-          <article class="bento-card" data-category="robotics">
-            <div class="bento-card-header">
-              <span class="bento-tag" data-i18n="proj9.tag">Robotics · Competition</span>
-              <a href="https://drive.google.com/file/d/1LbqKXVWOzf3ZVT27PYgBk14AnDNlbnXO/view?usp=sharing" class="bento-link" aria-label="View certificate"><i class="bi bi-arrow-up-right"></i></a>
-            </div>
-            <h3 class="bento-title" data-i18n="proj9.title">ArtPark Robotics Competition</h3>
-            <p class="bento-desc" data-i18n-html="proj9.desc-html">Hardware stack for a Janitor Robot at the IISc-hosted ArtPark competition. Qualified in the proposal round, placing in the <strong style="color:var(--text-primary)">top 29 teams</strong> in India.</p>
-            <div class="bento-footer">
-              <span class="bento-tech">Robotics</span>
-              <span class="bento-tech">Hardware</span>
-              <span class="bento-tech">IISc</span>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section><!-- End Projects Section -->
-
-    <!-- ======= Resume Section ======= -->
-    <section id="resume" class="resume noise-overlay">
-      <div class="section-container">
-        <p class="section-eyebrow" data-i18n="resume.eyebrow">Background</p>
-        <h2 class="section-heading" data-i18n="resume.heading">Experience &amp; Education</h2>
-
-        <div class="timeline-grid">
-
-          <!-- Work Experience -->
-          <div class="timeline-col" data-aos="fade-up" data-aos-duration="600">
-            <h3 class="timeline-title" data-i18n="resume.work-col">Work Experience</h3>
-
-            <article class="timeline-item">
-              <h4 class="timeline-role" data-i18n="work1.role">Data Scientist</h4>
-              <span class="timeline-date" data-i18n="work1.date">Feb 2026 – Present</span>
-              <span class="timeline-badge" data-i18n="work1.badge">Current</span>
-              <p class="timeline-org" data-i18n="work1.org">Rakuten · Tokyo, Japan</p>
-            </article>
-
-            <article class="timeline-item">
-              <h4 class="timeline-role" data-i18n="work2.role">Data Scientist</h4>
-              <span class="timeline-date" data-i18n="work2.date">Jan 2025 – Jan 2026</span>
-              <p class="timeline-org" data-i18n="work2.org">Quest Global · Kumamoto, Japan</p>
-              <ul>
-                <li data-i18n="work2.li1">Built CV anomaly detection for semiconductor equipment (temperature/humidity controllers).</li>
-                <li data-i18n="work2.li2">Developed predictive maintenance models for conveyor belt RUL prediction.</li>
-                <li data-i18n="work2.li3">Created etching rate recipe optimization web app using Flask.</li>
-                <li data-i18n="work2.li4">Designed Power BI executive dashboards and a custom LLM chatbot visual using Azure API.</li>
-                <li data-i18n="work2.li5">Developed KNIME workflows and Selenium automation to improve operational efficiency.</li>
-              </ul>
-            </article>
-
-            <article class="timeline-item">
-              <h4 class="timeline-role" data-i18n="work3.role">Machine Learning Engineer</h4>
-              <span class="timeline-date" data-i18n="work3.date">Oct 2022 – Dec 2024</span>
-              <p class="timeline-org" data-i18n="work3.org">SOHGA Co., Ltd · Tokyo, Japan</p>
-              <ul>
-                <li data-i18n="work3.li1">Built in-browser ML apps using TensorFlow.js (classification model builder, farm animal segmentation).</li>
-                <li data-i18n="work3.li2">Developed Darts keypoint detection system optimized for edge devices via ONNX.</li>
-                <li data-i18n="work3.li3">Enhanced ANPR model accuracy from 96% to 99.5% and latency from 250ms to 5.6ms.</li>
-              </ul>
-            </article>
-
-            <article class="timeline-item">
-              <h4 class="timeline-role" data-i18n="work4.role">Research Intern: 3D Keypoint Detection</h4>
-              <span class="timeline-date" data-i18n="work4.date">Nov 2021 – Oct 2022</span>
-              <p class="timeline-org" data-i18n="work4.org">SOHGA Co., Ltd · Tokyo, Japan</p>
-              <p data-i18n="work4.desc">Researched 3D keypoint detection using monocular cameras.</p>
-            </article>
-
-            <article class="timeline-item">
-              <h4 class="timeline-role" data-i18n="work5.role">CTO</h4>
-              <span class="timeline-date" data-i18n="work5.date">Jul 2023 – Sep 2023</span>
-              <p class="timeline-org" data-i18n="work5.org">Ferocite · Bengaluru, India</p>
-              <ul>
-                <li data-i18n="work5.li1">Led tech stack decisions, developer hiring, and product roadmap at an early-stage startup.</li>
-                <li data-i18n="work5.li2">Contributed to client negotiations and closing deals in the first fiscal quarter.</li>
-              </ul>
-            </article>
-
-            <article class="timeline-item">
-              <h4 class="timeline-role" data-i18n="work6.role">Data Annotation &amp; Quality Control Intern</h4>
-              <span class="timeline-date" data-i18n="work6.date">Feb 2022 – Apr 2022</span>
-              <p class="timeline-org" data-i18n="work6.org">Wobot.ai · India</p>
-              <ul>
-                <li data-i18n="work6.li1">Labeled 2000+ camera feed images daily for computer vision model training.</li>
-                <li data-i18n="work6.li2">Promoted to QC in 2 months for reaching benchmark annotation accuracy.</li>
-              </ul>
-            </article>
-
+    <section id="resume">
+      <p class="shade"><b lang="ja">紺</b><span data-i18n="shade.4">Kon, navy</span></p>
+      <h2 data-i18n="resume.heading">Five years in, each one deeper.</h2>
+      <div class="jobs">
+        <!-- Strips share one scale: Nov 2021 to Dec 2026, 62 months -->
+        <div class="years" aria-hidden="true"><span style="--a:3.23%">2022</span><span style="--a:22.58%">2023</span><span style="--a:41.94%">2024</span><span style="--a:61.29%">2025</span><span style="--a:80.65%">2026</span></div>
+        <article class="job">
+          <div class="strip" aria-hidden="true"><i style="--a:82.26%;--w:17.74%"></i></div>
+          <div class="job-in">
+            <div><h3 data-i18n="work1.role">Senior Data Scientist</h3><p class="org" data-i18n="work1.org">Rakuten · Tokyo, Japan</p><p data-i18n="work1.date">Feb 2026 – Present</p></div>
+            <ul><li data-i18n="work1.li1">Own identity fraud detection across Rakuten Ichiba and other services, from problem definition to model validation and business impact.</li><li data-i18n="work1.li2">Work with teams in India to build, validate and run the production pipeline.</li></ul>
           </div>
-
-          <!-- Education + Certifications -->
-          <div class="timeline-col" data-aos="fade-up" data-aos-duration="600" data-aos-delay="100">
-            <h3 class="timeline-title" data-i18n="resume.edu-col">Education</h3>
-
-            <article class="timeline-item">
-              <h4 class="timeline-role" data-i18n="edu1.role">B.Tech in Electrical &amp; Electronics Engineering</h4>
-              <span class="timeline-date" data-i18n="edu1.date">2018 – 2022</span>
-              <span class="timeline-badge" data-i18n="edu1.badge">CGPA 9.2 / 10</span>
-              <p class="timeline-org" data-i18n="edu1.org">REVA University, Bangalore, India</p>
-            </article>
-
-            <h3 class="timeline-title" data-i18n="resume.cert-col" style="margin-top: 48px;">Certifications</h3>
-
-            <article class="timeline-item">
-              <h4 class="timeline-role" data-i18n="cert1.role">Japanese Language Proficiency (JLPT N2)</h4>
-              <p class="timeline-org" data-i18n="cert1.org">Japan Foundation</p>
-            </article>
-
-            <article class="timeline-item">
-              <h4 class="timeline-role" data-i18n="cert2.role">AI Coder: Vibe Coder to Agentic Engineer</h4>
-              <span class="timeline-date" data-i18n="cert2.date">Mar 2026</span>
-              <p class="timeline-org" data-i18n="cert2.org">Udemy</p>
-            </article>
-
-            <article class="timeline-item">
-              <h4 class="timeline-role" data-i18n="cert3.role">Agent Skills with Anthropic</h4>
-              <span class="timeline-date" data-i18n="cert3.date">Feb 2026</span>
-              <p class="timeline-org" data-i18n="cert3.org">DeepLearning.AI</p>
-            </article>
-
-            <article class="timeline-item">
-              <h4 class="timeline-role" data-i18n="cert4.role">Claude Code: A Highly Agentic Coding Assistant</h4>
-              <span class="timeline-date" data-i18n="cert4.date">Feb 2026</span>
-              <p class="timeline-org" data-i18n="cert4.org">DeepLearning.AI</p>
-            </article>
-
-            <article class="timeline-item">
-              <h4 class="timeline-role" data-i18n="cert5.role">MLOps with Databricks</h4>
-              <span class="timeline-date" data-i18n="cert5.date">Jan 2026</span>
-              <p class="timeline-org" data-i18n="cert5.org">LinkedIn Learning</p>
-            </article>
-
-            <article class="timeline-item">
-              <h4 class="timeline-role" data-i18n="cert6.role">Build REST APIs with FastAPI</h4>
-              <span class="timeline-date" data-i18n="cert6.date">Jan 2026</span>
-              <p class="timeline-org" data-i18n="cert6.org">LinkedIn Learning</p>
-            </article>
-
-            <article class="timeline-item">
-              <h4 class="timeline-role" data-i18n="cert7.role">PySpark Essential Training</h4>
-              <span class="timeline-date" data-i18n="cert7.date">Jan 2026</span>
-              <p class="timeline-org" data-i18n="cert7.org">LinkedIn Learning</p>
-            </article>
-
+        </article>
+        <article class="job">
+          <div class="strip" aria-hidden="true"><i style="--a:61.29%;--w:22.58%"></i></div>
+          <div class="job-in">
+            <div><h3 data-i18n="work2.role">Senior Data Scientist</h3><p class="org" data-i18n="work2.org">Quest Global · Kumamoto, Japan</p><p data-i18n="work2.date">Jan 2025 – Feb 2026</p></div>
+            <ul><li data-i18n="work2.li1">Built an LLM assistant inside Power BI on Azure OpenAI, grounded in the dashboard data engineers had filtered.</li><li data-i18n="work2.li2">Deployed computer vision that detects anomalies in temperature and humidity controllers.</li><li data-i18n="work2.li3">Built predictive maintenance models that estimate the remaining life of conveyor belts.</li><li data-i18n="work2.li4">Made a Flask app for etching-rate recipes, plus Power BI dashboards, KNIME workflows and Selenium automation.</li></ul>
           </div>
+        </article>
+        <article class="job">
+          <div class="strip" aria-hidden="true"><i style="--a:17.74%;--w:43.55%"></i></div>
+          <div class="job-in">
+            <div><h3 data-i18n="work3.role">Machine Learning Engineer</h3><p class="org" data-i18n="work3.org">SOHGA Co., Ltd · Tokyo, Japan</p><p data-i18n="work3.date">Oct 2022 – Dec 2024</p></div>
+            <ul><li data-i18n="work3.li1">Built in-browser ML apps using TensorFlow.js (classification model builder, farm animal segmentation).</li><li data-i18n="work3.li2">Developed Darts keypoint detection system optimized for edge devices via ONNX.</li><li data-i18n="work3.li3">Enhanced ANPR model accuracy from 96% to 99.5% and latency from 250ms to 5.6ms.</li></ul>
+          </div>
+        </article>
+        <article class="job">
+          <div class="strip" aria-hidden="true"><i style="--a:32.26%;--w:4.84%"></i></div>
+          <div class="job-in">
+            <div><h3 data-i18n="work5.role">CTO</h3><p class="org" data-i18n="work5.org">Ferocite · Bengaluru, India</p><p data-i18n="work5.date">Jul 2023 – Sep 2023</p></div>
+            <ul><li data-i18n="work5.li1">Led tech stack decisions, developer hiring, and product roadmap at an early-stage startup.</li><li data-i18n="work5.li2">Contributed to client negotiations and closing deals in the first fiscal quarter.</li></ul>
+          </div>
+        </article>
+        <article class="job">
+          <div class="strip" aria-hidden="true"><i style="--a:4.84%;--w:4.84%"></i></div>
+          <div class="job-in">
+            <div><h3 data-i18n="work6.role">Data Annotation &amp; Quality Control Intern</h3><p class="org" data-i18n="work6.org">Wobot.ai · India</p><p data-i18n="work6.date">Feb 2022 – Apr 2022</p></div>
+            <ul><li data-i18n="work6.li1">Labeled 2000+ camera feed images daily for computer vision model training.</li><li data-i18n="work6.li2">Promoted to QC in 2 months for reaching benchmark annotation accuracy.</li></ul>
+          </div>
+        </article>
+        <article class="job">
+          <div class="strip" aria-hidden="true"><i style="--a:0%;--w:17.74%"></i></div>
+          <div class="job-in">
+            <div><h3 data-i18n="work4.role">Research Intern: 3D Keypoint Detection</h3><p class="org" data-i18n="work4.org">SOHGA Co., Ltd · Tokyo, Japan</p><p data-i18n="work4.date">Nov 2021 – Oct 2022</p></div>
+            <ul><li data-i18n="work4.desc">Researched 3D keypoint detection using monocular cameras.</li></ul>
+          </div>
+        </article>
+      </div>
+      <div class="study">
+        <div>
+          <h3 data-i18n="resume.edu-col">Education</h3>
+          <b data-i18n="edu1.role">B.Tech in Electrical &amp; Electronics Engineering</b>
+          <p data-i18n="edu1.org">REVA University, Bangalore, India</p>
+          <p><span data-i18n="edu1.date">2018 – 2022</span>, <span data-i18n="edu1.badge">GPA 9.24 / 10</span></p>
+        </div>
+        <div>
+          <h3 data-i18n="resume.cert-col">Certifications</h3>
+          <ul class="certs">
+            <li><b data-i18n="cert1.role">Japanese Language Proficiency (JLPT N2)</b><span data-i18n="cert1.org">Japan Foundation</span></li>
+            <li><b data-i18n="c.hf">AI Agents Fundamentals</b><span>Hugging Face</span></li>
+            <li><b data-i18n="c.az">Azure AI Fundamentals</b><span>Microsoft</span></li>
+            <li><b data-i18n="c.pl">PL-300 Power BI</b><span>Microsoft</span></li>
+            <li><b data-i18n="c.tf">TensorFlow Developer</b><span>DeepLearning.AI</span></li>
+            <li><b data-i18n="c.ma">Maths for Machine Learning</b><span>DeepLearning.AI</span></li>
+            <li><b data-i18n="cert2.role">AI Coder: Vibe Coder to Agentic Engineer</b><span data-i18n="cert2.org">Udemy</span>, <span data-i18n="cert2.date">Mar 2026</span></li>
+            <li><b data-i18n="cert3.role">Agent Skills with Anthropic</b><span data-i18n="cert3.org">DeepLearning.AI</span>, <span data-i18n="cert3.date">Feb 2026</span></li>
+            <li><b data-i18n="cert4.role">Claude Code: A Highly Agentic Coding Assistant</b><span data-i18n="cert4.org">DeepLearning.AI</span>, <span data-i18n="cert4.date">Feb 2026</span></li>
+            <li><b data-i18n="cert5.role">MLOps with Databricks</b><span data-i18n="cert5.org">LinkedIn Learning</span>, <span data-i18n="cert5.date">Jan 2026</span></li>
+            <li><b data-i18n="cert6.role">Build REST APIs with FastAPI</b><span data-i18n="cert6.org">LinkedIn Learning</span>, <span data-i18n="cert6.date">Jan 2026</span></li>
+            <li><b data-i18n="cert7.role">PySpark Essential Training</b><span data-i18n="cert7.org">LinkedIn Learning</span>, <span data-i18n="cert7.date">Jan 2026</span></li>
+          </ul>
         </div>
       </div>
-    </section><!-- End Resume Section -->
+    </section>
 
-    <!-- ======= Contact Section ======= -->
-    <section id="contact" class="contact noise-overlay">
-      <div class="section-container">
-        <div class="contact-inner" data-aos="fade-up" data-aos-duration="600">
-          <p class="section-eyebrow" data-i18n="contact.eyebrow">Contact</p>
-          <h2 class="section-heading" data-i18n="contact.heading">Let's work together.</h2>
-          <p class="contact-subtext" data-i18n="contact.subtext">I'm open to new opportunities, collaborations, and interesting projects. Based in Tokyo, feel free to reach out in English or Japanese.</p>
-
-          <div class="contact-links">
-            <a href="mailto:akshaydilip.official@gmail.com" class="contact-link">
-              <i class="bi bi-envelope contact-link-icon"></i>
-              <div class="contact-link-body">
-                <span class="contact-link-label" data-i18n="contact.email-label">Email</span>
-                <span class="contact-link-value">akshaydilip.official@gmail.com</span>
-              </div>
-              <i class="bi bi-arrow-up-right contact-link-arrow"></i>
-            </a>
-
-            <a href="https://www.linkedin.com/in/akshaydilipkumar/" class="contact-link">
-              <i class="bi bi-linkedin contact-link-icon"></i>
-              <div class="contact-link-body">
-                <span class="contact-link-label" data-i18n="contact.linkedin-label">LinkedIn</span>
-                <span class="contact-link-value">akshaydilipkumar</span>
-              </div>
-              <i class="bi bi-arrow-up-right contact-link-arrow"></i>
-            </a>
-
-            <a href="https://github.com/adkbbx" class="contact-link">
-              <i class="bi bi-github contact-link-icon"></i>
-              <div class="contact-link-body">
-                <span class="contact-link-label" data-i18n="contact.github-label">GitHub</span>
-                <span class="contact-link-value">adkbbx</span>
-              </div>
-              <i class="bi bi-arrow-up-right contact-link-arrow"></i>
-            </a>
-          </div>
+    <section id="contact">
+      <p class="shade"><b lang="ja">勝色</b><span data-i18n="shade.5">Kachi-iro, the colour of victory</span></p>
+      <div class="slot" data-slot="face" aria-hidden="true"></div>
+      <div class="contact-in">
+        <h2 data-i18n="contact.heading">Let's make something.</h2>
+        <p data-i18n="contact.subtext">I am in Tokyo and open to new roles, collaborations and odd ideas. Write in English or Japanese.</p>
+        <a class="mail" href="mailto:akshaydilip.official@gmail.com">akshaydilip.official@gmail.com</a>
+        <div class="links">
+          <a href="https://www.linkedin.com/in/akshaydilipkumar/">LinkedIn</a>
+          <a href="https://github.com/adkbbx">GitHub</a>
+          <a href="https://huggingface.co/adkbbx">Hugging Face</a>
+          <a href="https://medium.com/@akshaydilipkumar">Medium</a>
         </div>
+        <footer>
+          <span>&copy; 2026 Akshay Dilip Kumar</span>
+          <span id="view-count" hidden><span id="view-number"></span> <span data-i18n="footer.views">views</span></span>
+        </footer>
       </div>
-    </section><!-- End Contact Section -->
-
-    <!-- ======= Footer ======= -->
-    <footer id="footer">
-      <div class="footer-inner">
-        <p>&copy; 2026 Akshay Dilip Kumar &nbsp;·&nbsp; <span id="view-count" style="opacity:0;transition:opacity 0.4s">👁 <span id="view-number">—</span> <span data-i18n="footer.views">views</span></span></p>
-      </div>
-    </footer>
-
-  </main><!-- End #main -->
-
-  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+    </section>
+  </main>
 
   <!-- ======= AI Chat Widget ======= -->
   <div id="chat-widget">
@@ -567,21 +362,11 @@
   </div>
   <!-- End AI Chat Widget -->
 
-  <!-- Vendor JS Files -->
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/typed.js/typed.min.js"></script>
-
-  <!-- Main JS File -->
-  <script src="assets/js/main.js"></script>
-
-  <!-- i18n Language Switcher (after main.js so __typedInstance is set first) -->
   <script src="assets/js/i18n.js"></script>
-
-  <!-- AI Chat Widget -->
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/portrait.js"></script>
+  <script src="assets/js/dye.js"></script>
   <script src="assets/js/chat.js"></script>
-
-
 </body>
 
 </html>
