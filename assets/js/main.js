@@ -31,6 +31,14 @@
     thumb.style.opacity = at < 0 ? 0 : 1;
     if (at >= 0) { thumb.style.width = links[at].offsetWidth + 'px'; thumb.style.transform = `translateX(${links[at].offsetLeft}px)`; }
   };
+  // Phones and tablets: the dock leaves while you read down and returns when you scroll up
+  const bar = $('#dock'); let was = scrollY, hold = 0;
+  bar.addEventListener('click', () => { hold = performance.now() + 1800; });
+  addEventListener('scroll', () => {
+    const y = scrollY, d = y - was; if (Math.abs(d) < 8) return; was = y;
+    const end = innerHeight + y > root.scrollHeight - 120;
+    bar.toggleAttribute('data-away', innerWidth < 900 && d > 0 && y > 160 && !end && performance.now() > hold);
+  }, { passive: true });
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
   addEventListener('resize', mark);
   new MutationObserver(() => requestAnimationFrame(mark)).observe(root, { attributes: true, attributeFilter: ['lang'] });
