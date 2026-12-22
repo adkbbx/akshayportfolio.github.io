@@ -7,27 +7,25 @@
 
   // Theme: the button names the theme you would switch to
   const themeBtn = $('.theme-toggle');
-  const label = () => { themeBtn.textContent = window.__i18n.t(root.dataset.theme === 'light' ? 'theme.dark' : 'theme.light'); };
+  const label = () => { themeBtn.textContent = window.__i18n.t(root.dataset.theme === 'dark' ? 'theme.light' : 'theme.dark'); };
   themeBtn.addEventListener('click', () => {
-    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next; save('theme', next); label();
   });
+  new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ['lang'] });
   label();
 
-  // Menu (phones)
-  const menuBtn = $('.menu-toggle'), nav = $('#navbar');
-  const setMenu = open => {
-    nav.classList.toggle('open', open); root.classList.toggle('menu-open', open);
-    menuBtn.setAttribute('aria-expanded', open);
-    menuBtn.textContent = window.__i18n.t(open ? 'nav.close' : 'nav.menu');
+  // Dock: mark the section being read
+  const links = [...document.querySelectorAll('#dock a')], marks = links.map(a => $(a.hash));
+  let queued = false;
+  const mark = () => {
+    queued = false;
+    let at = -1; marks.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .45) at = i; });
+    if (innerHeight + scrollY > root.scrollHeight - 8) at = marks.length - 1;
+    links.forEach((a, i) => i === at ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
   };
-  menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
-  nav.addEventListener('click', e => { if (e.target.closest('a,button')) setMenu(false); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); } });
-  new MutationObserver(() => { label(); setMenu(nav.classList.contains('open')); }).observe(root, { attributes: true, attributeFilter: ['lang'] });
-
-  // The menu can open the chat panel too
-  $('#ask').addEventListener('click', () => $('#chat-toggle').click());
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+  mark();
 
   // View counter
   fetch('https://jolly-sky-5ae9.sandhyadilip88.workers.dev/views')

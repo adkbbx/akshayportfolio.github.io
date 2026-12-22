@@ -10,9 +10,8 @@
   const translations = {
     en: {
       // Nav
-      'nav.about':    'About',
       'nav.projects': 'Work',
-      'nav.resume':   'Credits',
+      'nav.resume':   'Experience',
       'nav.contact':  'Contact',
 
       // About
@@ -20,7 +19,7 @@
       'about.bio2-html':      'Lately I build agents: research agents that must cite their sources, and voice agents that run on local open-weight models. I work in English and Japanese, and hold the <strong>JLPT N2</strong>.',
 
       // Projects
-      'projects.heading': 'Work',
+      'projects.heading': 'Selected work',
 
       'proj1.title':    'Anomaly detection',
       'proj1.desc':     'A vision system that watches temperature and humidity controllers at a leading semiconductor manufacturer and flags the odd one out, so maintenance happens before the line stops.',
@@ -40,6 +39,7 @@
       'proj9.desc-html':'Hardware stack for a Janitor Robot at the IISc-hosted ArtPark competition. Qualified in the proposal round, placing in the <strong>top 29 teams</strong> in India.',
 
       // Resume
+      'resume.heading':  'Experience',
       'resume.cert-col': 'Certifications',
 
       'work1.role':  'Senior Data Scientist',
@@ -99,7 +99,7 @@
       'cert7.org':   'LinkedIn Learning',
 
       // Contact
-      'contact.heading':        'Write to me',
+      'contact.heading':        'Get in touch',
       'contact.subtext':        'I am in Tokyo and open to new roles, collaborations and odd ideas. Write in English or Japanese.',
 
       // Footer
@@ -120,35 +120,32 @@
 
       // Redesign
       'w1.title': 'Before I Call',
-      'w1.desc': 'Rehearse a phone call before you have to make it. The agent plays the clinic, the building manager or the delivery driver, in Japanese or English, and helps mid-call without interrupting. It can also run fully offline.',
+      'w1.desc': 'Rehearse a phone call before you make it. A voice agent plays the other side in Japanese or English, and helps without interrupting.',
       'w2.title': 'GTM Shortlist',
-      'w2.desc': 'A research agent that has to prove what it says. Every claim needs an exact quote from a page it fetched, and a second model checks each quote blind. Across 17 live runs, the checker threw out 120 of 354 quotes.',
+      'w2.desc': 'A research agent that must prove its claims. A second model checks every quote blind, and threw out 120 of 354.',
       'w3.title': 'Aoandon',
-      'w3.desc': 'Meiji-era ghost stories, told by lantern light. Gemma 4 retold 53 scenes at five JLPT levels, and automated checks cover kanji level, vocabulary and faithfulness to the original. No level contains a kanji above its grade.',
+      'w3.desc': 'Meiji-era ghost stories, retold by Gemma 4 at five JLPT levels. Automated checks confirm no level contains a kanji above its grade.',
       'w4.title': 'NapQuest',
-      'w4.desc': 'Give it a goal and it plays the game for you. A local open-weight model turns the goal into an intent, then picks only legal moves until it gets there. In a real-model replay it reached the top level in 40 actions.',
+      'w4.desc': 'Give it a goal and it plays the game for you. It runs on a local open-weight model and picks only legal moves.',
       'w5.title': 'Ask the dashboard',
       'w5.desc': 'An Azure OpenAI assistant built into Power BI at a semiconductor manufacturer. It answers from the data an engineer has already filtered, so analysis that took up to 10 minutes takes seconds.',
       'work1.li1': 'Own identity fraud detection across Rakuten Ichiba and other services, from problem definition to model validation and business impact.',
       'work1.li2': 'Work with teams in India to build, validate and run the production pipeline.',
       'nav.menu': 'Menu',
       'nav.close': 'Close',
-      'nav.ask': 'Ask my AI',
+      'nav.ask': 'Ask AI',
       'theme.light': 'Light',
       'theme.dark': 'Dark',
-      'hero.note': 'Machine learning engineer in Tokyo',
-      'hero.say': 'By day I catch fraud at Rakuten. The rest of the time I build AI agents.',
       'w1.won': 'Overall Winner, DEV Hacktoberfest Weekend Challenge 2026',
-      'work.with': 'Made with',
-      'site.heading': 'On the job',
+      'site.heading': 'For clients and employers',
       'more.older': 'Earlier projects',
       'resume.did': 'What I did',
-      'b.written': 'written in',
-      'b.agents': 'agents built with',
-      'b.trained': 'models trained in',
-      'b.shipped': 'shipped on',
-      'b.also': 'also featuring',
-      'b.and': 'and',
+      'hero.role': 'Machine learning engineer in Tokyo',
+      'tools.heading': 'Tools',
+      'tools.lang': 'Languages',
+      'tools.agents': 'Agents and LLMs',
+      'tools.ml': 'Machine learning',
+      'tools.infra': 'Shipping',
       'work1.at': 'Tokyo, Japan',
       'work2.at': 'Kumamoto, Japan',
       'work3.at': 'Tokyo, Japan',
@@ -159,17 +156,16 @@
 
     ja: {
       // Nav
-      'nav.about':    '概要',
       'nav.projects': '制作',
       'nav.resume':   '経歴',
-      'nav.contact':  'お問い合わせ',
+      'nav.contact':  '連絡先',
 
       // About
       'about.bio1':           'インドで電気工学を学び、この5年間は日本の企業で、本番環境で動くAIを作ってきました。楽天での不正検知、エッジデバイス上のコンピュータビジョン、そして現場のエンジニアが業務で使うアシスタントなどです。',
       'about.bio2-html':      '最近はエージェント開発に力を入れています。出典の提示を必須にしたリサーチエージェントや、ローカルのオープンウェイトモデルで動く音声エージェントなどです。英語と日本語で仕事をしており、<strong>JLPT N2</strong>を取得しています。',
 
       // Projects
-      'projects.heading': '制作',
+      'projects.heading': '主な制作',
 
       'proj1.title':    '設備異常検知',
       'proj1.desc':     '大手半導体メーカーの温湿度コントローラを見守り、異常を知らせるビジョンシステム。ラインが止まる前にメンテナンスできます。',
@@ -189,6 +185,7 @@
       'proj9.desc-html':'IISc主催のArtParkコンペティション向けジャニターロボットのハードウェアスタックを担当。提案ラウンドを通過し、<strong>インド全国上位29チーム</strong>に選出。',
 
       // Resume
+      'resume.heading':  '経歴',
       'resume.cert-col': '資格・認定',
 
       'work1.role':  'シニアデータサイエンティスト',
@@ -269,13 +266,13 @@
 
       // Redesign
       'w1.title': 'Before I Call',
-      'w1.desc': '苦手な電話を、かける前に練習できます。クリニック、管理人、配達員などをエージェントが日本語か英語で演じ、通話をさえぎらずに手助けします。完全オフラインでも動作します。',
+      'w1.desc': '電話をかける前に練習できます。音声エージェントが日本語か英語で相手役を務め、通話をさえぎらずに手助けします。',
       'w2.title': 'GTM Shortlist',
-      'w2.desc': '主張には必ず証拠を求めるリサーチエージェント。取得したページからの正確な引用を必須とし、別のモデルが先入観なしに一つずつ検証します。17回の実運用で、354件の引用のうち120件を却下しました。',
+      'w2.desc': '主張に必ず証拠を求めるリサーチエージェント。別のモデルが引用を一つずつ検証し、354件中120件を却下しました。',
       'w3.title': 'Aoandon',
-      'w3.desc': '行灯のあかりで読む、明治の怪談。Gemma 4が53の場面を5つのJLPTレベルで語り直し、漢字レベル、語彙、原文への忠実さを自動で検証しています。どのレベルにも範囲外の漢字はありません。',
+      'w3.desc': '明治の怪談を、Gemma 4が5つのJLPTレベルで語り直します。どのレベルにも範囲外の漢字がないことを自動で検証しています。',
       'w4.title': 'NapQuest',
-      'w4.desc': '目標を伝えると、代わりにゲームを進めてくれます。ローカルのオープンウェイトモデルが目標を意図に変換し、達成するまでルール上可能な行動だけを選びます。実モデルのリプレイでは40手で最高レベルに到達しました。',
+      'w4.desc': '目標を伝えると、代わりにゲームを進めてくれます。ローカルのオープンウェイトモデルで動き、ルール上可能な行動だけを選びます。',
       'w5.title': 'ダッシュボードに聞く',
       'w5.desc': '半導体メーカーのPower BIに組み込んだAzure OpenAIアシスタント。エンジニアが絞り込んだデータをもとに回答し、最大10分かかっていた分析が数秒で済むようになりました。',
       'work1.li1': '楽天市場をはじめとするサービスのなりすまし不正検知を、課題設定からモデル検証、事業効果まで担当。',
@@ -285,19 +282,16 @@
       'nav.ask': 'AIに質問',
       'theme.light': 'ライト',
       'theme.dark': 'ダーク',
-      'hero.note': '東京の機械学習エンジニア',
-      'hero.say': '昼は楽天で不正を見つけ、それ以外の時間はAIエージェントを作っています。',
       'w1.won': 'DEV Hacktoberfest Weekend Challenge 2026 総合優勝',
-      'work.with': '使用技術：',
       'site.heading': '業務での開発',
       'more.older': '以前のプロジェクト',
       'resume.did': '担当業務',
-      'b.written': '言語',
-      'b.agents': 'エージェント',
-      'b.trained': '機械学習',
-      'b.shipped': 'インフラ',
-      'b.also': 'その他',
-      'b.and': 'と',
+      'hero.role': '東京の機械学習エンジニア',
+      'tools.heading': 'ツール',
+      'tools.lang': '言語',
+      'tools.agents': 'エージェントとLLM',
+      'tools.ml': '機械学習',
+      'tools.infra': '開発・運用',
       'work1.at': '東京、日本',
       'work2.at': '熊本、日本',
       'work3.at': '東京、日本',
