@@ -6,9 +6,11 @@ Personal portfolio website showcasing my work as a Machine Learning Engineer bas
 
 ## The idea
 
-Quiet and monochrome, with frosted glass only where something sits on top of a picture: the name over the portrait, captions over the project screenshots, the menu and the chat.
+The site is neutral so the work can bring the colour. A magazine cover opens it, with the name behind the portrait. Each project then takes a full screen in a colour sampled from its own app.
 
-- Phones first, with a wider layout from 800px and a thumb-reach dock
+The design rules (grid, spacing, type, colour, glass, corners, motion) are written at the top of `assets/css/style.css`. New sections should follow them.
+
+- Phones first, with a wider layout from 900px and a thumb-reach dock
 - Real screenshots of the live projects (`assets/img/work/`, a tall and a wide crop of each)
 - Light and dark, English and Japanese
 - AI chat assistant powered by OpenRouter

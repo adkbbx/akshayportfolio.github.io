@@ -108,7 +108,6 @@
       // Chat
       'chat.toggle-label':    'Ask my AI about me',
       'chat.header-name':     "Akshay's AI",
-      'chat.header-status':   'Online',
       'chat.greeting':        "Hi! I'm Akshay's AI assistant. Ask me anything about his background, projects, skills, or how to get in touch.",
       'chat.placeholder':     'Ask about Akshay…',
       'chat.suggestion1':     'What projects has Akshay built?',
@@ -137,7 +136,8 @@
       'theme.light': 'Light',
       'theme.dark': 'Dark',
       'w1.won': 'Overall Winner, DEV Hacktoberfest Weekend Challenge 2026',
-      'site.heading': 'For clients and employers',
+      'site.heading': 'Built at work',
+      'w5.fig': '10 min → seconds',
       'more.older': 'Earlier projects',
       'resume.did': 'What I did',
       'hero.role': 'Machine learning engineer in Tokyo',
@@ -254,7 +254,6 @@
       // Chat
       'chat.toggle-label':    'AIに質問する',
       'chat.header-name':     'アクシャイのAI',
-      'chat.header-status':   'オンライン',
       'chat.greeting':        'こんにちは！アクシャイのAIアシスタントです。経歴・プロジェクト・スキル、または連絡先についてお気軽にどうぞ。',
       'chat.placeholder':     'アクシャイについて質問する…',
       'chat.suggestion1':     'どんなプロジェクトを作りましたか？',
@@ -284,6 +283,7 @@
       'theme.dark': 'ダーク',
       'w1.won': 'DEV Hacktoberfest Weekend Challenge 2026 総合優勝',
       'site.heading': '業務での開発',
+      'w5.fig': '10分 → 数秒',
       'more.older': '以前のプロジェクト',
       'resume.did': '担当業務',
       'hero.role': '東京の機械学習エンジニア',
