@@ -63,7 +63,7 @@
       if (!isOpen) panel.setAttribute('hidden', '');
     }, 400); // matches --transition-slow
 
-    toggle.focus();
+    toggle.focus({ preventScroll: true }); // it can be a long way down the page
     document.removeEventListener('keydown', handleEscape);
   }
 
