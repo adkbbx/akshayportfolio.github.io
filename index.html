@@ -36,7 +36,7 @@
   <main>
     <section id="hero">
       <h1>Akshay <span>Dilip Kumar</span></h1>
-      <img class="me" src="assets/img/akshay-cutout.webp" alt="Portrait of Akshay" width="788" height="724">
+      <picture><source media="(min-width: 900px)" srcset="assets/img/akshay-cutout.webp" width="788" height="724"><img class="me" src="assets/img/akshay-cutout-tall.webp" alt="Portrait of Akshay" width="788" height="788"></picture>
       <div class="grid"><div class="pane">
         <p>Akshay Dilip Kumar</p>
         <p data-i18n="hero.role">Machine learning engineer in Tokyo</p>
@@ -61,19 +61,23 @@
           </div>
         </div>
         <div class="screen wide"><img src="assets/img/work/before-i-call-wide.jpg" width="1800" height="1125" alt="Before I Call, ready to start a practice phone call" loading="lazy"></div>
-        <div class="screen tall"><picture><source media="(min-width: 600px)" srcset="assets/img/work/before-i-call-moment.jpg"><img src="assets/img/work/before-i-call-tall.jpg" width="780" height="1040" alt="Before I Call on a phone" loading="lazy"></picture></div>
+        <div class="screen tall call"><div>
+          <div data-step="0"><p class="who" data-i18n="call.demo">Try it, with sound</p><p class="line" data-i18n="call.ring">Your building manager is calling.</p></div>
+          <div data-step="1" aria-live="polite" hidden><p class="who" data-i18n="call.who">Tanaka, building manager</p><p class="line" lang="ja"><ruby>管理会社<rt>かんりがいしゃ</rt></ruby>の<ruby>田中<rt>たなか</rt></ruby>です。どうされましたか？</p><p class="means" data-i18n="call.en1">This is Tanaka from the building management company. How can I help?</p></div>
+          <div data-step="2" aria-live="polite" hidden><p class="who" data-i18n="call.you">You</p><p class="line" lang="ja"><ruby>洗濯機<rt>せんたくき</rt></ruby>から<ruby>水<rt>みず</rt></ruby>が<ruby>漏<rt>も</rt></ruby>れています。</p><p class="means" data-i18n="call.en2">Water is leaking from my washing machine.</p></div>
+          <button type="button"><span data-i18n="call.take">Take the call</span></button>
+        </div></div>
       </article>
 
-      <article class="work grid f-aoandon">
-        <div class="text">
+      <article class="work f-aoandon">
+        <picture class="room"><source media="(min-width: 600px)" srcset="assets/img/work/aoandon-room-wide.jpg" width="2160" height="1350"><img src="assets/img/work/aoandon-room-tall.jpg" width="780" height="1688" alt="Aoandon's tatami room at night, lit by a paper lantern and a hundred candles" loading="lazy"></picture>
+        <div class="pane">
           <h3 data-i18n="w3.title">Aoandon</h3>
           <div class="say">
             <p data-i18n="w3.desc">Meiji-era ghost stories, retold by Gemma 4 at five JLPT levels. Automated checks confirm no level contains a kanji above its grade.</p>
             <a class="go" href="https://aoandon.onrender.com">aoandon.onrender.com</a>
           </div>
         </div>
-        <div class="screen wide"><img src="assets/img/work/aoandon-wide.jpg" width="1800" height="1125" alt="Aoandon, a dark tatami room lit by a paper lantern and rows of candles" loading="lazy"></div>
-        <div class="screen tall"><picture><source media="(min-width: 600px)" srcset="assets/img/work/aoandon-moment.jpg"><img src="assets/img/work/aoandon-tall.jpg" width="780" height="1040" alt="Aoandon on a phone" loading="lazy"></picture></div>
       </article>
 
       <article class="work grid f-gtm">
@@ -85,7 +89,7 @@
           </div>
         </div>
         <div class="screen wide"><img src="assets/img/work/gtm-shortlist-wide.jpg" width="1800" height="1125" alt="GTM Shortlist, asking for a company website" loading="lazy"></div>
-        <div class="screen tall"><picture><source media="(min-width: 600px)" srcset="assets/img/work/gtm-shortlist-moment.jpg"><img src="assets/img/work/gtm-shortlist-tall.jpg" width="780" height="1040" alt="GTM Shortlist on a phone" loading="lazy"></picture></div>
+        <div class="screen tall"><picture><source media="(min-width: 1px)" srcset="assets/img/work/gtm-shortlist-moment.jpg"><img src="assets/img/work/gtm-shortlist-tall.jpg" width="780" height="1040" alt="GTM Shortlist on a phone" loading="lazy"></picture></div>
       </article>
 
       <article class="work grid f-nap">
@@ -104,8 +108,8 @@
     <section id="jobs">
       <div class="grid"><h2 data-i18n="site.heading">Built at work</h2></div>
       <ul class="rows">
-        <li class="grid"><h3 data-i18n="w5.title">Ask the dashboard</h3><div><p class="fig" data-i18n="w5.fig">10 min → seconds</p><p data-i18n="w5.desc">An Azure OpenAI assistant built into Power BI at a semiconductor manufacturer. It answers from the data an engineer has already filtered, so analysis that took up to 10 minutes takes seconds.</p></div></li>
-        <li class="grid"><h3 data-i18n="proj5.title">Number plate recognition</h3><div><p class="fig">250 → 5.6 ms</p><p data-i18n-html="proj5.desc-html">I narrowed the detection scope, reworked the network and compiled it for fast inference. Accuracy went from 96% to <strong>99.5%</strong>, and latency from 250 ms to <strong>5.6 ms</strong> per image.</p></div></li>
+        <li class="grid"><h3 data-i18n="w5.title">Ask the dashboard</h3><div><p class="fig" data-i18n="w5.fig">10 min → seconds</p><p data-i18n="w5.desc">An Azure OpenAI assistant built into Power BI at a semiconductor manufacturer. It answers from the data an engineer has already filtered.</p></div></li>
+        <li class="grid"><h3 data-i18n="proj5.title">Number plate recognition</h3><div><p class="fig">250 → 5.6 ms</p><p data-i18n-html="proj5.desc-html">I narrowed the detection scope, reworked the network and compiled it for fast inference. Accuracy rose too, from 96% to <strong>99.5%</strong>.</p></div></li>
         <li class="grid"><h3 data-i18n="proj1.title">Anomaly detection</h3><p data-i18n="proj1.desc">A vision system that watches temperature and humidity controllers at a leading semiconductor manufacturer and flags the odd one out, so maintenance happens before the line stops.</p></li>
         <li class="grid"><h3 data-i18n="proj6.title">Darts scoring</h3><p data-i18n="proj6.desc">Finds exactly where a dart landed and scores it automatically. YOLOv8, exported to ONNX to run on small edge devices.</p></li>
         <li class="grid"><h3 data-i18n="proj7.title">Measuring farm animals</h3><p data-i18n="proj7.desc">Segments the animal in a photo, then runs PCA on the mask to estimate its length. Everything happens in the browser with TensorFlow.js, so there is no server.</p></li>
@@ -127,12 +131,12 @@
         <li class="grid">
           <div><h3 data-i18n="work1.org">Rakuten</h3><p class="soft"><span data-i18n="work1.at">Tokyo, Japan</span></p></div>
           <div><p data-i18n="work1.role">Senior Data Scientist</p><p class="soft" data-i18n="work1.date">Feb 2026 – Present</p></div>
-          <details open><summary><span data-i18n="resume.did">What I did</span></summary><ul><li data-i18n="work1.li1">Own identity fraud detection across Rakuten Ichiba and other services, from problem definition to model validation and business impact.</li><li data-i18n="work1.li2">Work with teams in India to build, validate and run the production pipeline.</li></ul></details>
+          <details class="recent" open><summary><span data-i18n="resume.did">What I did</span></summary><ul><li data-i18n="work1.li1">Own identity fraud detection across Rakuten Ichiba and other services, from problem definition to model validation and business impact.</li><li data-i18n="work1.li2">Work with teams in India to build, validate and run the production pipeline.</li></ul></details>
         </li>
         <li class="grid">
           <div><h3 data-i18n="work2.org">Quest Global</h3><p class="soft"><span data-i18n="work2.at">Kumamoto, Japan</span></p></div>
           <div><p data-i18n="work2.role">Senior Data Scientist</p><p class="soft" data-i18n="work2.date">Jan 2025 – Feb 2026</p></div>
-          <details open><summary><span data-i18n="resume.did">What I did</span></summary><ul><li data-i18n="work2.li1">Built an LLM assistant inside Power BI on Azure OpenAI, grounded in the dashboard data engineers had filtered.</li><li data-i18n="work2.li2">Deployed computer vision that detects anomalies in temperature and humidity controllers.</li><li data-i18n="work2.li3">Built predictive maintenance models that estimate the remaining life of conveyor belts.</li><li data-i18n="work2.li4">Made a Flask app for etching-rate recipes, plus Power BI dashboards, KNIME workflows and Selenium automation.</li></ul></details>
+          <details class="recent" open><summary><span data-i18n="resume.did">What I did</span></summary><ul><li data-i18n="work2.li1">Built an LLM assistant inside Power BI on Azure OpenAI, grounded in the dashboard data engineers had filtered.</li><li data-i18n="work2.li2">Deployed computer vision that detects anomalies in temperature and humidity controllers.</li><li data-i18n="work2.li3">Built predictive maintenance models that estimate the remaining life of conveyor belts.</li><li data-i18n="work2.li4">Made a Flask app for etching-rate recipes, plus Power BI dashboards, KNIME workflows and Selenium automation.</li></ul></details>
         </li>
         <li class="grid">
           <div><h3 data-i18n="work3.org">SOHGA Co., Ltd</h3><p class="soft"><span data-i18n="work3.at">Tokyo, Japan</span></p></div>
@@ -168,10 +172,10 @@
       <div class="grid">
         <h2 data-i18n="tools.heading">Tools</h2>
         <div class="list">
-          <p><span class="soft" data-i18n="tools.agents">Agents and LLMs</span><br>Claude Code, Azure OpenAI, Gemma 4, Whisper, ElevenLabs, Ollama, OpenAI Codex, Hugging Face</p>
-          <p><span class="soft" data-i18n="tools.ml">Machine learning</span><br>PyTorch, TensorFlow, Keras, scikit-learn, YOLOv8, OpenCV, ONNX, Optuna, AutoGluon</p>
+          <p><span class="soft" data-i18n="tools.agents">Agents and LLMs</span><br>Claude Code, Azure OpenAI, Gemma 4, Whisper, ElevenLabs, Hugging Face</p>
+          <p><span class="soft" data-i18n="tools.ml">Machine learning</span><br>PyTorch, TensorFlow, scikit-learn, YOLOv8, OpenCV, ONNX</p>
           <p><span class="soft" data-i18n="tools.lang">Languages</span><br>Python, SQL, JavaScript, Java, C, C++</p>
-          <p><span class="soft" data-i18n="tools.infra">Shipping</span><br>Docker, Azure, Google Cloud, Linux, Flask, Streamlit, Gradio, Power BI, KNIME, Playwright, Selenium, pytest</p>
+          <p><span class="soft" data-i18n="tools.infra">Shipping</span><br>Docker, Azure, Google Cloud, Flask, Power BI, KNIME, Playwright, pytest</p>
         </div>
       </div>
     </section>
@@ -227,6 +231,7 @@
 
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/call.js"></script>
   <script src="assets/js/chat.js"></script>
 </body>
 

@@ -6,6 +6,7 @@
                Supporting content always starts on column 5.
    2. Space    multiples of 8, from the --s tokens. 4px only inside a control.
    3. Type     one family, two weights, five sizes, plus the cover name.
+               A section whose content is set large gets a small, soft heading.
    4. Colour   the site is neutral. Colour belongs to the projects,
                sampled from each app's own screen.
    5. Glass    one recipe, only over a picture or a colour.
@@ -47,7 +48,7 @@
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 400 var(--t-body)/1.5 var(--face); overflow-x: clip; -webkit-font-smoothing: antialiased; }
 [lang="ja"] body { line-height: 1.8; line-break: strict; overflow-wrap: anywhere; }
-[lang="ja"] :is(h2, h3, .lead) { word-break: auto-phrase; }
+[lang="ja"] :is(h2, h3, p, li) { word-break: auto-phrase; text-wrap: pretty; }
 h1, h2, h3, p, ul, figure { margin: 0; font-weight: 400; }
 ul { padding: 0; list-style: none; }
 img { display: block; max-width: 100%; height: auto; }
@@ -95,18 +96,18 @@ main > section { padding-top: var(--section); }
 /* "Akshay" is 3.23em wide, so it always runs margin to margin */
 #hero h1 { position: absolute; inset: 64px var(--edge) auto; font: 500 calc((100vw - var(--edge) * 2) / 3.23)/1 var(--face); letter-spacing: -.045em; margin-left: -.008em; color: #fff; white-space: nowrap; }
 #hero h1 span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
-#hero .me { position: absolute; left: 50%; bottom: 0; height: calc(100% - 128px); width: auto; max-width: none; aspect-ratio: 788 / 724; transform: translateX(-51.4%); }
+#hero .me { position: absolute; left: 50%; bottom: 0; height: calc(100% - 128px); width: auto; max-width: none; transform: translateX(-51.4%); }
 #hero .grid { position: absolute; inset: auto 0 calc(var(--s2) * 2 + 56px + env(safe-area-inset-bottom, 0px)); }
-#hero .pane { padding: var(--s2) var(--s3); }
-#hero .pane p:first-child { font: 500 var(--t-sub)/1.2 var(--face); letter-spacing: -.02em; }
-#hero .pane p + p { margin-top: 4px; }
+#hero .pane { padding: var(--s1) var(--s2); }
+#hero .pane p:first-child { font-weight: 500; }
+#hero .pane p + p { font-size: var(--t-small); }
 
 /* ── Statement ──────────────────────────────────────────────── */
 #about p + p { margin-top: var(--s4); }
 
 /* ── Work: one full screen each, stacked like prints ────────── */
 #projects > .grid:first-child { padding-bottom: var(--s3); }
-#projects h2 { font: 500 var(--t-sub)/1.2 var(--face); letter-spacing: -.02em; }
+#projects h2, #jobs h2 { color: var(--soft); font: 500 var(--t-sub)/1.2 var(--face); letter-spacing: -.02em; }
 .work { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; align-content: start; padding-top: var(--s6); background: var(--field); color: var(--on); border-radius: var(--r-out) var(--r-out) 0 0; }
 .work h3 { font: 500 var(--t-title)/1 var(--face); letter-spacing: -.035em; }
 .work .say { margin-top: var(--s2); }
@@ -120,6 +121,8 @@ main > section { padding-top: var(--section); }
 /* Phones: the screen takes exactly the room left above the dock */
 @media (max-width: 599px) {
   .work { display: flex; flex-direction: column; padding-bottom: var(--s12); }
+  .screen.tall.call { flex: 1 1 auto; max-height: 440px; }
+  .screen.call > div { width: 100%; }
   .screen.tall { flex: 0 1 auto; min-height: 0; margin-top: var(--s2); display: flex; }
   .screen.tall picture { display: flex; min-height: 0; width: 100%; }
   .screen.tall img { height: auto; min-height: 0; object-fit: cover; object-position: top; }
@@ -127,8 +130,29 @@ main > section { padding-top: var(--section); }
 @media (min-width: 600px) and (max-width: 899px) {
   .work { grid-template-rows: auto minmax(0, 1fr); padding-bottom: var(--s12); }
   .screen.wide { display: block; align-self: start; margin-top: var(--s4); }
-  .screen.tall { position: absolute; right: var(--edge); bottom: var(--s12); width: 40%; }
+  .screen.tall { position: absolute; right: 0; bottom: var(--s12); width: 40%; }
+  .work .room { inset: -9%; } /* crops the candles out instead of slicing them */
+  .screen.call > div { min-height: 344px; }
+  .work.f-aoandon .pane { right: auto; width: 440px; }
+  #hero .pane { justify-self: start; padding-inline: var(--s3); }
 }
+/* A call you can take: the first exchange of the app's own guided demo */
+.call > div { height: 100%; min-height: 304px; display: flex; flex-direction: column; gap: var(--s3); padding: var(--s2); border-radius: var(--r-in); background: #fafbf9; container-type: size; color: #14251d; }
+.call .who { font-size: var(--t-small); color: #4c5c54; }
+.call .line { margin-top: var(--s1); font: 500 var(--t-sub)/1.2 var(--face); letter-spacing: -.02em; }
+.call .line[lang="ja"] { font-size: 20px; line-height: 2; letter-spacing: 0; word-break: auto-phrase; }
+.call rt { font-size: 10px; font-weight: 400; color: #4c5c54; }
+.call .means { font-size: var(--t-small); color: #4c5c54; }
+[lang="ja"] .call .means { display: none; }
+.call button { margin-top: auto; flex: none; width: 100%; min-height: 48px; border-radius: 12px; background: #2c5a45; color: #fff; font-weight: 500; }
+.call .who::after { content: ''; display: block; height: 2px; margin-top: 4px; background: #2c5a45; transform: scaleX(0); transform-origin: 0 50%; }
+.call [data-step]:not([hidden]) .who::after { transform: scaleX(var(--p, 0)); } /* whoever is speaking */
+/* With room to spare, the caller's line stays while you answer */
+@container (min-height: 340px) { .call[data-at="2"] [data-step="1"][hidden] { display: block !important; opacity: .6; } .call [data-step="0"] .line { font-size: var(--t-lead); } }
+/* The room is the picture, so the caption sits on glass */
+.room { position: absolute; inset: 0; }
+.room img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.f-aoandon .pane { position: absolute; left: var(--edge); right: var(--edge); bottom: calc(var(--s2) * 2 + 56px + env(safe-area-inset-bottom, 0px)); padding: var(--s3); color: var(--ink); }
 .f-call { --field: #2c5a45; --on: #f2f6f3; }
 .f-aoandon { --field: #18233f; --on: #f0f2f8; }
 .f-gtm { --field: #ad4a19; --on: #fff6f0; }
@@ -144,10 +168,12 @@ summary::-webkit-details-marker { display: none; }
 details li { padding-block: 4px; }
 details h3 a { display: inline-flex; align-items: center; min-height: 44px; }
 .rows > li > details { margin-top: 0; }
+summary::after { content: "+"; margin-left: var(--s1); }
+details[open] > summary::after { content: "\2212"; }
 .fig { font: 500 min(var(--t-title), 10vw)/1.1 var(--face); letter-spacing: -.035em; margin-bottom: var(--s1); }
 #tools .list { margin-top: var(--s4); }
 #tools .list p + p { margin-top: var(--s2); }
-#tools .list { font-size: var(--t-sub); line-height: 1.4; letter-spacing: -.01em; }
+
 
 /* ── Close ──────────────────────────────────────────────────── */
 #contact { margin-top: var(--section); padding-block: var(--s12) var(--s16); background: var(--sheet, #101212); color: #eef1f0; border-radius: var(--r-out) var(--r-out) 0 0; --soft: #a3acaa; }
@@ -161,12 +187,10 @@ footer { display: flex; flex-wrap: wrap; column-gap: var(--s3); margin-top: var(
 @media (max-height: 700px) and (max-width: 899px) {
   #hero h1 { top: 56px; }
   #hero .me { height: calc(100% - 48px - 15vw); }
-  #hero .pane { padding: 8px var(--s2); }
-  #hero .pane p:first-child { font-size: var(--t-body); }
-  #hero .pane p + p { margin-top: 0; font-size: var(--t-small); }
 }
+@media (max-height: 760px) and (max-width: 599px) { .work.f-call { position: relative; height: auto; min-height: 100vh; min-height: 100svh; } }
 @media (max-height: 639px) and (max-width: 599px) { .work { position: relative; height: 640px; } }
-@media (max-height: 639px) and (min-width: 600px) { .work { position: relative; height: auto; min-height: 0; padding-bottom: var(--s6); } .work + .work { margin-top: calc(var(--s3) * -1); } }
+@media (max-height: 639px) and (min-width: 600px) { .work { position: relative; height: auto; min-height: 0; padding-bottom: var(--s6); } .work.f-aoandon { height: 640px; } .work + .work { margin-top: calc(var(--s3) * -1); } }
 
 /* ── 900px and up: twelve columns ───────────────────────────── */
 @media (min-width: 900px) {
@@ -178,7 +202,9 @@ footer { display: flex; flex-wrap: wrap; column-gap: var(--s3); margin-top: var(
 
   #hero h1 { top: 48px; }
   #hero .me { height: 72%; }
-  #hero .pane { grid-column: 1 / 5; padding: var(--s3); justify-self: start; }
+  #hero .pane { grid-column: 1 / 5; padding: var(--s2) var(--s3); justify-self: start; }
+  #hero .pane p:first-child { font: 500 var(--t-sub)/1.2 var(--face); letter-spacing: -.02em; }
+  #hero .pane p + p { margin-top: 4px; font-size: var(--t-body); }
 
   #about .lead { grid-column: 1 / 10; }
   #about p + p { grid-column: 5 / 10; margin-top: var(--s8); }
@@ -188,7 +214,11 @@ footer { display: flex; flex-wrap: wrap; column-gap: var(--s3); margin-top: var(
   .work .text { grid-column: 1 / 5; display: flex; flex-direction: column; justify-content: space-between; }
   .work .say { margin: 0; }
   .screen.wide { display: block; grid-column: 5 / 12; align-self: start; }
-  .screen.tall { grid-column: 10 / 13; align-self: end; margin: 0; }
+  .screen.tall { grid-column: 9 / 13; align-self: end; margin: 0; }
+  .call > div { min-height: 344px; padding: var(--s3); }
+  .room { top: -48%; } /* lifts the candles clear of the caption */
+  .f-aoandon .say { margin-top: var(--s2); }
+  .f-aoandon .pane { left: var(--edge); right: auto; bottom: var(--s12); width: calc((100vw - var(--edge) * 2 - var(--gap) * 11) / 12 * 4 + var(--gap) * 3); min-width: 360px; }
 
   .rows { margin-top: var(--s8); }
   .rows > li { padding-block: var(--s4); align-items: baseline; }
@@ -198,7 +228,7 @@ footer { display: flex; flex-wrap: wrap; column-gap: var(--s3); margin-top: var(
   .roles > li > :nth-child(2) { grid-column: 5 / 8; }
   .roles > li > :nth-child(3) { grid-column: 8 / 13; }
   .roles summary { min-height: 0; }
-  .roles details[open]:not(.certs) > summary { display: none; }
+  .roles .recent > summary { display: none; }
   .roles details[open] summary { margin-bottom: var(--s1); }
   #jobs > .grid > details { grid-column: 5 / 12; }
 
@@ -211,7 +241,7 @@ footer { display: flex; flex-wrap: wrap; column-gap: var(--s3); margin-top: var(
   .mail { font-size: min(var(--t-title), 3.9vw); }
 }
 /* Wide enough for the caption to sit beside the dock */
-@media (min-width: 1200px) { #hero .grid { bottom: var(--s3); } }
+@media (min-width: 1200px) { .room { top: -14%; } .screen.tall { grid-column: 10 / 13; } .f-aoandon .pane { bottom: var(--s3); } #hero .grid { bottom: var(--s3); } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
