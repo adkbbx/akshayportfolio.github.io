@@ -28,11 +28,10 @@
   <main>
     <section id="hero">
       <figure class="photo"><img src="assets/img/mypic.png" alt="Akshay Dilip Kumar" width="800" height="800"></figure>
-      <div class="intro">
-        <h1 class="name"><span data-ink>Akshay</span> <span data-ink>Dilip Kumar</span></h1>
-        <p class="role" data-ink data-i18n="hero.role">Machine learning engineer in Tokyo</p>
+      <div class="intro pane">
+        <h1 class="name"><span>Akshay</span> <span>Dilip Kumar</span></h1>
+        <p class="role" data-i18n="hero.role">Machine learning engineer in Tokyo</p>
       </div>
-      <canvas id="glass" aria-hidden="true"></canvas>
     </section>
 
     <section id="about">
@@ -172,6 +171,7 @@
   </main>
 
   <nav id="dock" class="pane" aria-label="Main">
+    <span class="thumb" aria-hidden="true"></span>
     <a href="#projects"><span data-i18n="nav.projects">Work</span></a>
     <a href="#resume"><span data-i18n="nav.resume">Experience</span></a>
     <a href="#contact"><span data-i18n="nav.contact">Contact</span></a>
@@ -213,8 +213,6 @@
 
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/main.js"></script>
-  <script src="assets/js/photo.js"></script>
-  <script src="assets/js/glass.js"></script>
   <script src="assets/js/chat.js"></script>
 </body>
 

@@ -17,14 +17,21 @@
 
   // Dock: mark the section being read
   const links = [...document.querySelectorAll('#dock a')], marks = links.map(a => $(a.hash));
+  const thumb = $('#dock .thumb');
   let queued = false;
   const mark = () => {
     queued = false;
     let at = -1; marks.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .45) at = i; });
     if (innerHeight + scrollY > root.scrollHeight - 8) at = marks.length - 1;
     links.forEach((a, i) => i === at ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    // The dark pill slides from one section to the next
+    thumb.style.opacity = at < 0 ? 0 : 1;
+    if (at >= 0) { thumb.style.width = links[at].offsetWidth + 'px'; thumb.style.transform = `translateX(${links[at].offsetLeft}px)`; }
   };
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+  addEventListener('resize', mark);
+  new MutationObserver(() => requestAnimationFrame(mark)).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  if (document.fonts) document.fonts.ready.then(mark);
   mark();
 
   // View counter
