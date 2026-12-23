@@ -22,6 +22,8 @@
   const mark = () => {
     queued = false;
     let at = -1; marks.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * .45) at = i; });
+    // Education, certifications and tools belong to neither Work nor Projects
+    if ($('#education').getBoundingClientRect().top < innerHeight * .45 && at < marks.length - 1) at = -1;
     if (innerHeight + scrollY > root.scrollHeight - 8) at = marks.length - 1;
     links.forEach((a, i) => i === at ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
     // Over the dark closing sheet the dock switches to dark glass

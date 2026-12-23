@@ -19,7 +19,7 @@
       'about.bio2-html':      'Outside work I build AI agents and measure them honestly, limits included. I trained as an electrical engineer in India, have worked with companies in Japan for five years, and speak English natively and Japanese at business level (<strong>JLPT N2</strong>).',
 
       // Projects
-      'projects.heading': 'Selected work',
+      'projects.heading': 'Side projects',
 
       'proj1.title':    'Anomaly detection',
       'proj1.desc':     'A vision system that watches temperature and humidity controllers at a leading semiconductor manufacturer and flags the odd one out, so maintenance happens before the line stops.',
@@ -54,13 +54,13 @@
       'work2.li4':   'Made a Flask app for etching-rate recipes, plus Power BI dashboards, KNIME workflows and Selenium automation.',
       'work3.role':  'Machine Learning Engineer',
       'work3.date':  'Oct 2022 – Dec 2024',
-      'work3.org':   'SOHGA Co., Ltd',
+      'work3.org':   'SOHGA',
       'work3.li1':   'Built in-browser ML apps using TensorFlow.js (classification model builder, farm animal segmentation).',
       'work3.li2':   'Developed Darts keypoint detection system optimized for edge devices via ONNX.',
       'work3.li3':   'Enhanced ANPR model accuracy from 96% to 99.5% and latency from 250ms to 5.6ms.',
       'work4.role':  'Research Intern: 3D Keypoint Detection',
       'work4.date':  'Nov 2021 – Oct 2022',
-      'work4.org':   'SOHGA Co., Ltd',
+      'work4.org':   'SOHGA',
       'work4.desc':  'Researched 3D keypoint detection using monocular cameras.',
       'work5.role':  'CTO',
       'work5.date':  'Jul 2023 – Sep 2023',
@@ -137,7 +137,7 @@
       'theme.dark': 'Dark',
       'w1.won': 'Overall Winner, DEV Hacktoberfest Weekend Challenge 2026',
       'site.heading': 'Built at work',
-      'w5.fig': '10 min → seconds',
+      'w5.fig': '10 min → seconds',
       'call.demo': 'Try it, with sound',
       'call.ring': 'Your building manager is calling.',
       'call.who': 'Tanaka, building manager',
@@ -179,11 +179,34 @@
       'how.nap1': 'The model only chooses between moves the game says are legal, and written rules decide what happens next. If the model fails, play pauses and hands control back.',
       'how.nap2': 'In a recorded replay with real model decisions it reached the top level in 40 actions. It plans toward a goal, but does not promise the best route.',
       'contact.cv': 'Download my resume (PDF)',
+
+      // Work panels
+      'nav.side': 'Projects',
+      'atwork.heading': 'At work',
+      'earlier.heading': 'Earlier roles',
+      'more.heading': 'More side projects',
+      'edu.heading': 'Education',
+      'cert.heading': 'Certifications',
+      'lang.title': 'Languages',
+      'lang.desc': 'English (native) and Japanese (business level, JLPT N2)',
+      'rk.fig': 'Catching identity fraud',
+      'rk.desc': 'Supervised models that detect identity fraud across Rakuten Ichiba and other services, on one of Japan’s largest marketplaces.',
+      'rk.a': 'I own it from the first question to the business result: framing the problem, engineering the features and validating the models.',
+      'rk.b': 'I work with teams in India to build, validate and run the production pipeline.',
+      'qg.desc': 'An Azure OpenAI assistant inside Power BI, for engineers at a leading semiconductor manufacturer. It answers from the data they have already filtered.',
+      'qg.a': 'Computer vision that spots anomalies in temperature and humidity controllers before the line stops.',
+      'qg.b': 'Models that predict how much life a conveyor belt has left, so it is replaced in time.',
+      'qg.c': 'An etching-rate recipe app in Flask, executive Power BI dashboards, and KNIME and Selenium automation.',
+      'sg.desc': 'Number plate recognition, per image. I narrowed the detection scope, reworked the network and compiled it for fast inference. Accuracy rose too, from 96% to 99.5%.',
+      'sg.a': 'Darts scoring: finds where the dart landed and scores it, on small edge devices (YOLOv8, ONNX).',
+      'sg.b': 'Animal measurement: estimates length from a photo, entirely in the browser (TensorFlow.js, PCA).',
+      'scale.a': 'Before, 250 ms',
+      'scale.b': 'After, 5.6 ms, drawn to scale',
     },
 
     ja: {
       // Nav
-      'nav.projects': '制作',
+      'nav.projects': '仕事',
       'nav.resume':   '経歴',
       'nav.contact':  '連絡先',
 
@@ -192,7 +215,7 @@
       'about.bio2-html':      '業務の外ではAIエージェントを作り、限界も含めて正直に評価しています。インドで電気工学を学び、日本の企業と5年間仕事をしてきました。英語はネイティブ、日本語はビジネスレベル（<strong>JLPT N2</strong>）です。',
 
       // Projects
-      'projects.heading': '主な制作',
+      'projects.heading': '個人プロジェクト',
 
       'proj1.title':    '設備異常検知',
       'proj1.desc':     '大手半導体メーカーの温湿度コントローラを見守り、異常を知らせるビジョンシステム。ラインが止まる前にメンテナンスできます。',
@@ -350,6 +373,29 @@
       'how.nap1': 'モデルが選べるのは、ゲームが許可した行動だけ。結果は決められたルールが処理し、モデルが失敗すると一時停止して操作をプレイヤーに戻します。',
       'how.nap2': '実モデルによるリプレイ記録では、40手で最高レベルに到達。目標に向けて計画しますが、最短ルートを保証するものではありません。',
       'contact.cv': '履歴書をダウンロード（PDF・英語）',
+
+      // Work panels
+      'nav.side': 'プロジェクト',
+      'atwork.heading': '仕事',
+      'earlier.heading': 'これまでの経歴',
+      'more.heading': 'その他の個人プロジェクト',
+      'edu.heading': '学歴',
+      'cert.heading': '資格・認定',
+      'lang.title': '言語',
+      'lang.desc': '英語（ネイティブ）、日本語（ビジネスレベル、JLPT N2）',
+      'rk.fig': 'なりすまし不正を見抜く',
+      'rk.desc': '日本最大級のマーケットプレイスである楽天市場などのサービスで、なりすまし不正を検知する教師ありモデル。',
+      'rk.a': '課題設定、特徴量設計、モデル検証から事業効果まで、一貫して担当しています。',
+      'rk.b': 'インドのチームと連携し、本番パイプラインを開発・検証・運用しています。',
+      'qg.desc': '大手半導体メーカーのエンジニア向けに、Power BIへ組み込んだAzure OpenAIアシスタント。絞り込んだデータをもとに回答します。',
+      'qg.a': '温湿度コントローラの異常を、ラインが止まる前に見つけるコンピュータビジョン。',
+      'qg.b': 'コンベアベルトの残存寿命を予測し、適切な時期の交換を支えるモデル。',
+      'qg.c': 'Flaskによるエッチングレートのレシピ最適化アプリ、役員向けPower BIダッシュボード、KNIMEとSeleniumによる自動化。',
+      'sg.desc': 'ナンバープレート認識の1枚あたりの処理時間。検出範囲を絞り、ネットワークを見直し、高速推論向けにコンパイルしました。精度も96%から99.5%へ向上しました。',
+      'sg.a': 'ダーツ自動採点：着弾点を見つけて採点。小型エッジデバイスで動作（YOLOv8、ONNX）。',
+      'sg.b': '家畜の体長測定：写真から体長を推定。すべてブラウザ内で処理（TensorFlow.js、PCA）。',
+      'scale.a': '改善前 250 ms',
+      'scale.b': '改善後 5.6 ms（実際の比率）',
     }
   };
 

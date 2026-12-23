@@ -27,8 +27,8 @@
 
   <nav id="dock" class="pane" aria-label="Main">
     <span class="thumb" aria-hidden="true"></span>
-    <a href="#projects"><span data-i18n="nav.projects">Work</span></a>
-    <a href="#resume"><span data-i18n="nav.resume">Experience</span></a>
+    <a href="#atwork"><span data-i18n="nav.projects">Work</span></a>
+    <a href="#projects"><span data-i18n="nav.side">Projects</span></a>
     <a href="#contact"><span data-i18n="nav.contact">Contact</span></a>
     <button type="button" id="chat-toggle" aria-expanded="false" aria-controls="chat-panel"><span data-i18n="nav.ask">Ask AI</span></button>
   </nav>
@@ -49,8 +49,36 @@
       <p class="cv-top"><a href="assets/Akshay-Dilip-Kumar-Resume.pdf" download data-i18n="contact.cv">Download my resume (PDF)</a></p>
     </section>
 
+    <section id="atwork">
+      <div class="grid"><h2 data-i18n="atwork.heading">At work</h2></div>
+      <article class="job grid j-rk">
+        <div class="where"><h3 data-i18n="work1.org">Rakuten</h3><p><span data-i18n="work1.role">Senior Data Scientist</span><br><span data-i18n="work1.date">Feb 2026 – Present</span><br><span data-i18n="work1.at">Tokyo, Japan</span></p></div>
+        <div class="what"><p class="huge" data-i18n="rk.fig">Catching identity fraud</p><p class="lead" data-i18n="rk.desc">Supervised models that detect identity fraud across Rakuten Ichiba and other services, on one of Japan’s largest marketplaces.</p></div>
+        <ul class="also"><li data-i18n="rk.a">I own it from the first question to the business result: framing the problem, engineering the features and validating the models.</li><li data-i18n="rk.b">I work with teams in India to build, validate and run the production pipeline.</li></ul>
+      </article>
+      <article class="job grid j-qg">
+        <div class="where"><h3 data-i18n="work2.org">Quest Global</h3><p><span data-i18n="work2.role">Senior Data Scientist</span><br><span data-i18n="work2.date">Jan 2025 – Feb 2026</span><br><span data-i18n="work2.at">Kumamoto, Japan</span></p></div>
+        <div class="what"><p class="huge" data-i18n="w5.fig">10 min → seconds</p><p class="lead" data-i18n="qg.desc">An Azure OpenAI assistant inside Power BI, for engineers at a leading semiconductor manufacturer. It answers from the data they have already filtered.</p></div>
+        <ul class="also"><li data-i18n="qg.a">Computer vision that spots anomalies in temperature and humidity controllers before the line stops.</li><li data-i18n="qg.b">Models that predict how much life a conveyor belt has left, so it is replaced in time.</li><li data-i18n="qg.c">An etching-rate recipe app in Flask, executive Power BI dashboards, and KNIME and Selenium automation.</li></ul>
+      </article>
+      <article class="job grid j-sg">
+        <div class="where"><h3 data-i18n="work3.org">SOHGA</h3><p><span data-i18n="work3.role">Machine Learning Engineer</span><br><span data-i18n="work3.date">Oct 2022 – Dec 2024</span><br><span data-i18n="work3.at">Tokyo, Japan</span></p></div>
+        <div class="what"><p class="huge">250 → 5.6 ms</p><div class="scale"><i></i><span data-i18n="scale.a">Before, 250 ms</span><i></i><span data-i18n="scale.b">After, 5.6 ms, drawn to scale</span></div><p class="lead" data-i18n="sg.desc">Number plate recognition, per image. I narrowed the detection scope, reworked the network and compiled it for fast inference. Accuracy rose too, from 96% to 99.5%.</p></div>
+        <ul class="also"><li data-i18n="sg.a">Darts scoring: finds where the dart landed and scores it, on small edge devices (YOLOv8, ONNX).</li><li data-i18n="sg.b">Animal measurement: estimates length from a photo, entirely in the browser (TensorFlow.js, PCA).</li></ul>
+      </article>
+    </section>
+
+    <section id="earlier">
+      <div class="grid"><h2 data-i18n="earlier.heading">Earlier roles</h2></div>
+      <ul class="rows roles">
+        <li class="grid"><div><h3 data-i18n="work5.org">Ferocite</h3><p class="soft"><span data-i18n="work5.at">Bengaluru, India</span></p></div><div><p data-i18n="work5.role">CTO</p><p class="soft" data-i18n="work5.date">Jul 2023 – Sep 2023</p></div><ul><li data-i18n="work5.li1">Led tech stack decisions, developer hiring, and product roadmap at an early-stage startup.</li><li data-i18n="work5.li2">Contributed to client negotiations and closing deals in the first fiscal quarter.</li></ul></li>
+        <li class="grid"><div><h3 data-i18n="work6.org">Wobot.ai</h3><p class="soft"><span data-i18n="work6.at">India</span></p></div><div><p data-i18n="work6.role">Data Annotation &amp; Quality Control Intern</p><p class="soft" data-i18n="work6.date">Feb 2022 – Apr 2022</p></div><ul><li data-i18n="work6.li1">Labeled 2000+ camera feed images daily for computer vision model training.</li><li data-i18n="work6.li2">Promoted to QC in 2 months for reaching benchmark annotation accuracy.</li></ul></li>
+        <li class="grid"><div><h3 data-i18n="work4.org">SOHGA</h3><p class="soft"><span data-i18n="work4.at">Tokyo, Japan</span></p></div><div><p data-i18n="work4.role">Research Intern: 3D Keypoint Detection</p><p class="soft" data-i18n="work4.date">Nov 2021 – Oct 2022</p></div><ul><li data-i18n="work4.desc">Researched 3D keypoint detection using monocular cameras.</li></ul></li>
+      </ul>
+    </section>
+
     <section id="projects">
-      <div class="grid"><h2 data-i18n="projects.heading">Selected work</h2></div>
+      <div class="grid"><h2 data-i18n="projects.heading">Side projects</h2></div>
       <!-- Each field colour is sampled from the app it holds -->
       <article class="work grid f-call">
         <div class="text">
@@ -132,68 +160,39 @@
       </ul>
     </section>
 
-    <section id="jobs">
-      <div class="grid"><h2 data-i18n="site.heading">Built at work</h2></div>
+    <section id="more">
+      <div class="grid"><h2 data-i18n="more.heading">More side projects</h2></div>
       <ul class="rows">
-        <li class="grid"><h3 data-i18n="fraud.title">Identity fraud detection</h3><p data-i18n="fraud.desc">Supervised models that catch identity fraud across Rakuten Ichiba and other services, on one of Japan’s largest marketplaces. I own the problem end to end: framing it, engineering the features, validating the models, and working with teams in India to run the pipeline in production.</p></li>
-        <li class="grid"><h3 data-i18n="w5.title">Ask the dashboard</h3><div><p class="fig" data-i18n="w5.fig">10 min → seconds</p><p data-i18n="w5.desc">An Azure OpenAI assistant built into Power BI at a semiconductor manufacturer. It answers from the data an engineer has already filtered.</p></div></li>
-        <li class="grid"><h3 data-i18n="proj5.title">Number plate recognition</h3><div><p class="fig">250 → 5.6 ms</p><p data-i18n-html="proj5.desc-html">I narrowed the detection scope, reworked the network and compiled it for fast inference. Accuracy rose too, from 96% to <strong>99.5%</strong>.</p></div></li>
-        <li class="grid"><h3 data-i18n="proj1.title">Anomaly detection</h3><p data-i18n="proj1.desc">A vision system that watches temperature and humidity controllers at a leading semiconductor manufacturer and flags the odd one out, so maintenance happens before the line stops.</p></li>
-        <li class="grid"><h3 data-i18n="proj6.title">Darts scoring</h3><p data-i18n="proj6.desc">Finds exactly where a dart landed and scores it automatically. YOLOv8, exported to ONNX to run on small edge devices.</p></li>
-        <li class="grid"><h3 data-i18n="proj7.title">Measuring farm animals</h3><p data-i18n="proj7.desc">Segments the animal in a photo, then runs PCA on the mask to estimate its length. Everything happens in the browser with TensorFlow.js, so there is no server.</p></li>
+        <li class="grid"><h3><a href="https://github.com/adkbbx/ML_Projects/tree/main/TexttoSQL_LLM_APP"><span data-i18n="proj4.title">LLM Based Text to SQL App</span></a></h3><p data-i18n="proj4.desc">Empowers anyone to extract insights from databases by translating natural language questions into accurate SQL queries, including complex conditions and nesting. Powered by Google AI's Gemini LLM.</p></li>
+        <li class="grid"><h3><a href="https://github.com/adkbbx/ML_Projects/tree/main/Recommendersystem"><span data-i18n="proj8.title">Recommendation System</span></a></h3><p data-i18n="proj8.desc">Book and Movie recommendation systems using collaborative filtering, popularity-based, and content-based algorithms.</p></li>
+        <li class="grid"><h3><a href="https://drive.google.com/file/d/1LbqKXVWOzf3ZVT27PYgBk14AnDNlbnXO/view?usp=sharing"><span data-i18n="proj9.title">ArtPark Robotics Competition</span></a></h3><p data-i18n-html="proj9.desc-html">Hardware stack for a Janitor Robot at the IISc-hosted ArtPark competition. Qualified in the proposal round, placing in the <strong>top 29 teams</strong> in India.</p></li>
       </ul>
-      <div class="grid"><details>
-        <summary><span data-i18n="more.older">Earlier projects</span></summary>
-        <ul>
-          <li><h3 data-i18n="proj2.title">Conveyor Belt RUL Prediction</h3><p data-i18n="proj2.desc">Built predictive maintenance models for conveyor belt remaining useful life (RUL) prediction. Also detected refrigerant leaks and classified equipment health using sensor data and the KNIME analytics platform.</p></li>
-          <li><h3><a href="https://github.com/adkbbx/ML_Projects/tree/main/TexttoSQL_LLM_APP"><span data-i18n="proj4.title">LLM Based Text to SQL App</span></a></h3><p data-i18n="proj4.desc">Empowers anyone to extract insights from databases by translating natural language questions into accurate SQL queries, including complex conditions and nesting. Powered by Google AI's Gemini LLM.</p></li>
-          <li><h3><a href="https://github.com/adkbbx/ML_Projects/tree/main/Recommendersystem"><span data-i18n="proj8.title">Recommendation System</span></a></h3><p data-i18n="proj8.desc">Book and Movie recommendation systems using collaborative filtering, popularity-based, and content-based algorithms.</p></li>
-          <li><h3><a href="https://drive.google.com/file/d/1LbqKXVWOzf3ZVT27PYgBk14AnDNlbnXO/view?usp=sharing"><span data-i18n="proj9.title">ArtPark Robotics Competition</span></a></h3><p data-i18n-html="proj9.desc-html">Hardware stack for a Janitor Robot at the IISc-hosted ArtPark competition. Qualified in the proposal round, placing in the <strong>top 29 teams</strong> in India.</p></li>
-        </ul>
-      </details></div>
     </section>
 
-    <section id="resume">
-      <div class="grid"><h2 data-i18n="resume.heading">Experience</h2></div>
+    <section id="education">
+      <div class="grid"><h2 data-i18n="edu.heading">Education</h2></div>
       <ul class="rows roles">
-        <li class="grid">
-          <div><h3 data-i18n="work1.org">Rakuten</h3><p class="soft"><span data-i18n="work1.at">Tokyo, Japan</span></p></div>
-          <div><p data-i18n="work1.role">Senior Data Scientist</p><p class="soft" data-i18n="work1.date">Feb 2026 – Present</p></div>
-          <details class="recent" open><summary><span data-i18n="resume.did">What I did</span></summary><ul><li data-i18n="work1.li1">Own identity fraud detection across Rakuten Ichiba and other services, from problem definition to model validation and business impact.</li><li data-i18n="work1.li2">Work with teams in India to build, validate and run the production pipeline.</li></ul></details>
-        </li>
-        <li class="grid">
-          <div><h3 data-i18n="work2.org">Quest Global</h3><p class="soft"><span data-i18n="work2.at">Kumamoto, Japan</span></p></div>
-          <div><p data-i18n="work2.role">Senior Data Scientist</p><p class="soft" data-i18n="work2.date">Jan 2025 – Feb 2026</p></div>
-          <details class="recent" open><summary><span data-i18n="resume.did">What I did</span></summary><ul><li data-i18n="work2.li1">Built an LLM assistant inside Power BI on Azure OpenAI, grounded in the dashboard data engineers had filtered.</li><li data-i18n="work2.li2">Deployed computer vision that detects anomalies in temperature and humidity controllers.</li><li data-i18n="work2.li3">Built predictive maintenance models that estimate the remaining life of conveyor belts.</li><li data-i18n="work2.li4">Made a Flask app for etching-rate recipes, plus Power BI dashboards, KNIME workflows and Selenium automation.</li></ul></details>
-        </li>
-        <li class="grid">
-          <div><h3 data-i18n="work3.org">SOHGA Co., Ltd</h3><p class="soft"><span data-i18n="work3.at">Tokyo, Japan</span></p></div>
-          <div><p data-i18n="work3.role">Machine Learning Engineer</p><p class="soft" data-i18n="work3.date">Oct 2022 – Dec 2024</p></div>
-          <details><summary><span data-i18n="resume.did">What I did</span></summary><ul><li data-i18n="work3.li1">Built in-browser ML apps using TensorFlow.js (classification model builder, farm animal segmentation).</li><li data-i18n="work3.li2">Developed Darts keypoint detection system optimized for edge devices via ONNX.</li><li data-i18n="work3.li3">Enhanced ANPR model accuracy from 96% to 99.5% and latency from 250ms to 5.6ms.</li></ul></details>
-        </li>
-        <li class="grid">
-          <div><h3 data-i18n="work5.org">Ferocite</h3><p class="soft"><span data-i18n="work5.at">Bengaluru, India</span></p></div>
-          <div><p data-i18n="work5.role">CTO</p><p class="soft" data-i18n="work5.date">Jul 2023 – Sep 2023</p></div>
-          <details><summary><span data-i18n="resume.did">What I did</span></summary><ul><li data-i18n="work5.li1">Led tech stack decisions, developer hiring, and product roadmap at an early-stage startup.</li><li data-i18n="work5.li2">Contributed to client negotiations and closing deals in the first fiscal quarter.</li></ul></details>
-        </li>
-        <li class="grid">
-          <div><h3 data-i18n="work6.org">Wobot.ai</h3><p class="soft"><span data-i18n="work6.at">India</span></p></div>
-          <div><p data-i18n="work6.role">Data Annotation &amp; Quality Control Intern</p><p class="soft" data-i18n="work6.date">Feb 2022 – Apr 2022</p></div>
-          <details><summary><span data-i18n="resume.did">What I did</span></summary><ul><li data-i18n="work6.li1">Labeled 2000+ camera feed images daily for computer vision model training.</li><li data-i18n="work6.li2">Promoted to QC in 2 months for reaching benchmark annotation accuracy.</li></ul></details>
-        </li>
-        <li class="grid">
-          <div><h3 data-i18n="work4.org">SOHGA Co., Ltd</h3><p class="soft"><span data-i18n="work4.at">Tokyo, Japan</span></p></div>
-          <div><p data-i18n="work4.role">Research Intern: 3D Keypoint Detection</p><p class="soft" data-i18n="work4.date">Nov 2021 – Oct 2022</p></div>
-          <details><summary><span data-i18n="resume.did">What I did</span></summary><ul><li data-i18n="work4.desc">Researched 3D keypoint detection using monocular cameras.</li></ul></details>
-        </li>
-        <li class="grid">
-          <div><h3 data-i18n="edu1.org">REVA University, Bangalore, India</h3></div>
-          <div><p data-i18n="edu1.role">B.Tech in Electrical &amp; Electronics Engineering</p><p class="soft"><span data-i18n="edu1.date">2018 – 2022</span>, <span data-i18n="edu1.badge">GPA 9.24 / 10</span></p></div>
-          <details class="certs"><summary><span data-i18n="resume.cert-col">Certifications</span></summary><ul>
-              <li><span data-i18n="cert1.role">Japanese Language Proficiency (JLPT N2)</span>, <span class="soft"><span data-i18n="cert1.org">Japan Foundation</span></span></li><li>AI Agents Fundamentals, <span class="soft">Hugging Face</span></li><li>Azure AI Fundamentals, <span class="soft">Microsoft</span></li><li>PL-300 Power BI, <span class="soft">Microsoft</span></li><li>TensorFlow Developer, <span class="soft">DeepLearning.AI</span></li><li>Maths for Machine Learning, <span class="soft">DeepLearning.AI</span></li><li><span data-i18n="cert2.role">AI Coder: Vibe Coder to Agentic Engineer</span>, <span class="soft"><span data-i18n="cert2.org">Udemy</span>, <span data-i18n="cert2.date">Mar 2026</span></span></li><li><span data-i18n="cert3.role">Agent Skills with Anthropic</span>, <span class="soft"><span data-i18n="cert3.org">DeepLearning.AI</span>, <span data-i18n="cert3.date">Feb 2026</span></span></li><li><span data-i18n="cert4.role">Claude Code: A Highly Agentic Coding Assistant</span>, <span class="soft"><span data-i18n="cert4.org">DeepLearning.AI</span>, <span data-i18n="cert4.date">Feb 2026</span></span></li><li><span data-i18n="cert5.role">MLOps with Databricks</span>, <span class="soft"><span data-i18n="cert5.org">LinkedIn Learning</span>, <span data-i18n="cert5.date">Jan 2026</span></span></li><li><span data-i18n="cert6.role">Build REST APIs with FastAPI</span>, <span class="soft"><span data-i18n="cert6.org">LinkedIn Learning</span>, <span data-i18n="cert6.date">Jan 2026</span></span></li><li><span data-i18n="cert7.role">PySpark Essential Training</span>, <span class="soft"><span data-i18n="cert7.org">LinkedIn Learning</span>, <span data-i18n="cert7.date">Jan 2026</span></span></li>
-            </ul></details>
-        </li>
+        <li class="grid"><h3 data-i18n="edu1.org">REVA University, Bangalore, India</h3><div><p data-i18n="edu1.role">B.Tech in Electrical &amp; Electronics Engineering</p></div><div><p data-i18n="edu1.date">2018 – 2022</p><p class="soft" data-i18n="edu1.badge">GPA 9.24 / 10</p></div></li>
+        <li class="grid"><h3 data-i18n="lang.title">Languages</h3><p class="span" data-i18n="lang.desc">English (native) and Japanese (business level, JLPT N2)</p></li>
       </ul>
+    </section>
+
+    <section id="certifications">
+      <div class="grid"><h2 data-i18n="cert.heading">Certifications</h2>
+      <ul class="certs">
+        <li><p><span data-i18n="cert1.role">Japanese Language Proficiency (JLPT N2)</span></p><p class="soft"><span data-i18n="cert1.org">Japan Foundation</span></p></li>
+        <li><p>AI Agents Fundamentals</p><p class="soft">Hugging Face</p></li>
+        <li><p>Azure AI Fundamentals</p><p class="soft">Microsoft</p></li>
+        <li><p>PL-300 Power BI</p><p class="soft">Microsoft</p></li>
+        <li><p>TensorFlow Developer</p><p class="soft">DeepLearning.AI</p></li>
+        <li><p>Maths for Machine Learning</p><p class="soft">DeepLearning.AI</p></li>
+        <li><p><span data-i18n="cert2.role">AI Coder: Vibe Coder to Agentic Engineer</span></p><p class="soft"><span data-i18n="cert2.org">Udemy</span>, <span data-i18n="cert2.date">Mar 2026</span></p></li>
+        <li><p><span data-i18n="cert3.role">Agent Skills with Anthropic</span></p><p class="soft"><span data-i18n="cert3.org">DeepLearning.AI</span>, <span data-i18n="cert3.date">Feb 2026</span></p></li>
+        <li><p><span data-i18n="cert4.role">Claude Code: A Highly Agentic Coding Assistant</span></p><p class="soft"><span data-i18n="cert4.org">DeepLearning.AI</span>, <span data-i18n="cert4.date">Feb 2026</span></p></li>
+        <li><p><span data-i18n="cert5.role">MLOps with Databricks</span></p><p class="soft"><span data-i18n="cert5.org">LinkedIn Learning</span>, <span data-i18n="cert5.date">Jan 2026</span></p></li>
+        <li><p><span data-i18n="cert6.role">Build REST APIs with FastAPI</span></p><p class="soft"><span data-i18n="cert6.org">LinkedIn Learning</span>, <span data-i18n="cert6.date">Jan 2026</span></p></li>
+        <li><p><span data-i18n="cert7.role">PySpark Essential Training</span></p><p class="soft"><span data-i18n="cert7.org">LinkedIn Learning</span>, <span data-i18n="cert7.date">Jan 2026</span></p></li>
+      </ul></div>
     </section>
 
     <section id="tools">
