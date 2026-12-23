@@ -6,23 +6,27 @@ Personal portfolio website showcasing my work as a Senior Data Scientist based i
 
 ## The idea
 
-One room, one day. A single plaster wall sits behind the whole page, and scrolling moves the sun across it: sunrise on the cover, noon on the latest job, dusk on the first, night by the time you reach the contact details.
+The page says one thing first: I build models that catch fraud. Then every job proves its claim with a scene rendered in Blender.
 
-The words on the wall are real glass, modelled and lit in Blender with physically based light, shadow and dispersion. Each one is a result, and the sentence below finishes it: **70%** *of identity fraud caught, up from 23%*.
+- **Cover:** a storm of identity cards
+- **Rakuten:** one hundred cards. As you scroll, the caught ones go from 23 to 70, so the picture is the result at true scale
+- **Quest Global:** a silicon wafer turning in the light
+- **SOHGA:** a license plate, read as the traffic streaks past
 
-The design rules (light, glass, type, grid, space, motion) are written at the top of `assets/css/style.css`. New sections should follow them.
+The design rules (colour, type, proof, grid, space, glass) are written at the top of `assets/css/style.css`. New sections should follow them.
 
-- Phones first, with their own portrait renders, and a wider layout from 900px
-- Text over the picture always sits on frosted glass or in shade, checked against the real pixels
-- Respects reduced motion, reduced transparency and data saver, and reads without JavaScript
+- Phones first, with their own renders, and a wider layout from 900px
+- Renders are shown at the screen's own resolution, never stretched past it
+- Respects reduced motion and data saver, and reads without JavaScript
 - English and Japanese
 - AI chat assistant powered by OpenRouter
 
 ## Tech Stack
 
 - Plain HTML, CSS and JavaScript, no build step and no runtime libraries
-- `assets/js/day.js`: plays the rendered frames in `assets/img/day/` as you scroll (`l` for wide screens, `p` for tall ones)
-- `tools/day.py` and `tools/day.json`: the Blender scene and the settings that render them
+- `assets/js/show.js`: plays the rendered frames in `assets/img/show/` (`l` for wide screens, `p` for phones)
+- `tools/show.py`: the Blender scenes. Usage is on its first line
+- `assets/img/portrait.jpg`: replace this one file to change the portrait. Square, 1600px or larger
 - `assets/js/call.js`: the playable call in Before I Call, using that app's own demo recordings (`assets/audio/`)
 - `assets/Akshay-Dilip-Kumar-Resume.pdf`: the downloadable one-page resume
 - `assets/js/i18n.js`: all English and Japanese text

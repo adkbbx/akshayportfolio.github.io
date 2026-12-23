@@ -10,12 +10,8 @@
   const translations = {
     en: {
       // Nav
-      'nav.projects': 'Work',
-      'nav.contact':  'Contact',
-
-      // About
-      'about.bio1': "I turn messy, real‑world data into models that people rely on every day.",
-      'about.bio2-html': "I am a Senior Data Scientist at Rakuten, where I own identity fraud detection from problem definition to business impact. Before that I put computer vision and LLM tools to work in Japanese factories and on small devices. I trained as an electrical engineer in India, have worked with companies in Japan for five years, and speak English natively and Japanese at business level (<strong>JLPT N2</strong>).",
+      'nav.projects': "Work",
+      'nav.contact': "Contact",
 
       // Projects
       'projects.heading': 'Side projects',
@@ -32,11 +28,11 @@
       'work1.org':   'Rakuten',
       'work2.role':  'Senior Data Scientist',
       'work2.date':  'Jan 2025 – Feb 2026',
-      'work2.org':   'Quest Global',
+      'work2.org': "Quest Global",
       'work3.role':  'Machine Learning Engineer',
       'work3.date':  'Oct 2022 – Dec 2024',
       'work3.org':   'SOHGA',
-      'work4.role':  'Research Intern: 3D Keypoint Detection',
+      'work4.role': "Research Intern, 3D keypoint detection",
       'work4.date':  'Nov 2021 – Oct 2022',
       'work4.org':   'SOHGA',
       'work4.desc':  'Researched 3D keypoint detection using monocular cameras.',
@@ -77,7 +73,7 @@
       'cert7.org':   'LinkedIn Learning',
 
       // Contact
-      'contact.heading':        'Get in touch',
+      'contact.heading': "Looking for someone who ships? Let’s talk.",
       'contact.subtext':        'I am in Tokyo and open to new roles, collaborations and odd ideas. Write in English or Japanese.',
 
       // Footer
@@ -103,7 +99,7 @@
       'w3.desc': 'Meiji-era ghost stories, retold by Gemma 4 at five JLPT levels. Automated checks confirm no level contains a kanji above its grade.',
       'w4.title': 'NapQuest',
       'w4.desc': 'Give it a goal and it plays the game for you. It runs on a local open-weight model and picks only legal moves.',
-      'nav.ask': 'Ask AI',
+      'nav.ask': "Ask AI",
       'w1.won': 'Overall Winner, DEV Hacktoberfest Weekend Challenge 2026',
       'call.demo': 'Try it, with sound',
       'call.ring': 'Your building manager is calling.',
@@ -114,18 +110,12 @@
       'call.take': 'Take the call',
       'call.say': 'Say your reply',
       'call.again': 'Start again',
-      'hero.role': 'Senior Data Scientist at Rakuten',
+      'hero.role': "Senior Data Scientist at Rakuten, Tokyo.",
       'tools.heading': 'Tools',
       'tools.lang': 'Languages',
       'tools.agents': 'Agents and LLMs',
       'tools.ml': 'Machine learning',
       'tools.infra': 'Shipping',
-      'work1.at': 'Tokyo, Japan',
-      'work2.at': 'Kumamoto, Japan',
-      'work3.at': 'Tokyo, Japan',
-      'work4.at': 'Tokyo, Japan',
-      'work5.at': 'Bengaluru, India',
-      'work6.at': 'India',
 
       // How they were built
       'how.choice': 'The decision',
@@ -143,43 +133,47 @@
       'contact.cv': "Download my resume (PDF)",
 
       // Work panels
-      'nav.side': 'Projects',
-      'about.h': 'About',
-      'atwork.heading': 'At work',
+      'nav.side': "Projects",
+      'about.h': "I trained as an electrical engineer in India and have built AI with companies in Japan for five years.",
       'earlier.heading': 'Earlier roles',
       'more.heading': 'More side projects',
       'edu.heading': 'Education',
       'cert.heading': 'Certifications',
       'lang.title': 'Languages',
       'lang.desc': 'English (native) and Japanese (business level, JLPT N2)',
-      'rk.fig': "of identity fraud caught, up from 23%",
-      'rk.desc': "Supervised models protecting Rakuten Ichiba, one of Japan’s largest marketplaces, and other services. They improve on the older rule-based system, and precision stays above 90%.",
-      'rk.a': "Nearly 1,000 more genuine fraud cases found every day, with a projected saving of about ¥4M a month.",
+      'rk.a': "Nearly 1,000 more genuine fraud cases found every day, with precision above 90%.",
       'rk.b': "I own it end to end: framing the problem, building features from location and behavior data, and validating the models.",
-      'qg.desc': 'An Azure OpenAI assistant inside Power BI, for engineers at a leading semiconductor manufacturer. It answers from the data they have already filtered.',
+      'qg.desc': "An Azure OpenAI assistant inside Power BI at a leading semiconductor manufacturer. It answers from the data engineers have already filtered.",
       'qg.a': 'Computer vision that spots anomalies in temperature and humidity controllers before the line stops.',
       'qg.b': 'Models that predict how much life a conveyor belt has left, so it is replaced in time.',
       'qg.c': 'An etching-rate recipe app in Flask, executive Power BI dashboards, and KNIME and Selenium automation.',
-      'sg.desc': "I narrowed the detection scope, reworked the network and compiled it for fast inference. Accuracy rose too, from 96% to 99.5%.",
+      'sg.desc': "It used to take 250. I narrowed the detection scope, reworked the network and compiled it for fast inference. Accuracy rose too, from 96% to 99.5%.",
       'sg.a': "Darts scoring: finds where the dart landed and scores it, on small edge devices (YOLOv8, ONNX).",
       'sg.b': "Livestock measurement: estimates length from a photo, entirely in the browser (TensorFlow.js, PCA).",
-      'rk.c': "I work with teams in India to build, validate and run the production pipeline.",
-      'qg.fig': "to an answer that used to take up to 10 minutes",
-      'sg.fig': "to read a license plate, down from 250 ms",
-      'hero.line': "Fraud detection, computer vision and AI agents",
+      'rk.c': "I work with teams in India to build, validate and run it in production.",
       'footer.before': "",
       'call.brief': "Your washing machine is leaking. Explain it in Japanese.",
       'how.open': "Open it",
+      'meta.title': "Akshay Dilip Kumar, Senior Data Scientist in Tokyo",
+      'me.name': "Akshay Dilip Kumar",
+      'hero.h': "I build models that catch fraud",
+      'hero.go': "Get in touch",
+      'rk.h': "We now catch 70% of identity fraud. It was 23%.",
+      'rk.key': "Each card is one fraud case in a hundred. Orange means caught.",
+      'qg.h': "Factory engineers get answers in seconds, not 10 minutes.",
+      'sg.h': "A license plate, read in 5.6 milliseconds.",
+      'about.p': "I speak English natively and Japanese at business level (JLPT N2). Outside work I build AI agents and measure them honestly, limits included.",
+      'c.agents': "AI Agents Fundamentals",
+      'c.maths': "Mathematics for Machine Learning",
+      'c.tf': "TensorFlow Developer",
+      'c.az': "Azure AI Fundamentals",
+      'c.pl': "PL-300 Power BI",
     },
 
     ja: {
       // Nav
-      'nav.projects': '仕事',
-      'nav.contact':  '連絡先',
-
-      // About
-      'about.bio1': "複雑な現実のデータを、毎日頼れるモデルに。",
-      'about.bio2-html': "楽天のシニアデータサイエンティストとして、なりすまし不正検知を課題設定から事業効果まで担当しています。それ以前は、日本の製造現場や小型デバイスで動くコンピュータビジョンとLLMツールを開発してきました。インドで電気工学を学び、日本の企業と5年間仕事をしてきました。英語はネイティブ、日本語はビジネスレベル（<strong>JLPT N2</strong>）です。",
+      'nav.projects': "仕事",
+      'nav.contact': "連絡先",
 
       // Projects
       'projects.heading': '個人プロジェクト',
@@ -196,11 +190,11 @@
       'work1.org':   '楽天',
       'work2.role':  'シニアデータサイエンティスト',
       'work2.date':  '2025年1月 – 2026年2月',
-      'work2.org':   'Quest Global',
+      'work2.org': "クエスト・グローバル",
       'work3.role':  '機械学習エンジニア',
       'work3.date':  '2022年10月 – 2024年12月',
       'work3.org':   'SOHGA株式会社',
-      'work4.role':  'リサーチインターン：3Dキーポイント検出',
+      'work4.role': "リサーチインターン（3Dキーポイント検出）",
       'work4.date':  '2021年11月 – 2022年10月',
       'work4.org':   'SOHGA株式会社',
       'work4.desc':  '単眼カメラを使った3Dキーポイント検出を研究。',
@@ -241,7 +235,7 @@
       'cert7.org':   'LinkedIn Learning',
 
       // Contact
-      'contact.heading':        'ご連絡ください',
+      'contact.heading': "一緒に形にする人をお探しなら、ぜひお話ししましょう。",
       'contact.subtext':        '東京在住です。新しい仕事、コラボレーション、少し変わったアイデアも歓迎します。英語でも日本語でもどうぞ。',
 
       // Footer
@@ -267,7 +261,7 @@
       'w3.desc': '明治の怪談を、Gemma 4が5つのJLPTレベルで語り直します。どのレベルにも範囲外の漢字がないことを自動で検証しています。',
       'w4.title': 'NapQuest',
       'w4.desc': '目標を伝えると、代わりにゲームを進めてくれます。ローカルのオープンウェイトモデルで動き、ルール上可能な行動だけを選びます。',
-      'nav.ask': 'AIに質問',
+      'nav.ask': "AIに質問",
       'w1.won': 'DEV Hacktoberfest Weekend Challenge 2026 総合優勝',
       'call.demo': '体験してみる（音が出ます）',
       'call.ring': '管理会社から電話です。',
@@ -276,18 +270,12 @@
       'call.take': '電話に出る',
       'call.say': '返事をする',
       'call.again': 'もう一度',
-      'hero.role': '楽天 シニアデータサイエンティスト',
+      'hero.role': "楽天のシニアデータサイエンティスト。東京在住。",
       'tools.heading': 'ツール',
       'tools.lang': '言語',
       'tools.agents': 'エージェントとLLM',
       'tools.ml': '機械学習',
       'tools.infra': '開発・運用',
-      'work1.at': '東京、日本',
-      'work2.at': '熊本、日本',
-      'work3.at': '東京、日本',
-      'work4.at': '東京、日本',
-      'work5.at': 'バンガロール、インド',
-      'work6.at': 'インド',
 
       // How they were built
       'how.choice': '設計判断',
@@ -305,33 +293,41 @@
       'contact.cv': "履歴書（PDF・英語）",
 
       // Work panels
-      'nav.side': 'プロジェクト',
-      'about.h': '自己紹介',
-      'atwork.heading': '仕事',
+      'nav.side': "プロジェクト",
+      'about.h': "インドで電気工学を学び、日本企業とともに5年間AIを開発してきました。",
       'earlier.heading': 'これまでの経歴',
       'more.heading': 'その他の個人プロジェクト',
       'edu.heading': '学歴',
       'cert.heading': '資格・認定',
       'lang.title': '言語',
       'lang.desc': '英語（ネイティブ）、日本語（ビジネスレベル、JLPT N2）',
-      'rk.fig': "のなりすまし不正を検知。以前は23%",
-      'rk.desc': "日本最大級のマーケットプレイスである楽天市場などのサービスを守る教師ありモデル。従来のルールベースを大きく上回り、適合率も90%以上を保っています。",
-      'rk.a': "検知できる本物の不正が1日あたり約1,000件増加。月およそ400万円の削減を見込んでいます。",
+      'rk.a': "検知できる本物の不正が1日あたり約1,000件増加。適合率は90%以上です。",
       'rk.b': "課題設定、位置情報や行動データからの特徴量設計、モデル検証まで一貫して担当しています。",
-      'qg.desc': '大手半導体メーカーのエンジニア向けに、Power BIへ組み込んだAzure OpenAIアシスタント。絞り込んだデータをもとに回答します。',
+      'qg.desc': "大手半導体メーカーのPower BIに組み込んだAzure OpenAIアシスタント。エンジニアが絞り込んだデータをもとに回答します。",
       'qg.a': '温湿度コントローラの異常を、ラインが止まる前に見つけるコンピュータビジョン。',
       'qg.b': 'コンベアベルトの残存寿命を予測し、適切な時期の交換を支えるモデル。',
       'qg.c': 'Flaskによるエッチングレートのレシピ最適化アプリ、役員向けPower BIダッシュボード、KNIMEとSeleniumによる自動化。',
-      'sg.desc': "検出範囲を絞り、ネットワークを見直し、高速推論向けにコンパイルしました。精度も96%から99.5%へ向上しました。",
+      'sg.desc': "以前は250ミリ秒。検出範囲を絞り、ネットワークを見直し、高速推論向けにコンパイルしました。精度も96%から99.5%へ向上しました。",
       'sg.a': "ダーツ自動採点：ダーツの刺さった位置を検出して採点。小型エッジデバイスで動作（YOLOv8、ONNX）。",
       'sg.b': "家畜の体長測定：写真から体長を推定。すべてブラウザ内で処理（TensorFlow.js、PCA）。",
-      'rk.c': "インドのチームと連携し、本番パイプラインを開発・検証・運用しています。",
-      'qg.fig': "最大10分かかっていた答えが、数秒で",
-      'sg.fig': "でナンバープレートを認識。以前は250 ms",
-      'hero.line': "不正検知、コンピュータビジョン、AIエージェント",
+      'rk.c': "インドのチームと連携し、本番環境での開発・検証・運用を行っています。",
       'footer.before': "閲覧数 ",
       'call.brief': "洗濯機から水が漏れています。日本語で伝えてみましょう。",
       'how.open': "開く",
+      'meta.title': "アクシャイ・ディリップ・クマール｜東京のシニアデータサイエンティスト",
+      'me.name': "アクシャイ・ディリップ・クマール",
+      'hero.h': "不正を見抜くモデルをつくる",
+      'hero.go': "連絡する",
+      'rk.h': "なりすまし不正の検知率を、23%から70%へ。",
+      'rk.key': "カード1枚が不正100件のうちの1件。オレンジが検知できたものです。",
+      'qg.h': "工場エンジニアの分析を、最大⁠10分から数秒へ。",
+      'sg.h': "ナンバープレートを、5.6ミリ秒で読み取る。",
+      'about.p': "英語はネイティブ、日本語はビジネスレベル（JLPT N2）です。業務の外ではAIエージェントを作り、限界も含めて正直に評価しています。",
+      'c.agents': "AIエージェント基礎",
+      'c.maths': "機械学習のための数学",
+      'c.tf': "TensorFlow デベロッパー",
+      'c.az': "Azure AI 基礎",
+      'c.pl': "PL-300 Power BI データアナリスト",
     }
   };
 
@@ -387,6 +383,7 @@
 
     // Expose current lang for chat.js request body
     window.__currentLang = lang;
+    document.title = tr['meta.title'];
   }
 
   // ── Toggle button click ────────────────────────────────────────
