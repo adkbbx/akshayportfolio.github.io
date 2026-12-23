@@ -74,7 +74,7 @@ def build(J):
     for i in (J.get('only') or range(N)):
         u=i/max(1,N-1); T=J['t0']+(J['t1']-J['t0'])*u; dx,dz,sc_,se,fc,fs=key(T)
         dr=Vector((dx,1,dz)).normalized(); q=dr.to_track_quat('-Z','Y').to_euler()
-        tx=(-.9+1.8*u)*J.get('sweep',1); tz=J.get('tz',1.0 if not tall else -1.2)
+        tx=(-.9+1.8*u)*J.get('sweep',1)+J.get('tx',0); tz=J.get('tz',1.0 if not tall else -1.2)
         fr.location=Vector((tx,1.1,tz))-dr*14; fr.rotation_euler=q; so.rotation_euler=q
         s.color=sc_; s.energy=se*J.get('boost',1); l.color=fc; l.energy=fs*600; bg.inputs[0].default_value=(*fc,1); bg.inputs[1].default_value=fs; lp.energy=J.get('lamp',0)
         sc.render.filepath=os.path.join(J['out'],'%02d.png'%i); sc.render.image_settings.file_format='PNG'

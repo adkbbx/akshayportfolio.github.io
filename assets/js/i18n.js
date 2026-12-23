@@ -15,7 +15,7 @@
 
       // About
       'about.bio1': "I turn messy, real‑world data into models that people rely on every day.",
-      'about.bio2-html': "I am a Senior Data Scientist at Rakuten, where I own identity fraud detection from problem definition to business impact. Before that I put computer vision and LLM tools to work in Japanese factories and on small devices. I trained as an electrical engineer in India, have worked with companies in Japan for five years, and speak English natively and Japanese at business level (<strong>JLPT N2</strong>).",
+      'about.bio2-html': "I am a Senior Data Scientist at Rakuten, where I own identity fraud detection from problem definition to business impact. Before that I put computer vision and LLM tools to work in Japanese factories and on small devices. I trained as an electrical engineer in India, have worked with companies in Japan for five years, and speak English natively and Japanese at business level (<strong>JLPT N2</strong>).",
 
       // Projects
       'projects.heading': 'Side projects',
@@ -48,15 +48,15 @@
       'work6.role':  'Data Annotation & Quality Control Intern',
       'work6.date':  'Feb 2022 – Apr 2022',
       'work6.org':   'Wobot.ai',
-      'work6.li1':   'Labeled 2000+ camera feed images daily for computer vision model training.',
+      'work6.li1': "Labeled 2,000+ camera feed images daily for computer vision model training.",
       'work6.li2':   'Promoted to QC in 2 months for reaching benchmark annotation accuracy.',
 
       'edu1.role':   'B.Tech in Electrical & Electronics Engineering',
       'edu1.date':   '2018 – 2022',
       'edu1.badge':  'GPA 9.24 / 10',
-      'edu1.org':    'REVA University, Bangalore, India',
-      'cert1.role':  'Japanese Language Proficiency (JLPT N2)',
-      'cert1.org':   'Japan Foundation',
+      'edu1.org': "REVA University, Bengaluru, India",
+      'cert1.role':  'Japanese Language Proficiency (JLPT N2)',
+      'cert1.org': "Japan Foundation",
       'cert2.role':  'AI Coder: Vibe Coder to Agentic Engineer',
       'cert2.date':  'Mar 2026',
       'cert2.org':   'Udemy',
@@ -81,7 +81,7 @@
       'contact.subtext':        'I am in Tokyo and open to new roles, collaborations and odd ideas. Write in English or Japanese.',
 
       // Footer
-      'footer.views': 'views',
+      'footer.views': " views",
 
       // Chat
       'chat.header-name':     "Akshay's AI",
@@ -151,21 +151,24 @@
       'edu.heading': 'Education',
       'cert.heading': 'Certifications',
       'lang.title': 'Languages',
-      'lang.desc': 'English (native) and Japanese (business level, JLPT N2)',
+      'lang.desc': 'English (native) and Japanese (business level, JLPT N2)',
       'rk.fig': "of identity fraud caught, up from 23%",
-      'rk.desc': "Supervised models for Rakuten Ichiba and other services, on one of Japan’s largest marketplaces. The 23% was the older rule-based system. Precision stays above 90%.",
+      'rk.desc': "Supervised models protecting Rakuten Ichiba, one of Japan’s largest marketplaces, and other services. They improve on the older rule-based system, and precision stays above 90%.",
       'rk.a': "Nearly 1,000 more genuine fraud cases found every day, with a projected saving of about ¥4M a month.",
-      'rk.b': "I own it end to end: framing the problem, building features from location and behaviour data, and validating the models.",
-      'qg.desc': 'An Azure OpenAI assistant inside Power BI, for engineers at a leading semiconductor manufacturer. It answers from the data they have already filtered.',
+      'rk.b': "I own it end to end: framing the problem, building features from location and behavior data, and validating the models.",
+      'qg.desc': 'An Azure OpenAI assistant inside Power BI, for engineers at a leading semiconductor manufacturer. It answers from the data they have already filtered.',
       'qg.a': 'Computer vision that spots anomalies in temperature and humidity controllers before the line stops.',
       'qg.b': 'Models that predict how much life a conveyor belt has left, so it is replaced in time.',
-      'qg.c': 'An etching-rate recipe app in Flask, executive Power BI dashboards, and KNIME and Selenium automation.',
+      'qg.c': 'An etching-rate recipe app in Flask, executive Power BI dashboards, and KNIME and Selenium automation.',
       'sg.desc': "I narrowed the detection scope, reworked the network and compiled it for fast inference. Accuracy rose too, from 96% to 99.5%.",
-      'sg.a': 'Darts scoring: finds where the dart landed and scores it, on small edge devices (YOLOv8, ONNX).',
-      'sg.b': 'Animal measurement: estimates length from a photo, entirely in the browser (TensorFlow.js, PCA).',
+      'sg.a': "Darts scoring: finds where the dart landed and scores it, on small edge devices (YOLOv8, ONNX).",
+      'sg.b': "Livestock measurement: estimates length from a photo, entirely in the browser (TensorFlow.js, PCA).",
       'rk.c': "I work with teams in India to build, validate and run the production pipeline.",
       'qg.fig': "to an answer that used to take up to 10 minutes",
-      'sg.fig': "to read a number plate, down from 250 ms",
+      'sg.fig': "to read a license plate, down from 250 ms",
+      'hero.line': "Fraud detection, computer vision and AI agents",
+      'footer.before': "",
+      'call.brief': "Your washing machine is leaking. Explain it in Japanese.",
       'how.open': "Open it",
     },
 
@@ -176,7 +179,7 @@
 
       // About
       'about.bio1': "複雑な現実のデータを、毎日頼れるモデルに。",
-      'about.bio2-html': "楽天のシニアデータサイエンティストとして、なりすまし不正検知を課題設定から事業効果まで担当しています。それ以前は、日本の製造現場や小型デバイスで動くコンピュータビジョンとLLMツールを開発してきました。インドで電気工学を学び、日本の企業と5年間仕事をしてきました。英語はネイティブ、日本語はビジネスレベル（<strong>JLPT N2</strong>）です。",
+      'about.bio2-html': "楽天のシニアデータサイエンティストとして、なりすまし不正検知を課題設定から事業効果まで担当しています。それ以前は、日本の製造現場や小型デバイスで動くコンピュータビジョンとLLMツールを開発してきました。インドで電気工学を学び、日本の企業と5年間仕事をしてきました。英語はネイティブ、日本語はビジネスレベル（<strong>JLPT N2</strong>）です。",
 
       // Projects
       'projects.heading': '個人プロジェクト',
@@ -186,7 +189,7 @@
       'proj8.title':    'レコメンデーションシステム',
       'proj8.desc':     '協調フィルタリング、人気度ベース、コンテンツベースのアルゴリズムを使った書籍・映画推薦システム。',
       'proj9.title':    'ArtParkロボティクスコンペティション',
-      'proj9.desc-html':'IISc主催のArtParkコンペティション向けジャニターロボットのハードウェアスタックを担当。提案ラウンドを通過し、<strong>インド全国上位29チーム</strong>に選出。',
+      'proj9.desc-html':'IISc主催のArtParkコンペティション向け清掃ロボットのハードウェアスタックを担当。提案ラウンドを通過し、<strong>インド全国上位29チーム</strong>に選出。',
 
       'work1.role':  'シニアデータサイエンティスト',
       'work1.date':  '2026年2月 – 現在',
@@ -209,15 +212,15 @@
       'work6.role':  'データアノテーション & 品質管理インターン',
       'work6.date':  '2022年2月 – 2022年4月',
       'work6.org':   'Wobot.ai',
-      'work6.li1':   'コンピュータビジョンモデルのトレーニング用に、毎日2000枚以上のカメラ映像画像にラベリング。',
+      'work6.li1': "コンピュータビジョンモデルのトレーニング用に、毎日2,000枚以上のカメラ映像画像にラベリング。",
       'work6.li2':   'アノテーション精度のベンチマーク達成により、2ヶ月でQCに昇格。',
 
       'edu1.role':   'B.Tech（電気電子工学）',
       'edu1.date':   '2018年 – 2022年',
       'edu1.badge':  'GPA 9.24 / 10',
-      'edu1.org':    'REVA大学、バンガロール、インド',
-      'cert1.role':  '日本語能力試験（JLPT N2）',
-      'cert1.org':   '日本国際教育支援協会',
+      'edu1.org': "REVA大学、バンガロール、インド",
+      'cert1.role':  '日本語能力試験（JLPT N2）',
+      'cert1.org': "国際交流基金",
       'cert2.role':  'AIコーダー：バイブコーディングからエージェントエンジニアへ',
       'cert2.date':  '2026年3月',
       'cert2.org':   'Udemy',
@@ -242,7 +245,7 @@
       'contact.subtext':        '東京在住です。新しい仕事、コラボレーション、少し変わったアイデアも歓迎します。英語でも日本語でもどうぞ。',
 
       // Footer
-      'footer.views': '閲覧数',
+      'footer.views': "",
 
       // Chat
       'chat.header-name':     'アクシャイのAI',
@@ -310,21 +313,24 @@
       'edu.heading': '学歴',
       'cert.heading': '資格・認定',
       'lang.title': '言語',
-      'lang.desc': '英語（ネイティブ）、日本語（ビジネスレベル、JLPT N2）',
+      'lang.desc': '英語（ネイティブ）、日本語（ビジネスレベル、JLPT N2）',
       'rk.fig': "のなりすまし不正を検知。以前は23%",
-      'rk.desc': "日本最大級のマーケットプレイスである楽天市場などのサービス向けの教師ありモデル。23%は従来のルールベースの検知率です。適合率は90%以上を保っています。",
+      'rk.desc': "日本最大級のマーケットプレイスである楽天市場などのサービスを守る教師ありモデル。従来のルールベースを大きく上回り、適合率も90%以上を保っています。",
       'rk.a': "検知できる本物の不正が1日あたり約1,000件増加。月およそ400万円の削減を見込んでいます。",
       'rk.b': "課題設定、位置情報や行動データからの特徴量設計、モデル検証まで一貫して担当しています。",
-      'qg.desc': '大手半導体メーカーのエンジニア向けに、Power BIへ組み込んだAzure OpenAIアシスタント。絞り込んだデータをもとに回答します。',
+      'qg.desc': '大手半導体メーカーのエンジニア向けに、Power BIへ組み込んだAzure OpenAIアシスタント。絞り込んだデータをもとに回答します。',
       'qg.a': '温湿度コントローラの異常を、ラインが止まる前に見つけるコンピュータビジョン。',
       'qg.b': 'コンベアベルトの残存寿命を予測し、適切な時期の交換を支えるモデル。',
-      'qg.c': 'Flaskによるエッチングレートのレシピ最適化アプリ、役員向けPower BIダッシュボード、KNIMEとSeleniumによる自動化。',
+      'qg.c': 'Flaskによるエッチングレートのレシピ最適化アプリ、役員向けPower BIダッシュボード、KNIMEとSeleniumによる自動化。',
       'sg.desc': "検出範囲を絞り、ネットワークを見直し、高速推論向けにコンパイルしました。精度も96%から99.5%へ向上しました。",
-      'sg.a': 'ダーツ自動採点：着弾点を見つけて採点。小型エッジデバイスで動作（YOLOv8、ONNX）。',
-      'sg.b': '家畜の体長測定：写真から体長を推定。すべてブラウザ内で処理（TensorFlow.js、PCA）。',
+      'sg.a': "ダーツ自動採点：ダーツの刺さった位置を検出して採点。小型エッジデバイスで動作（YOLOv8、ONNX）。",
+      'sg.b': "家畜の体長測定：写真から体長を推定。すべてブラウザ内で処理（TensorFlow.js、PCA）。",
       'rk.c': "インドのチームと連携し、本番パイプラインを開発・検証・運用しています。",
       'qg.fig': "最大10分かかっていた答えが、数秒で",
       'sg.fig': "でナンバープレートを認識。以前は250 ms",
+      'hero.line': "不正検知、コンピュータビジョン、AIエージェント",
+      'footer.before': "閲覧数 ",
+      'call.brief': "洗濯機から水が漏れています。日本語で伝えてみましょう。",
       'how.open': "開く",
     }
   };

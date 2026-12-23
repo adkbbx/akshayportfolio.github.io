@@ -9,7 +9,7 @@
    1. Light    the only colour on the page is the light on the wall.
    2. Glass    one material. By day it is frosted white with dark text,
                by night it is smoked with light text.
-   3. Type     one family, four sizes: headline, lead, body, small.
+   3. Type     one family, five sizes: headline, title, lead, body, small.
                Set them only with the --type-* tokens.
    4. Grid     4 columns on phones, 12 from 900px.
    5. Space    multiples of 8, from the --s tokens.
@@ -20,7 +20,7 @@
   --edge: 16px; --gap: 8px; --section: var(--s16);
 
   --face: 'Funnel Display', 'Zen Kaku Gothic New', system-ui, sans-serif;
-  --t-small: 15px; --t-body: 17px; --t-lead: 21px; --t-head: 34px;
+  --t-small: 15px; --t-body: 17px; --t-lead: 21px; --t-title: 28px; --t-head: 34px;
   --type-headline: 500 var(--t-head)/1.08 var(--face);
   --type-lead: 400 var(--t-lead)/1.36 var(--face);
   --type-body: 400 var(--t-body)/1.5 var(--face);
@@ -43,7 +43,7 @@
   --solid: var(--paper); --on-solid: var(--ink);
 }
 :root[lang="ja"] {
-  --t-body: 16px; --t-lead: 19px; --t-head: 28px; --track-headline: 0em; --track-lead: 0em;
+  --t-body: 16px; --t-lead: 19px; --t-title: 24px; --t-head: 28px; --track-headline: 0em; --track-lead: 0em;
   --type-headline: 500 var(--t-head)/1.4 var(--face); --type-lead: 400 var(--t-lead)/1.65 var(--face);
   --type-body: 400 var(--t-body)/1.8 var(--face); --type-small: 400 var(--t-small)/1.6 var(--face);
 }
@@ -117,15 +117,17 @@ main section { padding-inline: var(--edge); }
 #hero .role { margin-top: 4px; }
 
 /* ── About ──────────────────────────────────────────────────── */
-#about { position: relative; z-index: 1; padding-block: 24vh 40vh; }
+#about { position: relative; z-index: 1; padding-block: 20vh 26vh; }
 #about .pane { padding: var(--s3); }
 #about .lead { margin-top: var(--s2); }
 #about .grid > div > * + * { margin-top: var(--s2); }
+#about .head + p { margin-top: var(--s3); }
 
 /* ── Jobs. The glass number on the wall and the sentence that finishes it ── */
-.job { padding-block: max(43vh, 50vw) 34vh; }
+.job { padding-block: max(43vh, 50vw) 22vh; }
 .job .pane { padding: var(--s3); row-gap: var(--s2); }
-.job .lead { margin-top: var(--s1); }
+.job .lead { margin-top: var(--s2); }
+@media (max-width: 899px) { .job .what { order: -1; } } /* nothing may come between the glass word and its sentence */
 .job .where p { margin-top: 2px; }
 .also { display: grid; gap: var(--s2); }
 .also li { padding-top: var(--s2); border-top: 1px solid var(--hair); }
@@ -147,15 +149,23 @@ main section { padding-inline: var(--edge); }
 /* ── Side projects: lit screens in the dark room ────────────── */
 .app { margin-top: var(--s6); row-gap: var(--s3); }
 .app + .app { margin-top: var(--s12); }
-.app .say > * + * { margin-top: var(--s1); }
-.app .won { font-weight: 500; }
+.app .head { font-size: var(--t-title); }
+.app .say > * + * { margin-top: var(--s2); }
+.app .say .won { margin-top: var(--s1); font: var(--type-lead); font-weight: 500; letter-spacing: var(--track-lead); }
 .app .links { margin-top: var(--s1); }
 .links { display: flex; flex-wrap: wrap; column-gap: var(--s3); }
 .screen { padding: 8px; }
+/* A lit screen in a dark room throws its own colour on the wall */
+.app .screen { box-shadow: inset 0 1px 0 var(--rim), inset 0 0 0 1px var(--rim-side), 0 0 min(28vw, 420px) 24px var(--spill); }
+.app-w1 { --spill: rgba(108, 190, 152, .2); }
+.app-w3 { --spill: rgba(232, 160, 74, .24); }
+.app-w2 { --spill: rgba(226, 112, 48, .22); }
+.app-w4 { --spill: rgba(150, 186, 92, .22); }
 .screen img { width: 100%; border-radius: var(--r-in); }
+@media (max-width: 599px) { .app-w2 .screen img { aspect-ratio: 780 / 826; object-fit: cover; object-position: 50% 0; } } /* ends above the form, not through it */
 .screen .room { aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 42%; }
 .why { display: grid; gap: var(--s2); }
-.why .label { color: var(--on-soft); }
+.why .label { color: var(--on-soft); margin-bottom: var(--s1); }
 
 @media (max-width: 599px) { .app .wide { display: none; } } /* the call itself is the picture there */
 
@@ -163,6 +173,7 @@ main section { padding-inline: var(--edge); }
 .call > div { height: 304px; display: flex; flex-direction: column; gap: var(--s3); padding: var(--s2); border-radius: var(--r-in); background: var(--paper); color: var(--ink); }
 .call .who, .call .means, .call rt { color: #465062; }
 .call .line { margin-top: var(--s1); }
+.call .brief { margin-top: var(--s2); }
 .call .line[lang="ja"] { line-height: 1.95; letter-spacing: 0; word-break: auto-phrase; } /* room for furigana */
 .call rt { font-size: .5em; font-weight: 400; }
 [lang="ja"] .call .means { display: none; }
@@ -170,13 +181,19 @@ main section { padding-inline: var(--edge); }
 .call .who::after { content: ''; display: block; height: 2px; margin-top: 4px; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; }
 .call [data-step]:not([hidden]) .who::after { transform: scaleX(var(--p, 0)); } /* whoever is speaking */
 
+@media (min-width: 600px) and (max-width: 899px) { .call > div { height: 240px; } }
+
 /* ── Goodnight ──────────────────────────────────────────────── */
 #contact { min-height: 100vh; min-height: 100lvh; display: flex; flex-direction: column; justify-content: flex-end; padding: max(56vh, 60vw) var(--edge) calc(var(--s12) + env(safe-area-inset-bottom, 0px)); }
 #contact .pane { padding: var(--s3); }
 #contact .ways { margin-top: var(--s2); }
 .ways > * + * { margin-top: var(--s1); }
 #contact footer { margin-top: var(--s2); }
-#contact .lead { margin-top: var(--s1); }
+#contact .lead { margin-top: var(--s2); }
+.cover-line { display: none; }
+@media (max-width: 599px) { #contact .links { justify-content: space-between; column-gap: var(--s1); font: var(--type-small); } }
+@media (max-width: 599px) and (max-height: 680px) { #contact .pane { padding: var(--s2) var(--s3); } #contact .lead { font: var(--type-body); margin-top: var(--s1); } #contact .ways { margin-top: var(--s1); } #contact footer { margin-top: 0; } }
+@media (max-width: 379px) { #contact .pane { padding-inline: var(--s2) !important; } .mail { font-size: var(--t-body) !important; } }
 .mail { display: inline-flex; align-items: center; min-height: 48px; overflow-wrap: anywhere; }
 .cv { display: inline-flex; align-items: center; justify-self: start; min-height: 48px; padding: 0 var(--s3); border-radius: 24px; background: var(--solid); color: var(--on-solid); font-weight: 500; text-decoration: none; }
 .cv:hover { text-decoration: underline; }
@@ -195,8 +212,8 @@ footer { display: flex; flex-wrap: wrap; column-gap: var(--s3); color: var(--on-
 
 /* ── 900px and up: twelve columns ───────────────────────────── */
 @media (min-width: 900px) {
-  :root { --edge: 48px; --gap: 24px; --section: 144px; --t-body: 18px; --t-lead: clamp(22px, 1.7vw, 30px); --t-head: clamp(42px, 3.9vw, 72px); }
-  :root[lang="ja"] { --t-body: 17px; --t-lead: clamp(20px, 1.45vw, 26px); --t-head: clamp(34px, 3vw, 56px); }
+  :root { --edge: 48px; --gap: 24px; --section: 144px; --t-body: 18px; --t-lead: clamp(22px, 1.7vw, 30px); --t-title: clamp(32px, 2.8vw, 52px); --t-head: clamp(42px, 3.9vw, 72px); }
+  :root[lang="ja"] { --t-body: 17px; --t-lead: clamp(20px, 1.45vw, 26px); --t-title: clamp(26px, 2.2vw, 42px); --t-head: clamp(34px, 3vw, 56px); }
   .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   #prefs { top: var(--s2); }
   #dock { bottom: var(--s3); }
@@ -206,7 +223,7 @@ footer { display: flex; flex-wrap: wrap; column-gap: var(--s3); color: var(--on-
   .job .where { grid-column: 1 / 4; }
   .job .what { grid-column: 4 / 13; }
   .job .also { grid-column: 4 / 13; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: var(--gap); }
-  .job .lead { max-width: 36em; margin-top: var(--s2); }
+  .job .lead { max-width: 36em; margin-top: var(--s3); }
 
   .rows { margin-top: var(--s6); }
   .rows > li { padding-block: var(--s4); align-items: baseline; }
@@ -214,6 +231,7 @@ footer { display: flex; flex-wrap: wrap; column-gap: var(--s3); color: var(--on-
   .rows > li > :first-child { grid-column: 1 / 5; }
   .rows > li > * + * { margin-top: 0; }
   .roles > li > :nth-child(2) { grid-column: 5 / 8; }
+  .roles > li > .span { grid-column: 5 / 13; }
   .roles > li > :nth-child(3) { grid-column: 8 / 13; }
   .certs { grid-column: 5 / 13; margin: 0; gap: var(--s3) var(--gap); }
   #certifications h2 { grid-column: 1 / 5; }
@@ -232,16 +250,19 @@ footer { display: flex; flex-wrap: wrap; column-gap: var(--s3); color: var(--on-
 @media (max-height: 680px) { #hero .id { bottom: calc(var(--s2) + 56px + var(--s1) + env(safe-area-inset-bottom, 0px)); } #hero h1 { font: var(--type-lead); font-weight: 500; } #hero .role { font: var(--type-body); margin: 0; } }
 /* Wide frames: the word is on the left of a wide wall */
 @media (min-aspect-ratio: 5/4) {
-  #hero .me { left: 64%; height: calc((100% - 23vw) / .945); min-height: 240px; filter: sepia(.2) saturate(1.15) brightness(calc(.5 + .54 * var(--sun, 1))) drop-shadow(-110px 56px 20px rgba(38, 46, 68, calc(.5 * var(--sun, 1)))); }
-  #hero::after { height: 42%; background: linear-gradient(transparent, rgba(10, 14, 26, .72)); }
+  #hero .me { z-index: 1; left: 64%; height: calc((100% - 23vw) / .945); min-height: 240px; filter: sepia(.2) saturate(1.15) brightness(calc(.5 + .54 * var(--sun, 1))) drop-shadow(-110px 56px 20px rgba(38, 46, 68, calc(.5 * var(--sun, 1)))); }
+  #hero::after { z-index: 0; height: 42%; background: linear-gradient(transparent, rgba(10, 14, 26, .72)); }
   #hero .id { right: auto; }
   #contact .pane { padding-block: var(--s4); }
   .job { padding-top: max(56vh, 31vw); }
   #contact { padding-top: max(56vh, 32vw); }
 }
+@media (min-width: 900px) and (min-height: 700px) { .cover-line { display: block; margin-top: 4px; } }
 @media (min-width: 900px) { #hero .id { bottom: var(--s6); } }
 @media (min-width: 900px) and (max-width: 1099px) { #hero .id { bottom: calc(var(--s3) + 56px + var(--s3)); } }
 @media (max-width: 899px) and (min-aspect-ratio: 5/4) { #hero .id { bottom: calc(var(--s2) + 56px + var(--s2)); } }
+/* Phones held sideways */
+@media (max-height: 480px) and (min-aspect-ratio: 5/4) { #hero .me { left: 82%; } #hero::after { height: 82%; background: linear-gradient(transparent, rgba(10, 14, 26, .62) 45%, rgba(10, 14, 26, .82)); } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }

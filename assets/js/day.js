@@ -59,8 +59,10 @@
     const goal = g.i + g.p; shown = shown === null || still || Math.abs(shown - goal) > 1.2 ? goal : shown + (goal - shown) * .16;
     if (Math.abs(shown - goal) < .0006) shown = goal;
     const p = clamp(shown - g.i), prev = stops[g.i - 1];
-    let drawn = g.mix < 1 && prev && paint(prev.id, 1, 1);
-    drawn = paint(stops[g.i].id, stops[g.i].id === 'hero' ? .6 * light + .4 * p : p, g.mix) || drawn;
+    let drawn = g.mix < 1 && prev && paint(prev.id, 1, 1), mix = g.mix;
+    // Word to word goes by way of the bare wall, so two words never overlap
+    if (drawn && base.am && /qg|sg/.test(stops[g.i].id)) { put(base.am, clamp(mix * 2)); mix = clamp(mix * 2 - 1); }
+    drawn = paint(stops[g.i].id, stops[g.i].id === 'hero' ? .6 * light + .4 * p : p, mix) || drawn;
     if (!drawn && g.i) { ctx.globalAlpha = 1; ctx.fillStyle = '#566479'; ctx.fillRect(0, 0, canvas.width, canvas.height); }
     // The lists are read by moonlight, turned down so the small print stays clear
     const dim = stops[g.i].id === 'pm' ? g.mix : prev && prev.id === 'pm' ? 1 - g.mix : 0;
