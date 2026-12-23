@@ -4,7 +4,7 @@ from mathutils import Vector, Matrix
 a = sys.argv[sys.argv.index('--') + 1:]
 kind, out, W0, H0, samples, FRAMES = a[0], a[1], int(a[2]), int(a[3]), int(a[4]), int(a[5])
 frames = [int(x) for x in a[6].split(',')] if len(a) > 6 else range(FRAMES)
-out = os.path.abspath(out); TALL = H0 > W0
+out = os.path.abspath(out); TALL = H0 > W0; LIT = kind == 'lit'; kind = 'cards' if LIT else kind
 os.makedirs(out, exist_ok=True); bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene
 def lin(h):
     v = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
@@ -81,6 +81,13 @@ def cards():
         r, c = divmod(i, cols); e = bpy.data.objects.new('E', None); S.collection.objects.link(e); e.location = ((c - (cols - 1) / 2) * 1.02, (r - (rows - 1) / 2) * (1.25 if TALL else 1.7), .3)
         for me in ps: o = bpy.data.objects.new('p', me); S.collection.objects.link(o); o.parent = e
         items.append((e, rank[i], c, r))
+    if LIT:
+        # what is still missed turns to face you, pale; what is caught stays orange
+        pale = card_parts(mat('pale', '#fff3ea', .3, 0, Coat_Weight=.4), mat('pink', '#160a05', .4), mat('po', '#2b211d', .3), mat('pm', '#54453e', .5))
+        for e, rk, c, r in items:
+            if rk >= 70:
+                for ch, me in zip(list(e.children), pale): ch.data = me
+        area((-2, -10, 14), (0, 0, 0), 2600, (9, 5), (1, .95, .9))
     gloss(); world('#241410', .35)
     area((-9, -12, 9), (0, 0, 0), 2300, (6, 6), (1, .93, .88)); area((12, -4, 6), (0, 0, 0), 900, (3, 8), (1, .5, .25)); k_ = area((0, 13, 5), (0, 0, .5), 1500, (20, 2), (1, .5, .28)); k_.visible_glossy = False
     for l_ in [o for o in S.objects if o.type == 'LIGHT']: l_.visible_glossy = False
@@ -91,7 +98,7 @@ def cards():
         for e, rk, c, r in items:
             if rk < 23: k = 1
             elif rk < 70: s = (rk - 23) / 47 * .74; x = max(0, min(1, (t - s) / .26)); k = x * x * (3 - 2 * x)
-            else: k = 0
+            else: k = 1 if LIT else 0
             e.rotation_euler = (0, 0, math.pi * (1 - k)); e.location.z = .3 + math.sin(math.pi * k) * .55
     return pose
 
@@ -194,6 +201,16 @@ S.world.cycles_visibility.camera = False; S.render.engine = 'CYCLES'; c = S.cycl
 pr = bpy.context.preferences.addons['cycles'].preferences; pr.compute_device_type = 'OPTIX'; pr.get_devices()
 for d in pr.devices: d.use = d.type == 'OPTIX'
 c.device = 'GPU'; S.view_settings.view_transform = 'Standard'; S.view_settings.look = 'None'; S.render.resolution_x = W0; S.render.resolution_y = H0; S.render.image_settings.file_format = 'PNG'; S.render.image_settings.color_mode = 'RGBA' if S.render.film_transparent else 'RGB'; S.render.use_persistent_data = True
+if os.environ.get('SPOTS'):
+    import json; from bpy_extras.object_utils import world_to_camera_view as wv
+    pose(FRAMES - 1); bpy.context.view_layer.update(); q = lambda v: [round(wv(S, S.camera, v).x, 4), round(1 - wv(S, S.camera, v).y, 4)]
+    if kind == 'cards':
+        es = [o for o in S.objects if o.type == 'EMPTY' and o.children]
+        random.seed(11); od = list(range(100)); random.shuffle(od); rk = {c: i for i, c in enumerate(od)}
+        d = [q(e.matrix_world.translation) + [int(rk[i] < 70)] for i, e in enumerate(es)]
+    else:
+        ro = S.objects['root']; d = [q(ro.matrix_world @ Vector(p)) for p in ((-1.65, 0, .825), (1.65, 0, .825), (1.65, 0, -.825), (-1.65, 0, -.825))]
+    print('SPOTS', kind, 'p' if TALL else 'l', json.dumps(d), flush=True); sys.exit()
 for f in frames:
     fn = os.path.join(out, '%02d.png' % f)
     if os.path.exists(fn): continue
