@@ -111,7 +111,7 @@ main section { padding-block: var(--section); }
 .screen img { width: 100%; border-radius: 12px; box-shadow: 0 0 0 1px var(--hair); }
 .duo { padding-top: var(--section); row-gap: var(--section); }
 .duo .screen { margin-bottom: var(--s3); }
-@media (max-width: 599px) { .duo > article:first-child .screen img { aspect-ratio: 780 / 826; object-fit: cover; object-position: 50% 0; } }
+@media (max-width: 599px) { .room .screen img { aspect-ratio: 780 / 826; object-fit: cover; object-position: 50% 0; } .night { aspect-ratio: 4 / 5; } }
 .why { display: grid; gap: var(--s3); }
 .why .label { margin-bottom: 4px; }
 .call > div { min-height: 288px; display: flex; flex-direction: column; gap: var(--s3); padding: var(--s3); border-radius: 20px; background: var(--orange); }
@@ -123,10 +123,10 @@ main section { padding-block: var(--section); }
 .call .who::after { content: ''; display: block; height: 2px; margin-top: 4px; background: var(--ink); transform: scaleX(0); transform-origin: 0 50%; }
 .call [data-step]:not([hidden]) .who::after { transform: scaleX(var(--p, 0)); }
 /* Project two fills the screen, its caption on glass */
-.room { position: relative; margin-top: var(--section); min-height: 920px; display: flex; align-items: flex-end; padding: var(--edge); overflow: hidden; background: #0b0f1c; }
-.room > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
-@media (max-width: 599px) { .room > img { height: 460px; } }
-.room .pane { position: relative; padding: var(--s3); --soft: #43352e; background: rgba(255, 255, 255, .8); }
+.room { position: relative; margin-top: var(--section); padding: var(--s6) var(--edge); background: var(--ink); overflow: hidden; }
+.room .screen img { box-shadow: none; }
+.night { aspect-ratio: 8 / 5; object-fit: cover; object-position: 50% 45%; }
+.room .pane { position: relative; margin: calc(var(--s2) * -1) var(--s1) 0; padding: var(--s3); --soft: #43352e; background: rgba(255, 255, 255, .8); }
 .room .why { margin-top: var(--s2); }
 
 /* ── Lists ──────────────────────────────────────────────────── */
@@ -148,7 +148,7 @@ footer { display: flex; flex-wrap: wrap; column-gap: var(--s3); margin-top: var(
 @media (max-height: 640px) and (max-width: 899px) { #hero .btn { margin-top: var(--s2); } #hero h1 { margin-top: var(--s1); } #hero .words { padding-bottom: calc(56px + var(--s4)); } }
 @media (min-width: 600px) {
   .why, .certs { grid-template-columns: 1fr 1fr; column-gap: var(--s3); }
-  .room { min-height: 760px; } .room .pane { max-width: 560px; padding: var(--s4); } .room .why { grid-template-columns: 1fr; }
+  .room .pane { max-width: 560px; padding: var(--s4); } .room .why { grid-template-columns: 1fr; }
 }
 @media (min-width: 900px) {
   :root { --edge: clamp(40px, 5vw, 128px); --gap: 24px; --section: clamp(120px, 11vw, 208px); --t-body: 18px; --t-lead: clamp(20px, 1.6vw, 30px); --t-title: clamp(30px, 2.7vw, 52px); --t-h2: clamp(44px, 4.5vw, 88px); --t-display: clamp(50px, 6.3vw, 124px); }
@@ -162,7 +162,6 @@ footer { display: flex; flex-wrap: wrap; column-gap: var(--s3); margin-top: var(
   #dock { bottom: var(--s3); }
   .app .say { grid-column: 1 / 5; padding-right: var(--s3); } .app .screen { grid-column: 5 / 13; grid-row: 1 / 3; } .app .call { grid-column: 1 / 5; align-self: end; padding-right: var(--s3); } .app .why { grid-column: 5 / 13; }
   .duo { row-gap: 0; } .duo > article { grid-column: span 6; }
-  .room { min-height: min(100svh, 62vw); padding: var(--s8) var(--edge); }
   .show { height: 240vh; } .show.still { height: 100vh; }
   .reel { position: sticky; top: 0; height: 100vh; height: 100svh; }
   .reel::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#050303 2%, rgba(5, 3, 3, .55) 34%, transparent 58%); }
@@ -185,6 +184,11 @@ footer { display: flex; flex-wrap: wrap; column-gap: var(--s3); margin-top: var(
 @media (max-width: 899px) and (min-aspect-ratio: 4/3) { #hero { grid-template: 1fr / minmax(0, 2fr) minmax(0, 3fr) !important; } #hero h1 { font-size: 40px; margin-top: auto; } #hero .words { padding: var(--s1) var(--edge) calc(56px + var(--s3)); } #hero .lead { margin-top: var(--s1); } #hero .btn { margin-top: var(--s2); min-height: 44px; } #storm { display: none; } }
 @media (max-width: 359px) { :root { --t-display: 35px !important; } :root[lang="ja"] { --t-display: 31px !important; } #menu .name, #menu button { font-size: var(--t-small); } #menu { column-gap: var(--s1); } [lang="ja"] #menu .name { letter-spacing: -.08em; } #hero .lead { font-size: var(--t-body); line-height: 1.4; } #hero { grid-template-rows: minmax(170px, 1fr) auto !important; } }
 @media (max-width: 899px) and (max-height: 600px) { #hero { grid-template-rows: minmax(200px, 1fr) auto; } #hero .words { padding-bottom: calc(56px + var(--s6)); } }
+/* The screen runs off the right edge; its caption overlaps the empty margin */
+@media (min-width: 1200px) {
+  .room { padding: var(--s12) 0 var(--s12) 31vw; } .room .screen img { border-radius: 16px 0 0 16px; }
+  .room .pane { position: absolute; left: var(--edge); bottom: var(--s8); margin: 0; width: min(34vw, 620px); max-width: none; }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; transition-delay: 0s !important; } }
 @media (prefers-reduced-transparency: reduce) { .pane { background: #fff; } }
 /* ── Chat: opens out of the dock. Class names are set by chat.js ── */
