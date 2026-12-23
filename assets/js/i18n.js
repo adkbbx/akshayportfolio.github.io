@@ -15,8 +15,8 @@
       'nav.contact':  'Contact',
 
       // About
-      'about.bio1':           'I trained as an electrical engineer in India. For the past five years I have built production AI for companies in Japan: fraud detection at Rakuten, computer vision on edge devices, and assistants that field engineers use on the job.',
-      'about.bio2-html':      'Lately I build agents: research agents that must cite their sources, and voice agents that run on local open-weight models. I work in English and Japanese, and hold the <strong>JLPT N2</strong>.',
+      'about.bio1':           'I am a Senior Data Scientist at Rakuten, where I own identity fraud detection from problem definition to business impact. Before that I put computer vision and LLM tools to work in Japanese factories and on small devices.',
+      'about.bio2-html':      'Outside work I build AI agents and measure them honestly, limits included. I trained as an electrical engineer in India, have worked with companies in Japan for five years, and speak English natively and Japanese at business level (<strong>JLPT N2</strong>).',
 
       // Projects
       'projects.heading': 'Selected work',
@@ -149,7 +149,7 @@
       'call.again': 'Start again',
       'more.older': 'Earlier projects',
       'resume.did': 'What I did',
-      'hero.role': 'Machine learning engineer in Tokyo',
+      'hero.role': 'Senior Data Scientist at Rakuten, Tokyo',
       'tools.heading': 'Tools',
       'tools.lang': 'Languages',
       'tools.agents': 'Agents and LLMs',
@@ -161,6 +161,24 @@
       'work4.at': 'Tokyo, Japan',
       'work5.at': 'Bengaluru, India',
       'work6.at': 'India',
+
+      // How they were built
+      'fraud.title': 'Identity fraud detection',
+      'fraud.desc': 'Supervised models that catch identity fraud across Rakuten Ichiba and other services, on one of Japan’s largest marketplaces. I own the problem end to end: framing it, engineering the features, validating the models, and working with teams in India to run the pipeline in production.',
+      'how.heading': 'How they were built',
+      'how.choice': 'The decision',
+      'how.proof': 'The evidence',
+      'how.code': 'Code',
+      'how.video': 'Demo video',
+      'how.gtm1': 'Models gather the evidence, but plain code makes the verdict. A claim never appears unless its exact sentence is on a page the agent fetched.',
+      'how.gtm2': 'Over 17 live searches the checker threw out 120 of 354 quotes and changed 31 of 82 verdicts. It matched my own labels on 73% of 41 companies and never dropped one I wanted. It is still too generous with companies that are too big for the seller.',
+      'how.call1': 'Replies stream through my own proxy as Gemma 4 writes them, so the voice starts on the first words. Help runs in a separate session, so asking for it never disturbs the call.',
+      'how.call2': '87 automated tests, with every agent call traced in Sentry. The same app also runs free and offline with Whisper, Gemma and Kokoro.',
+      'how.aoa1': 'Each level has its own kanji list, from 79 characters at N5 to 2,211 at N1, and every retelling is checked against it and against the original story.',
+      'how.aoa2': 'No out-of-level kanji in any of the 53 scenes, at any level. Harder vocabulary rises with each level on average, though not in every single scene.',
+      'how.nap1': 'The model only chooses between moves the game says are legal, and written rules decide what happens next. If the model fails, play pauses and hands control back.',
+      'how.nap2': 'In a recorded replay with real model decisions it reached the top level in 40 actions. It plans toward a goal, but does not promise the best route.',
+      'contact.cv': 'Download my resume (PDF)',
     },
 
     ja: {
@@ -170,8 +188,8 @@
       'nav.contact':  '連絡先',
 
       // About
-      'about.bio1':           'インドで電気工学を学び、この5年間は日本の企業で、本番環境で動くAIを作ってきました。楽天での不正検知、エッジデバイス上のコンピュータビジョン、そして現場のエンジニアが業務で使うアシスタントなどです。',
-      'about.bio2-html':      '最近はエージェント開発に力を入れています。出典の提示を必須にしたリサーチエージェントや、ローカルのオープンウェイトモデルで動く音声エージェントなどです。英語と日本語で仕事をしており、<strong>JLPT N2</strong>を取得しています。',
+      'about.bio1':           '楽天のシニアデータサイエンティストとして、なりすまし不正検知を課題設定から事業効果まで担当しています。それ以前は、日本の製造現場や小型デバイスで動くコンピュータビジョンとLLMツールを開発してきました。',
+      'about.bio2-html':      '業務の外ではAIエージェントを作り、限界も含めて正直に評価しています。インドで電気工学を学び、日本の企業と5年間仕事をしてきました。英語はネイティブ、日本語はビジネスレベル（<strong>JLPT N2</strong>）です。',
 
       // Projects
       'projects.heading': '主な制作',
@@ -302,7 +320,7 @@
       'call.again': 'もう一度',
       'more.older': '以前のプロジェクト',
       'resume.did': '担当業務',
-      'hero.role': '東京の機械学習エンジニア',
+      'hero.role': '楽天 シニアデータサイエンティスト',
       'tools.heading': 'ツール',
       'tools.lang': '言語',
       'tools.agents': 'エージェントとLLM',
@@ -314,6 +332,24 @@
       'work4.at': '東京、日本',
       'work5.at': 'バンガロール、インド',
       'work6.at': 'インド',
+
+      // How they were built
+      'fraud.title': 'なりすまし不正検知',
+      'fraud.desc': '日本最大級のマーケットプレイスである楽天市場などのサービスで、なりすまし不正を検知する教師ありモデル。課題設定、特徴量設計、モデル検証から、インドのチームと連携した本番パイプラインの運用まで、一貫して担当しています。',
+      'how.heading': '設計と評価',
+      'how.choice': '設計判断',
+      'how.proof': '評価結果',
+      'how.code': 'コード',
+      'how.video': 'デモ動画',
+      'how.gtm1': '証拠を集めるのはモデル、判定を下すのは通常のコード。エージェントが取得したページに原文がない主張は、決して表示しません。',
+      'how.gtm2': '17回の実検索で、検証モデルは354件中120件の引用を却下し、82件中31件の判定を変えました。自分でラベル付けした41社では73%が一致し、必要な企業の見落としはゼロ。一方で、規模が大きすぎる企業への判定はまだ甘めです。',
+      'how.call1': 'Gemma 4の返答を自作プロキシ経由で逐次配信し、最初の言葉から音声が始まります。ヘルプは別セッションで動くため、通話を妨げません。',
+      'how.call2': '自動テスト87件、エージェントの動作はSentryで追跡。Whisper、Gemma、Kokoroを使い、無料のオフライン版としても動作します。',
+      'how.aoa1': 'N5の79字からN1の2,211字まで、レベルごとに漢字リストを用意し、すべての文章をリストと原文の両方に照らして検証しています。',
+      'how.aoa2': '53場面の全レベルで、範囲外の漢字はゼロ。語彙の難易度は平均ではレベルとともに上がりますが、すべての場面でそうなるわけではありません。',
+      'how.nap1': 'モデルが選べるのは、ゲームが許可した行動だけ。結果は決められたルールが処理し、モデルが失敗すると一時停止して操作をプレイヤーに戻します。',
+      'how.nap2': '実モデルによるリプレイ記録では、40手で最高レベルに到達。目標に向けて計画しますが、最短ルートを保証するものではありません。',
+      'contact.cv': '履歴書をダウンロード（PDF・英語）',
     }
   };
 
