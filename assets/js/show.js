@@ -54,7 +54,7 @@
       gl.uniform2f(at.lamp, lamp[0], lamp[1]); gl.uniform3fv(at.trail, pts.flat()); gl.drawArrays(gl.TRIANGLES, 0, 3); wake();
     };
     const wake = () => { if (!busy && seen && ready) { busy = true; requestAnimationFrame(frame); } };
-    load('assets/img/show/print.webp', im => { if (!im) return c.remove(); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, gl.LUMINANCE, gl.UNSIGNED_BYTE, im); for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v); ready = true; size(); c.classList.add('on'); });
+    load(window.PRINT, im => { if (!im) return c.remove(); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, gl.LUMINANCE, gl.UNSIGNED_BYTE, im); for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v); ready = true; size(); c.classList.add('on'); });
     const hero = box.closest('section'); hero.addEventListener('pointermove', move, { passive: true }); hero.addEventListener('pointerdown', move, { passive: true });
     new ResizeObserver(() => { if (ready) size(); }).observe(box); new IntersectionObserver(e => { seen = e[0].isIntersecting; wake(); }).observe(c);
     c.addEventListener('webglcontextlost', () => { ready = false; c.classList.remove('on'); });
@@ -66,13 +66,22 @@
     const c = box.appendChild(document.createElement('canvas')), g = c.getContext('2d'), tag = box.appendChild(document.createElement('span')); tag.className = 'tag'; tag.setAttribute('aria-hidden', 'true');
     const lens = document.createElement('canvas'), lg = lens.getContext('2d'); let k = 1, lit = null;
     const near = i => { for (let d = 0; d < n; d++) { if (r.imgs[i - d]) return r.imgs[i - d]; if (r.imgs[i + d]) return r.imgs[i + d]; } };
-    // Where the picture sits on the canvas, leaving room for the words
-    const place = im => { const s = Math.max(c.width / im.width, c.height / im.height), w = im.width * s, h = im.height * s, L = r.shape === 'l'; return [(c.width - w) / 2 + (L && id === 'wafer' ? .15 * w : 0), c.height - h * (L && id === 'cards' ? .87 : 1), w, h]; };
+    // Where the picture sits. On wide screens its subject always starts below the words,
+    // whatever the window height; SPAN is the band of the frame the subject fills
+    const words = box.closest('.show').querySelector('.claim .lead'), SPAN = { cards: [.45, .84], plate: [.545, .975] }[id]; let floor = 0;
+    const measure = () => { floor = r.shape === 'l' && SPAN ? words.getBoundingClientRect().bottom - words.closest('.claim').getBoundingClientRect().top + 28 : 0; };
+    const place = im => {
+      const s = Math.max(c.width / im.width, c.height / im.height); let w = im.width * s, h = im.height * s; if (r.shape !== 'l') return [(c.width - w) / 2, c.height - h, w, h]; if (!SPAN) return [(c.width - w) / 2 + .15 * w, c.height - h, w, h];
+      const top = floor * k, fits = Math.min(h, Math.max(h * .45, (c.height - top) / (SPAN[1] - SPAN[0]))); w *= fits / h; h = fits;
+      return [id === 'plate' ? c.width - w : (c.width - w) / 2, Math.max(c.height - h, top - SPAN[0] * h), w, h];
+    };
+    // A picture smaller than the window melts into the dark instead of ending
+    const melt = im => { const [x, , w] = place(im); if (x < 2) return; const e = w * .16; for (const [a, b] of [[x, x + e], [x + w, x + w - e]]) { if (a > c.width - 2 && b < a) continue; const q = g.createLinearGradient(a, 0, b, 0); q.addColorStop(0, '#050303'); q.addColorStop(1, 'rgba(5,3,3,0)'); g.globalAlpha = 1; g.fillStyle = q; g.fillRect(Math.min(a, b) - 1, 0, e + 2, c.height); } };
     const put = (im, a) => { g.globalAlpha = a; g.drawImage(im, ...place(im)); };
     const say = (key, x, y) => { tag.textContent = key ? window.__i18n.t(key) : ''; tag.style.opacity = key ? 1 : 0; if (key) tag.style.transform = `translate(${Math.min(Math.max(8, x), box.clientWidth - tag.offsetWidth - 8)}px, ${y}px)`; };
     r.draw = () => {
       const f = r.at * (n - 1), i = Math.floor(f), a = near(i); if (!a) return; g.globalAlpha = 1; g.fillStyle = '#050303'; g.fillRect(0, 0, c.width, c.height); put(a, 1);
-      const step = r.shape === 'l' ? 1 : 2, i0 = i - i % step, b = r.imgs[Math.min(n - 1, i0 + step)], t = (f - i0) / step; if (b && b !== a && t > .02) put(b, Math.min(1, t));
+      const step = r.shape === 'l' ? 1 : 2, i0 = i - i % step, b = r.imgs[Math.min(n - 1, i0 + step)], t = (f - i0) / step; if (b && b !== a && t > .02) put(b, Math.min(1, t)); if (r.shape === 'l' && SPAN) melt(a);
       const [X, Y, w, h] = place(a), x = r.x * k, y = r.y * k;
       if (id === 'cards') {
         if (lit && r.hover > .01) {
@@ -93,7 +102,7 @@
         say(r.read > .96 && r.hit ? 'tag.read' : '', r.shape === 'l' ? R / k + 14 - tag.offsetWidth : l / k - 14, t1 / k - 58);
       }
     };
-    r.size = () => { const shape = innerWidth >= 900 ? 'l' : 'p'; if (shape !== r.shape) { r.shape = shape; r.imgs = []; r.on = false; lit = null; } k = Math.min(devicePixelRatio || 1, (shape === 'l' ? 2560 : 1170) / c.clientWidth); c.width = Math.round(c.clientWidth * k); c.height = Math.round(c.clientHeight * k); r.draw(); };
+    r.size = () => { const shape = innerWidth >= 900 ? 'l' : 'p'; if (shape !== r.shape) { r.shape = shape; r.imgs = []; r.on = false; lit = null; } k = Math.min(devicePixelRatio || 1, (shape === 'l' ? 2560 : 1170) / c.clientWidth); c.width = Math.round(c.clientWidth * k); c.height = Math.round(c.clientHeight * k); measure(); r.draw(); };
     r.load = () => {
       if (r.on) return; r.on = true; const mine = r.imgs, order = [...Array(n).keys()].filter(i => r.shape === 'l' || i % 2 === 0 || i === n - 1).sort((a, b) => (a % 4 ? 1 : 0) - (b % 4 ? 1 : 0) || a - b); let j = 0;
       const pull = () => { if (j >= order.length || r.imgs !== mine) return; const i = order[j++]; load(`assets/img/show/${id}-${r.shape}-${pad(i)}.webp`, im => { if (im && r.imgs === mine) { mine[i] = im; wake(); } pull(); }); }; for (let q = 0; q < 4; q++) pull();
@@ -122,6 +131,8 @@
     }); if (again) wake();
   };
   const size = () => { reels.forEach(r => r.size()); wake(); }; size();
+  new MutationObserver(() => requestAnimationFrame(size)).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  if (document.fonts) document.fonts.ready.then(size);
   let was = innerWidth; addEventListener('resize', () => { if (innerWidth !== was || innerWidth >= 900) { was = innerWidth; size(); } });
   addEventListener('scroll', wake, { passive: true });
 })();

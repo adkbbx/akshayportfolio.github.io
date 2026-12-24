@@ -6,10 +6,10 @@ Personal portfolio website showcasing my work as a Senior Data Scientist based i
 
 ## The idea
 
-The page says one thing first: I build models that catch fraud. Then every job proves its claim with a scene rendered in Blender.
+The page says one thing first: I build AI people rely on. Then every job proves its claim with a scene rendered in Blender.
 
 - **Cover:** a fingerprint pressed into the page. The pointer lights and scans it
-- **Rakuten:** one hundred cards. Scrolling takes the caught ones from 23 to 70, and the pointer is a torch that finds the ones still missed
+- **Rakuten:** one hundred cards. Scrolling takes the caught ones from 23 to 70, and the pointer is a torch that finds the ones to catch next
 - **Quest Global:** a silicon wafer. The pointer bends its light
 - **SOHGA:** a license plate. Point at it and it is read as the traffic streaks past
 
@@ -26,7 +26,7 @@ The design rules (colour, type, proof, grid, space, glass) are written at the to
 - Plain HTML, CSS and JavaScript, no build step and no runtime libraries
 - `assets/js/show.js`: every scene and what it does under a cursor or fingertip, using the frames in `assets/img/show/` (`l` for wide screens, `p` for phones)
 - `tools/show.py`: the Blender scenes. Usage is on its first line
-- `tools/print.js`: grows the fingerprint
+- `tools/print.js`: grows the fingerprint that `assets/js/print.js` holds
 - `assets/img/portrait.jpg`: replace this one file to change the portrait. Square, 1600px or larger
 - `assets/js/call.js`: the playable call in Before I Call, using that app's own demo recordings (`assets/audio/`)
 - `assets/Akshay-Dilip-Kumar-Resume.pdf`: the downloadable one-page resume
