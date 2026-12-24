@@ -20,7 +20,7 @@
   // The dock leaves while you read down and returns when you scroll up
   const bar = $('#dock'), wide = matchMedia('(min-width: 900px)'); let was = scrollY, hold = 0;
   // On wide screens the cover has its own menu, so the dock waits below it
-  const cover = () => { if (wide.matches && scrollY < innerHeight * .6) bar.toggleAttribute('data-away', true); };
+  const cover = () => { if (scrollY < (wide.matches ? innerHeight * .6 : 160)) bar.toggleAttribute('data-away', wide.matches); };
   addEventListener('scroll', cover, { passive: true }); addEventListener('resize', cover); cover();
   bar.addEventListener('click', () => { hold = performance.now() + 1800; });
   addEventListener('scroll', () => {

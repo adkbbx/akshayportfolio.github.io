@@ -38,17 +38,17 @@
   </nav>
   <main>
     <section id="hero">
+      <div id="menu"><p class="name" data-i18n="me.name">Akshay Dilip Kumar</p><a href="#atwork"><span data-i18n="nav.projects">Work</span></a><a href="#projects"><span data-i18n="nav.side">Projects</span></a><a href="#contact"><span data-i18n="nav.contact">Contact</span></a><button type="button" class="open-chat"><span data-i18n="nav.ask">Ask AI</span></button><button type="button" class="lang-toggle" aria-label="日本語に切り替える">日本語</button></div>
       <div class="photo"><img src="assets/img/portrait.jpg" width="1600" height="1600" alt="Portrait of Akshay" fetchpriority="high"></div>
       <div class="words"><canvas id="print" aria-hidden="true"></canvas>
-        <div id="menu"><p class="name" data-i18n="me.name">Akshay Dilip Kumar</p><a href="#atwork"><span data-i18n="nav.projects">Work</span></a><a href="#projects"><span data-i18n="nav.side">Projects</span></a><a href="#contact"><span data-i18n="nav.contact">Contact</span></a><button type="button" class="lang-toggle" aria-label="日本語に切り替える">日本語</button></div>
         <h1 data-i18n="hero.h">I build AI people rely on</h1>
         <p class="lead" data-i18n="hero.role">Senior Data Scientist at Rakuten, Tokyo. Fraud detection, computer vision and AI agents.</p>
-        <a class="btn" href="#contact"><span data-i18n="hero.go">Get in touch</span></a>
+        <p class="go"><a class="btn" href="#atwork"><span data-i18n="hero.see">See my work</span></a><a class="btn line" href="#contact"><span data-i18n="hero.go">Get in touch</span></a></p>
       </div>
     </section>
     <div id="atwork">
       <section class="show" id="rakuten"><div class="reel" data-reel="cards" data-frames="24" role="img" aria-label="One hundred identity cards. The orange ones, the fraud that is caught, go from 23 to 70"><picture><source media="(min-width: 900px)" srcset="assets/img/show/cards-l-23.webp" width="2560" height="1440"><img src="assets/img/show/cards-p-23.webp" width="1170" height="1400" alt="" loading="lazy"></picture></div>
-        <div class="claim wrap"><div class="who"><p class="name"><span data-i18n="work1.org">Rakuten</span></p><p><span data-i18n="work1.role">Senior Data Scientist</span><br><span data-i18n="work1.date">Feb 2026 – Present</span></p></div><h2 data-i18n="rk.h">We now catch 70% of identity fraud. It was 23%.</h2><p class="lead" data-i18n="rk.key">Each card is one fraud case in a hundred. Orange means caught. Point at the crowd to see which to catch next.</p></div>
+        <div class="claim wrap"><div class="who"><p class="name"><span data-i18n="work1.org">Rakuten</span></p><p><span data-i18n="work1.role">Senior Data Scientist</span><br><span data-i18n="work1.date">Feb 2026 – Present</span></p></div><h2 data-i18n="rk.h">We now catch 70% of identity fraud. It was 23%.</h2><p class="lead" data-i18n="rk.key">Each card is one fraud case in a hundred. Orange means caught. Hover over or tap the crowd to see which to catch next.</p></div>
       </section>
       <div class="facts wrap"><ul class="points"><li data-i18n="rk.a">Nearly 1,000 more genuine fraud cases found every day, with precision above 90%.</li><li data-i18n="rk.b">I own it end to end: framing the problem, building features from location and behavior data, and validating the models.</li><li data-i18n="rk.c">I work with teams in India to build, validate and run it in production.</li></ul></div>
       <section class="show" id="quest"><div class="reel" data-reel="wafer" data-frames="24" role="img" aria-label="A silicon wafer turning in the light"><picture><source media="(min-width: 900px)" srcset="assets/img/show/wafer-l-23.webp" width="2560" height="1440"><img src="assets/img/show/wafer-p-23.webp" width="1170" height="1400" alt="" loading="lazy"></picture></div>
@@ -69,6 +69,11 @@
       <li><div><p class="name" data-i18n="work6.org">Wobot.ai</p><p class="soft" data-i18n="work6.date">Feb 2022 – Apr 2022</p></div><p class="name" data-i18n="work6.role">Data Annotation &amp; Quality Control Intern</p><p><span data-i18n="work6.li1">Labeled 2,000+ camera feed images daily for computer vision model training.</span> <span data-i18n="work6.li2">Promoted to QC in 2 months for reaching benchmark annotation accuracy.</span></p></li>
       <li><div><p class="name" data-i18n="work4.org">SOHGA</p><p class="soft" data-i18n="work4.date">Nov 2021 – Oct 2022</p></div><p class="name" data-i18n="work4.role">Research Intern, 3D keypoint detection</p><p data-i18n="work4.desc">Researched 3D keypoint detection using monocular cameras.</p></li>
     </ul></section>
+    <section id="ask" class="wrap grid">
+      <div class="hi"><h2 data-i18n="ask.h">Ask my AI about me</h2><p class="lead" data-i18n="ask.p">It knows my work and answers in English or Japanese.</p></div>
+      <div class="desk"><form id="ask-form" autocomplete="off"><input name="q" type="text" maxlength="400" aria-label="Ask my AI a question" data-i18n-placeholder="ask.ph" placeholder="Type any question"><button class="btn"><span data-i18n="ask.go">Ask</span></button></form>
+        <div class="asks"><button type="button" data-ask="a.rakuten" data-i18n="q.rakuten">What does Akshay do at Rakuten?</button><button type="button" data-ask="a.award" data-i18n="q.award">Which project won an award?</button><button type="button" data-ask="a.japanese" data-i18n="q.japanese">Does Akshay speak Japanese?</button><button type="button" data-ask="a.contact" data-i18n="q.contact">How do I get in touch?</button></div></div>
+    </section>
     <section id="projects">
       <div class="wrap"><h2 data-i18n="projects.heading">Side projects</h2></div>
       <article class="app grid wrap">
@@ -136,9 +141,10 @@
 
       <div class="chat-input-area">
         <div class="chat-suggestions" id="chat-suggestions">
-          <button class="chat-suggestion" data-i18n="chat.suggestion1">What projects has Akshay built?</button>
-          <button class="chat-suggestion" data-i18n="chat.suggestion2">What are his skills?</button>
-          <button class="chat-suggestion" data-i18n="chat.suggestion3">How can I contact him?</button>
+          <button class="chat-suggestion" data-ask="a.rakuten" data-i18n="q.rakuten">What does Akshay do at Rakuten?</button>
+          <button class="chat-suggestion" data-ask="a.award" data-i18n="q.award">Which project won an award?</button>
+          <button class="chat-suggestion" data-ask="a.japanese" data-i18n="q.japanese">Does Akshay speak Japanese?</button>
+          <button class="chat-suggestion" data-ask="a.contact" data-i18n="q.contact">How do I get in touch?</button>
         </div>
         <form class="chat-form" id="chat-form" autocomplete="off" novalidate>
           <input type="text" id="chat-input" class="chat-input" placeholder="Ask about Akshay…" maxlength="400" aria-label="Type your message" data-i18n-placeholder="chat.placeholder" />

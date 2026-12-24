@@ -16,14 +16,14 @@
   (function () {
     const c = document.getElementById('print'), box = c.parentElement, gl = c.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' }); if (!gl) return c.remove();
     const T = 14, vs = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}', fs = `precision highp float;
-      uniform sampler2D t; uniform vec2 res, mid, size, lamp; uniform float dpr, safe, top, most; uniform vec3 trail[${T}];
+      uniform sampler2D t; uniform vec2 res, mid, size, lamp; uniform float dpr, safe, top, most, calm; uniform vec3 trail[${T}];
       float H(vec2 p) { vec2 u = (p - mid) / size + .5; if (u.x < 0. || u.y < 0. || u.x > 1. || u.y > 1.) return 0.; return texture2D(t, u).r; }
       void main() {
         vec2 p = vec2(gl_FragCoord.x, res.y * dpr - gl_FragCoord.y) / dpr; float h = H(p), e = 1.2;
         vec2 g = vec2(H(p + vec2(e, 0.)) - H(p - vec2(e, 0.)), H(p + vec2(0., e)) - H(p - vec2(0., e)));
         float open = safe > 0. ? smoothstep(safe + 6., safe - 80., p.y) * smoothstep(top, top + 44., p.y) : 0., s = 0.;
         for (int i = 0; i < ${T}; i++) s = max(s, trail[i].z * smoothstep(135., 20., distance(p, trail[i].xy)));
-        s *= max(open, most); float rise = mix(.5, 1., open) * (1. + s * .8);
+        s *= max(open, most); float rise = mix(calm, 1., open) * (1. + s * .8);
         vec3 N = normalize(vec3(-g * 1.5 * rise, 1.)), L = normalize(vec3(lamp - p, 260.)), Q = normalize(L + vec3(0., 0., 1.));
         float d = clamp(dot(N, L) / max(L.z, .16), .5, 1.6), shine = max(0., pow(max(dot(N, Q), 0.), 42.) - pow(Q.z, 42.));
         vec3 orange = vec3(1., .353, .149), ink = vec3(.086, .039, .02);
@@ -34,13 +34,13 @@
     const sh = (k, src) => { const o = gl.createShader(k); gl.shaderSource(o, src); gl.compileShader(o); return o; }, pr = gl.createProgram();
     gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return c.remove(); gl.useProgram(pr);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'a'); gl.vertexAttribPointer(gl.getAttribLocation(pr, 'a'), 2, gl.FLOAT, false, 0, 0);
-    const U = n => gl.getUniformLocation(pr, n), at = { res: U('res'), mid: U('mid'), size: U('size'), lamp: U('lamp'), dpr: U('dpr'), safe: U('safe'), top: U('top'), most: U('most'), trail: U('trail') };
+    const U = n => gl.getUniformLocation(pr, n), at = { res: U('res'), mid: U('mid'), size: U('size'), lamp: U('lamp'), dpr: U('dpr'), safe: U('safe'), top: U('top'), most: U('most'), calm: U('calm'), trail: U('trail') };
     let w = 0, h = 0, m = [0, 0], z = [1, 1], lamp = [0, 0], ready = false, seen = true, busy = false, last = -9e9, t0 = 0, drop = 0; const pts = Array.from({ length: T }, () => [0, 0, 0]);
     const size = () => {
       w = box.clientWidth; h = box.clientHeight; const k = Math.min(devicePixelRatio || 1, 2); c.width = Math.round(w * k); c.height = Math.round(h * k); gl.viewport(0, 0, c.width, c.height);
-      const wide = innerWidth >= 900, H = wide ? h * .98 : Math.max(h * 1.12, w * 1.15); z = [H * 1100 / 1400, H]; m = wide ? [w * .64, h * .37] : [w * .74, h * .46];
+      const wide = innerWidth >= 900, H = wide ? h * .98 : Math.max(h * 1.12, w * 1.15); z = [H * 1100 / 1400, H]; m = wide ? [w * .64, h * .37] : [w * .82, h * .5];
       const first = box.querySelector('h1').getBoundingClientRect().top - box.getBoundingClientRect().top;
-      gl.uniform2f(at.res, w, h); gl.uniform2f(at.mid, ...m); gl.uniform2f(at.size, ...z); gl.uniform1f(at.dpr, k); gl.uniform1f(at.safe, wide ? first : 0); gl.uniform1f(at.top, document.getElementById('menu').getBoundingClientRect().bottom - box.getBoundingClientRect().top - 6); gl.uniform1f(at.most, wide ? 0 : .11); if (!lamp[0]) lamp = [w * .2, h * .1]; wake();
+      gl.uniform2f(at.res, w, h); gl.uniform2f(at.mid, ...m); gl.uniform2f(at.size, ...z); gl.uniform1f(at.dpr, k); gl.uniform1f(at.safe, wide ? first : 0); gl.uniform1f(at.top, document.getElementById('menu').getBoundingClientRect().bottom - box.getBoundingClientRect().top - 6); gl.uniform1f(at.most, wide ? 0 : .05); gl.uniform1f(at.calm, wide ? .5 : .3); if (!lamp[0]) lamp = [w * .2, h * .1]; wake();
     };
     const mark = (x, y, p) => { const q = pts[drop = (drop + 1) % T]; q[0] = x; q[1] = y; q[2] = p; };
     let want = null, step = 0;

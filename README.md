@@ -19,7 +19,7 @@ The design rules (colour, type, proof, grid, space, glass) are written at the to
 - Renders are shown at the screen's own resolution, never stretched past it
 - Respects reduced motion and data saver, and reads without JavaScript
 - English and Japanese
-- AI chat assistant powered by OpenRouter
+- Ask AI: suggested questions have written answers in `assets/js/i18n.js`; anything else goes to the live model with the facts in `assets/js/chat.js`
 
 ## Tech Stack
 
