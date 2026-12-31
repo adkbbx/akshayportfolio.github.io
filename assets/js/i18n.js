@@ -1,7 +1,7 @@
 /* =============================================================
    Akshay Portfolio — i18n (EN / JA) Language Switcher
    Self-contained IIFE. Reads/writes data-i18n attributes.
-   Exposes window.__i18n for chat.js to read strings at runtime.
+   Exposes window.__i18n so the other scripts can read the text.
    ============================================================= */
 (function () {
   'use strict';
@@ -15,13 +15,6 @@
 
       // Projects
       'projects.heading': 'Side projects',
-
-      'proj4.title':    'LLM Based Text to SQL App',
-      'proj4.desc':     "Empowers anyone to extract insights from databases by translating natural language questions into accurate SQL queries, including complex conditions and nesting. Powered by Google AI's Gemini LLM.",
-      'proj8.title':    'Recommendation System',
-      'proj8.desc':     'Book and Movie recommendation systems using collaborative filtering, popularity-based, and content-based algorithms.',
-      'proj9.title':    'ArtPark Robotics Competition',
-      'proj9.desc-html':'Hardware stack for a Janitor Robot at the IISc-hosted ArtPark competition. Qualified in the proposal round, placing in the <strong>top 29 teams</strong> in India.',
 
       'work1.role':  'Senior Data Scientist',
       'work1.date':  'Feb 2026 – Present',
@@ -51,50 +44,20 @@
       'edu1.date':   '2018 – 2022',
       'edu1.badge':  'GPA 9.24 / 10',
       'edu1.org': "REVA University, Bengaluru, India",
-      'cert1.role':  'Japanese Language Proficiency (JLPT N2)',
-      'cert1.org': "Japan Foundation",
-      'cert2.role':  'AI Coder: Vibe Coder to Agentic Engineer',
-      'cert2.date':  'Mar 2026',
-      'cert2.org':   'Udemy',
-      'cert3.role':  'Agent Skills with Anthropic',
-      'cert3.date':  'Feb 2026',
-      'cert3.org':   'DeepLearning.AI',
-      'cert4.role':  'Claude Code: A Highly Agentic Coding Assistant',
-      'cert4.date':  'Feb 2026',
-      'cert4.org':   'DeepLearning.AI',
-      'cert5.role':  'MLOps with Databricks',
-      'cert5.date':  'Jan 2026',
-      'cert5.org':   'LinkedIn Learning',
-      'cert6.role':  'Build REST APIs with FastAPI',
-      'cert6.date':  'Jan 2026',
-      'cert6.org':   'LinkedIn Learning',
-      'cert7.role':  'PySpark Essential Training',
-      'cert7.date':  'Jan 2026',
-      'cert7.org':   'LinkedIn Learning',
 
       // Contact
-      'contact.heading': "Looking for someone who ships? Let’s talk.",
+      'contact.heading': "Hiring a data scientist? Let’s talk.",
       'contact.subtext':        'I am in Tokyo and open to new roles, collaborations and odd ideas. Write in English or Japanese.',
-
-      // Footer
-      'footer.views': " views",
-
-      // Chat
-      'chat.greeting': "Hi! I’m Akshay’s AI. People often ask me:",
-      'chat.error-ratelimit': "You've sent a lot of messages! Please wait a minute before trying again.",
-      'chat.error-offline':   "It looks like you're offline. Please check your connection and try again.",
-      'chat.error-generic': "I can’t answer that one live right now. Try one of these questions, or email akshaydilip.official@gmail.com.",
 
       // Redesign
       'w1.title': 'Before I Call',
       'w1.desc': 'Rehearse a phone call before you make it. A voice agent plays the other side in Japanese or English, and helps without interrupting.',
       'w2.title': 'GTM Shortlist',
-      'w2.desc': 'A research agent that must prove its claims. A second model checks every quote blind, and threw out 120 of 354.',
+      'w2.desc': "Finds the companies that need what you sell right now, and proves it in their own words.",
       'w3.title': 'Aoandon',
       'w3.desc': 'Meiji-era ghost stories, retold by Gemma 4 at five JLPT levels. Automated checks confirm no level contains a kanji above its grade.',
       'w4.title': 'NapQuest',
       'w4.desc': 'Give it a goal and it plays the game for you. It runs on a local open-weight model and picks only legal moves.',
-      'nav.ask': "Ask AI",
       'w1.won': 'Overall Winner, DEV Hacktoberfest Weekend Challenge 2026',
       'call.demo': 'Try it, with sound',
       'call.ring': 'Your building manager is calling.',
@@ -103,7 +66,7 @@
       'call.en1': 'This is Tanaka from the building management company. How can I help?',
       'call.en2': 'Water is leaking from my washing machine.',
       'call.take': 'Take the call',
-      'call.say': 'Say your reply',
+      'call.say': "Play a sample reply",
       'call.again': 'Start again',
       'hero.role': "Senior Data Scientist at Rakuten, Tokyo. Fraud detection, computer vision and AI agents.",
       'tools.heading': 'Tools',
@@ -117,8 +80,6 @@
       'how.proof': 'The evidence',
       'how.code': 'Code',
       'how.video': 'Demo video',
-      'how.gtm1': "Models gather the evidence, but plain code makes the verdict.",
-      'how.gtm2': "It matched my own labels on 73% of 41 companies. It is still too generous with very large ones.",
       'how.call1': "Replies stream as Gemma 4 writes them, so the voice starts on the first words.",
       'how.call2': "87 automated tests. It also runs free and offline.",
       'how.aoa1': "Every retelling is checked against its level’s kanji list and the original story.",
@@ -131,7 +92,6 @@
       'nav.side': "Projects",
       'about.h': "I trained as an electrical engineer in India and have built AI with companies in Japan for five years.",
       'earlier.heading': 'Earlier roles',
-      'more.heading': 'More side projects',
       'edu.heading': 'Education',
       'cert.heading': 'Certifications',
       'lang.title': 'Languages',
@@ -145,58 +105,43 @@
       'sg.a': "Darts scoring: finds where the dart landed and scores it, on small edge devices (YOLOv8, ONNX).",
       'sg.b': "Livestock measurement: estimates length from a photo, entirely in the browser (TensorFlow.js, PCA).",
       'rk.c': "I work with teams in India to build, validate and run it in production.",
-      'footer.before': "",
       'call.brief': "Your washing machine is leaking. Explain it in Japanese.",
       'how.open': "Open it",
       'meta.title': "Akshay Dilip Kumar, Senior Data Scientist in Tokyo",
       'me.name': "Akshay Dilip Kumar",
       'hero.h': "I build AI people rely on",
-      'hero.go': "Get in touch",
       'hero.see': "See my work",
-      'rk.h': "I build the models that catch identity fraud.",
-      'rk.key': "Most people are who they say they are. A few are not. Hover over or tap the crowd to tell them apart.",
-      'qg.h': "Factory engineers get answers in seconds, not 10 minutes.",
+      'rk.h': "I more than doubled the identity fraud we catch.",
+      'rk.key': "Most people are who they say they are. A few are not.",
+      'rk.tip': " Hover over or tap the crowd to tell them apart.",
+      'qg.h': "Analysis that took factory engineers up to 10 minutes now takes seconds.",
       'sg.h': "A license plate, read in 5.6 milliseconds.",
       'about.p': "I speak English natively and Japanese at business level (JLPT N2). Outside work I build AI agents and measure them honestly, limits included.",
-      'ask.h': "Ask my AI about me",
-      'ask.p': "Tap a question or type your own.",
-      'ask.ph': "Ask anything",
-      'ask.go': "Send",
-      'chat.wait': "Thinking…",
-      'chat.slow': "Still thinking. This can take up to 20 seconds.",
-      'q.projects': "What has he built?",
-      'q.skills': "What is he best at?",
-      'q.rakuten': "What does Akshay do at Rakuten?",
-      'q.award': "Which project won an award?",
-      'q.japanese': "Does he speak Japanese?",
-      'q.contact': "How do I reach him?",
-      'a.rakuten': "He owns identity fraud detection, from framing the problem to running it in production with teams in India.",
-      'a.award': "Before I Call, his voice agent for practicing phone calls. It was Overall Winner of the DEV Hacktoberfest Weekend Challenge 2026.",
-      'a.japanese': "Yes, at business level (JLPT N2). He has worked with companies in Japan for five years, and English is native.",
-      'a.vision': "Yes. At SOHGA he cut license plate reading from 250 ms to 5.6 ms while accuracy rose from 96% to 99.5%. At Quest Global he spotted faults in factory equipment.",
-      'a.contact': "Email is best: akshaydilip.official@gmail.com. English or Japanese is fine.",
-      'a.projects': "Most recently four AI agents: Before I Call, GTM Shortlist, Aoandon and NapQuest. You can open and try each one.",
-      'a.skills': "Fraud and anomaly detection, computer vision, and LLM and voice agents. Mostly Python and SQL, with PyTorch, scikit-learn, ONNX and Azure OpenAI.",
-      'ask.stop': "Stop",
-      'ask.again': "Start over",
-      'ask.note': "AI answers can be wrong. For anything important, email me.",
-      'q.vision': "Any computer vision work?",
-      'go.rakuten': "See that work",
-      'go.award': "Try a call yourself",
-      'go.vision': "See the license plate",
-      'go.projects': "See the projects",
-      'go.resume': "Download his resume",
-      'go.mail': "Email Akshay",
-      'mail.subject': "Hello from your portfolio",
-      'ask.try': "Try asking",
       'tag.fraud': "Fraud",
       'tag.genuine': "Genuine",
       'tag.read': "横浜 500 さ 12-34, read in 5.6 ms",
       'c.agents': "AI Agents Fundamentals",
-      'c.maths': "Mathematics for Machine Learning",
       'c.tf': "TensorFlow Developer",
       'c.az': "Azure AI Fundamentals",
       'c.pl': "PL-300 Power BI",
+      'hero.cv': "Resume (PDF)",
+      'cs.l1': "The problem",
+      'cs.1': "AI research tools sound sure of things they cannot back up.",
+      'cs.l2': "The decision",
+      'cs.2': "One model finds quotes. A second checks each one without knowing the company. Plain code gives the verdict.",
+      'cs.l3': "The result",
+      'cs.3': "The second model threw out 120 of 354 quotes, which changed 31 of 82 verdicts.",
+      'cs.l4': "The limit, and what is next",
+      'cs.4': "It agreed with me on 30 of 41 companies. All 5 I would drop from its shortlist were too big. Holding back companies of unknown size would remove 3 of those, but also 2 of the 7 good ones, so next it will look the size up.",
+      'l.main': "Main",
+      'l.photo': "Portrait of Akshay",
+      'l.cards': "A crowd of identity cards. A few turn orange: those are the fraud",
+      'l.wafer': "A silicon wafer turning in the light",
+      'l.plate': "A Japanese license plate with light trails racing past",
+      'l.call': "Before I Call, ready to start a practice phone call",
+      'l.gtm': "GTM Shortlist, asking for a company website",
+      'l.aoa': "Aoandon’s tatami room at night, lit by a paper lantern and a hundred candles",
+      'l.nap': "NapQuest, a small village game",
     },
 
     ja: {
@@ -206,13 +151,6 @@
 
       // Projects
       'projects.heading': '個人プロジェクト',
-
-      'proj4.title':    'LLMによるText to SQLアプリ',
-      'proj4.desc':     '自然言語の質問を正確なSQLクエリ（複雑な条件やネストを含む）に変換することで、誰でもデータベースからインサイトを抽出できるよう支援。Google AIのGemini LLMを活用。',
-      'proj8.title':    'レコメンデーションシステム',
-      'proj8.desc':     '協調フィルタリング、人気度ベース、コンテンツベースのアルゴリズムを使った書籍・映画推薦システム。',
-      'proj9.title':    'ArtParkロボティクスコンペティション',
-      'proj9.desc-html':'IISc主催のArtParkコンペティション向け清掃ロボットのハードウェアスタックを担当。提案ラウンドを通過し、<strong>インド全国上位29チーム</strong>に選出。',
 
       'work1.role':  'シニアデータサイエンティスト',
       'work1.date':  '2026年2月 – 現在',
@@ -235,64 +173,34 @@
       'work6.role':  'データアノテーション & 品質管理インターン',
       'work6.date':  '2022年2月 – 2022年4月',
       'work6.org':   'Wobot.ai',
-      'work6.li1': "コンピュータビジョンモデルのトレーニング用に、毎日2,000枚以上のカメラ映像画像にラベリング。",
+      'work6.li1': "コンピュータビジョンモデルの学習用に、カメラ映像から抽出した画像を毎日2,000枚以上ラベリング。",
       'work6.li2':   'アノテーション精度のベンチマーク達成により、2ヶ月でQCに昇格。',
 
       'edu1.role':   'B.Tech（電気電子工学）',
       'edu1.date':   '2018年 – 2022年',
       'edu1.badge':  'GPA 9.24 / 10',
       'edu1.org': "REVA大学、バンガロール、インド",
-      'cert1.role':  '日本語能力試験（JLPT N2）',
-      'cert1.org': "国際交流基金",
-      'cert2.role':  'AIコーダー：バイブコーディングからエージェントエンジニアへ',
-      'cert2.date':  '2026年3月',
-      'cert2.org':   'Udemy',
-      'cert3.role':  'Anthropicによるエージェントスキル',
-      'cert3.date':  '2026年2月',
-      'cert3.org':   'DeepLearning.AI',
-      'cert4.role':  'Claude Code：高度なエージェント型コーディングアシスタント',
-      'cert4.date':  '2026年2月',
-      'cert4.org':   'DeepLearning.AI',
-      'cert5.role':  'DatabricksによるMLOps',
-      'cert5.date':  '2026年1月',
-      'cert5.org':   'LinkedIn Learning',
-      'cert6.role':  'FastAPIでREST APIを構築する',
-      'cert6.date':  '2026年1月',
-      'cert6.org':   'LinkedIn Learning',
-      'cert7.role':  'PySpark基礎トレーニング',
-      'cert7.date':  '2026年1月',
-      'cert7.org':   'LinkedIn Learning',
 
       // Contact
-      'contact.heading': "一緒に形にする人をお探しなら、ぜひお話ししましょう。",
+      'contact.heading': "データサイエンティストをお探しですか？ぜひお話ししましょう。",
       'contact.subtext':        '東京在住です。新しい仕事、コラボレーション、少し変わったアイデアも歓迎します。英語でも日本語でもどうぞ。',
-
-      // Footer
-      'footer.views': "",
-
-      // Chat
-      'chat.greeting': "こんにちは！アクシャイのAIです。よくある質問：",
-      'chat.error-ratelimit': 'メッセージを送りすぎました。少し待ってからもう一度お試しください。',
-      'chat.error-offline':   'オフラインのようです。接続を確認してからもう一度お試しください。',
-      'chat.error-generic': "今はその質問にお答えできません。下の質問を試すか、akshaydilip.official@gmail.com までご連絡ください。",
 
       // Redesign
       'w1.title': 'Before I Call',
       'w1.desc': '電話をかける前に練習できます。音声エージェントが日本語か英語で相手役を務め、通話をさえぎらずに手助けします。',
       'w2.title': 'GTM Shortlist',
-      'w2.desc': '主張に必ず証拠を求めるリサーチエージェント。別のモデルが引用を一つずつ検証し、354件中120件を却下しました。',
+      'w2.desc': "今あなたの商品を必要としている企業を見つけ、その企業自身の言葉で根拠を示します。",
       'w3.title': 'Aoandon',
       'w3.desc': '明治の怪談を、Gemma 4が5つのJLPTレベルで語り直します。どのレベルにも範囲外の漢字がないことを自動で検証しています。',
       'w4.title': 'NapQuest',
       'w4.desc': '目標を伝えると、代わりにゲームを進めてくれます。ローカルのオープンウェイトモデルで動き、ルール上可能な行動だけを選びます。',
-      'nav.ask': "AIに質問",
       'w1.won': 'DEV Hacktoberfest Weekend Challenge 2026 総合優勝',
       'call.demo': '体験してみる（音が出ます）',
       'call.ring': '管理会社から電話です。',
       'call.who': '管理会社の田中さん',
       'call.you': 'あなた',
       'call.take': '電話に出る',
-      'call.say': '返事をする',
+      'call.say': "返答例を聞く",
       'call.again': 'もう一度',
       'hero.role': "楽天のシニアデータサイエンティスト。不正検知、コンピュータビジョン、AIエージェントを手がけています。",
       'tools.heading': 'ツール',
@@ -306,8 +214,6 @@
       'how.proof': '評価結果',
       'how.code': 'コード',
       'how.video': 'デモ動画',
-      'how.gtm1': "証拠を集めるのはモデル、判定を下すのは通常のコードです。",
-      'how.gtm2': "自分でラベル付けした41社の73%と一致。規模が大きすぎる企業への判定はまだ甘めです。",
       'how.call1': "Gemma 4の返答を逐次配信し、最初の言葉から音声が始まります。",
       'how.call2': "自動テスト87件。無料のオフライン版でも動作します。",
       'how.aoa1': "すべての文章を、レベル別の漢字リストと原文に照らして検証しています。",
@@ -320,7 +226,6 @@
       'nav.side': "プロジェクト",
       'about.h': "インドで電気工学を学び、日本企業とともに5年間AIを開発してきました。",
       'earlier.heading': 'これまでの経歴',
-      'more.heading': 'その他の個人プロジェクト',
       'edu.heading': '学歴',
       'cert.heading': '資格・認定',
       'lang.title': '言語',
@@ -334,58 +239,43 @@
       'sg.a': "ダーツ自動採点：ダーツの刺さった位置を検出して採点。小型エッジデバイスで動作（YOLOv8、ONNX）。",
       'sg.b': "家畜の体長測定：写真から体長を推定。すべてブラウザ内で処理（TensorFlow.js、PCA）。",
       'rk.c': "インドのチームと連携し、本番環境での開発・検証・運用を行っています。",
-      'footer.before': "閲覧数 ",
       'call.brief': "洗濯機から水が漏れています。日本語で伝えてみましょう。",
       'how.open': "開く",
       'meta.title': "アクシャイ・ディリップ・クマール｜東京のシニアデータサイエンティスト",
       'me.name': "アクシャイ・ディリップ・クマール",
       'hero.h': "現場で使われるAIをつくる",
-      'hero.go': "連絡する",
       'hero.see': "仕事を見る",
-      'rk.h': "なりすまし不正を見つけるモデルを開発しています。",
-      'rk.key': "ほとんどは本人、でも中にはなりすましがいます。カードに触れると見分けられます。",
+      'rk.h': "なりすまし不正の検知率を、⁠2倍以上に。",
+      'rk.key': "ほとんどは本人。でも、中にはなりすましがいます。",
+      'rk.tip': "カードに触れると見分けられます。",
       'qg.h': "工場エンジニアの分析を、最大⁠10分から数秒へ。",
       'sg.h': "ナンバープレートを、5.6ミリ秒で読み取る。",
       'about.p': "英語はネイティブ、日本語はビジネスレベル（JLPT N2）です。業務の外ではAIエージェントを作り、限界も含めて正直に評価しています。",
-      'ask.h': "AIに聞いてみる",
-      'ask.p': "質問を選ぶか、自由に入力してください。",
-      'ask.ph': "自由に質問",
-      'ask.go': "送信",
-      'chat.wait': "考えています…",
-      'chat.slow': "まだ考えています。20秒ほどかかることがあります。",
-      'q.projects': "どんなものを作りましたか？",
-      'q.skills': "得意な分野は？",
-      'q.rakuten': "楽天ではどんな仕事をしていますか？",
-      'q.award': "受賞したプロジェクトは？",
-      'q.japanese': "日本語は話せますか？",
-      'q.contact': "連絡先を教えてください",
-      'a.rakuten': "なりすまし不正検知を、課題設定からインドのチームとの本番運用まで一貫して担当しています。",
-      'a.award': "電話の練習ができる音声エージェント「Before I Call」です。DEV Hacktoberfest Weekend Challenge 2026で総合優勝しました。",
-      'a.japanese': "はい、ビジネスレベル（JLPT N2）です。日本の企業と5年間仕事をしてきました。英語はネイティブです。",
-      'a.vision': "はい。SOHGAではナンバープレート認識を250ミリ秒から5.6ミリ秒に短縮し、精度も96%から99.5%に向上させました。Quest Globalでは工場設備の異常検知を担当しました。",
-      'a.contact': "メールが確実です：akshaydilip.official@gmail.com。日本語でも英語でも大丈夫です。",
-      'a.projects': "最近は4つのAIエージェント、Before I Call、GTM Shortlist、Aoandon、NapQuestを開発しました。どれも実際に試せます。",
-      'a.skills': "不正検知・異常検知、コンピュータビジョン、LLMや音声エージェントです。主にPythonとSQL、PyTorch、scikit-learn、ONNX、Azure OpenAIを使っています。",
-      'ask.stop': "停止",
-      'ask.again': "最初から",
-      'ask.note': "AIの回答には誤りがある場合があります。大切なことはメールでご確認ください。",
-      'q.vision': "画像認識の経験は？",
-      'go.rakuten': "この仕事を見る",
-      'go.award': "電話を体験する",
-      'go.vision': "ナンバープレートを見る",
-      'go.projects': "プロジェクトを見る",
-      'go.resume': "履歴書をダウンロード",
-      'go.mail': "メールを送る",
-      'mail.subject': "ポートフォリオを拝見しました",
-      'ask.try': "こんな質問もどうぞ",
       'tag.fraud': "なりすまし",
       'tag.genuine': "本人",
       'tag.read': "横浜 500 さ 12-34　5.6ミリ秒で読取",
       'c.agents': "AIエージェント基礎",
-      'c.maths': "機械学習のための数学",
       'c.tf': "TensorFlow デベロッパー",
       'c.az': "Azure AI 基礎",
       'c.pl': "PL-300 Power BI データアナリスト",
+      'hero.cv': "履歴書（PDF）",
+      'cs.l1': "課題",
+      'cs.1': "AIリサーチツールは、裏付けのないことも自信たっぷりに答えてしまいます。",
+      'cs.l2': "設計の判断",
+      'cs.2': "1つ目のモデルが引用を集め、2つ目が企業名を伏せたまま1件ずつ検証。判定を下すのは通常のコードです。",
+      'cs.l3': "結果",
+      'cs.3': "2つ目のモデルは354件中120件の引用を却下し、82件中31件の判定が変わりました。",
+      'cs.l4': "限界と次の一手",
+      'cs.4': "41社中30社で私の判断と一致。候補に残った企業のうち、私なら外す5社はすべて規模が大きすぎました。規模不明の企業を保留にすれば3社は除けますが、有望な7社のうち2社も失います。そこで次は、規模そのものを調べさせます。",
+      'l.main': "メイン",
+      'l.photo': "アクシャイの写真",
+      'l.cards': "並んだ身分証カード。オレンジに変わる数枚が、なりすまし",
+      'l.wafer': "光の中で回るシリコンウェハー",
+      'l.plate': "光の筋が流れる中の日本のナンバープレート",
+      'l.call': "電話の練習を始める前のBefore I Callの画面",
+      'l.gtm': "企業サイトのURLを入力するGTM Shortlistの画面",
+      'l.aoa': "行灯と百本のろうそくに照らされた、Aoandonの夜の座敷",
+      'l.nap': "小さな村が舞台のゲーム、NapQuest",
     }
   };
 
@@ -399,7 +289,7 @@
            (translations['en'][key]) || key;
   }
 
-  // Expose for chat.js to read strings at runtime
+  // Expose so the other scripts can read the text
   window.__i18n = { t: () => {} }; // placeholder until applyLang runs
 
   // ── Apply translations ─────────────────────────────────────────
@@ -423,10 +313,10 @@
       if (tr[key] !== undefined) el.innerHTML = tr[key];
     });
 
-    // placeholder attributes
-    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-      const key = el.getAttribute('data-i18n-placeholder');
-      if (tr[key] !== undefined) el.setAttribute('placeholder', tr[key]);
+    // Descriptions for screen readers
+    for (const [mark, name] of [['data-i18n-label', 'aria-label'], ['data-i18n-alt', 'alt']]) document.querySelectorAll('[' + mark + ']').forEach(el => {
+      const key = el.getAttribute(mark);
+      if (tr[key] !== undefined) el.setAttribute(name, tr[key]);
     });
 
     // Update lang toggle button text
@@ -436,11 +326,9 @@
       btn.setAttribute('aria-label', lang === 'ja' ? 'Switch to English' : '日本語に切り替える');
     }
 
-    // Update window.__i18n so chat.js can read current strings
+    // Lets the other scripts read the current text
     window.__i18n = { t: (key) => tr[key] || translations['en'][key] || key };
 
-    // Expose current lang for chat.js request body
-    window.__currentLang = lang;
     document.title = tr['meta.title'];
   }
 

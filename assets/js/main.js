@@ -33,10 +33,4 @@
   new MutationObserver(() => requestAnimationFrame(mark)).observe(root, { attributes: true, attributeFilter: ['lang'] });
   if (document.fonts) document.fonts.ready.then(mark);
   mark();
-
-  // View counter
-  fetch('https://jolly-sky-5ae9.sandhyadilip88.workers.dev/views')
-    .then(r => r.ok ? r.json() : Promise.reject())
-    .then(({ views }) => { $('#view-number').textContent = Number(views).toLocaleString(); $('#view-count').hidden = false; })
-    .catch(() => { /* counter is non-critical */ });
 })();

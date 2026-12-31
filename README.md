@@ -19,7 +19,6 @@ The design rules (colour, type, proof, grid, space, glass) are written at the to
 - Renders are shown at the screen's own resolution, never stretched past it
 - Respects reduced motion and data saver, and reads without JavaScript
 - English and Japanese
-- Ask my AI: one chat in the page. Offered questions have written answers in `assets/js/i18n.js`; anything else goes to the live model with the facts in `assets/js/chat.js`
 
 ## Tech Stack
 
@@ -33,7 +32,6 @@ The design rules (colour, type, proof, grid, space, glass) are written at the to
 - `assets/js/i18n.js`: all English and Japanese text
 - `assets/css/style.css`: colours and type are set at the top
 - Hosted on GitHub Pages
-- AI chat via Cloudflare Worker proxy to OpenRouter
 
 ## Local Development
 
